@@ -454,10 +454,17 @@ function trackingConformity(item, record = {}, ctx = {}) {
   const conversionHits = submitHits.filter(h => /^(Lead|CompleteRegistration|SubmitApplication|Contact|Schedule)$/i.test(h.event || ''));
   const customOnly = submitHits.length && !conversionHits.length && submitHits.some(h => h.event && !/^(PageView|ViewContent)$/i.test(h.event));
   const submitted = f.status === 'Envia lead';
+  const thankYou = (item.tracking.urlTrail || []).find(u => u.phase === 'submit' && isThankYouUrl(u.url));
+  // O envio simulado responde com um retorno falso: se a LP não chegou à confirmação (obrigado ou
+  // mensagem de sucesso), a ausência de Lead não prova defeito.
+  const reachedConfirmation = Boolean(thankYou) || Boolean(f.successMessage) || Boolean(f.successShown);
 
   // T04 — Lead padrão no envio
   if (!hasMetaSignal || !submitted) {
     push('lead_padrao', 'Lead padrão no envio', 'n/a', submitted ? 'Sem Pixel.' : 'Envio simulado não concluído; validar manualmente.');
+  } else if (!leadHits.length && !conversionHits.length && !customOnly && !reachedConfirmation) {
+    push('lead_padrao', 'Lead padrão no envio', 'alerta',
+      'Inconclusivo: o envio simulado não chegou à confirmação (resposta simulada), então o Lead não pôde ser observado. Confirmar num envio real com Meta Pixel Helper ou Test Events.');
   } else if (!leadHits.length) {
     push('lead_padrao', 'Lead padrão no envio', 'falha',
       customOnly
@@ -484,7 +491,6 @@ function trackingConformity(item, record = {}, ctx = {}) {
   }
 
   // T07 — Eventos registrados na URL do obrigado (conversões personalizadas por URL)
-  const thankYou = (item.tracking.urlTrail || []).find(u => u.phase === 'submit' && isThankYouUrl(u.url));
   if (thankYou && submitHits.length) {
     const tyPath = urlPath(thankYou.url);
     const onThankYou = submitHits.some(h => h.dlPath && h.dlPath === tyPath);

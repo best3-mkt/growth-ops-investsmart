@@ -151,6 +151,27 @@ test('Pixel compartilhado gera alerta, exceto quando o compartilhamento é aprov
   }
 });
 
+test('Sem Lead e sem chegar à confirmação = inconclusivo (não acusa defeito)', () => {
+  const noConfirmation = baseItem({ tracking: { meta: { pixelIds: ['328736425190714'], hits: [hit('consent', 'PageView')] } } });
+  const r = trackingConformity(noConfirmation, {}, { policy });
+  assert.equal(byId(r, 'lead_padrao').result, 'alerta');
+  assert.equal(r.reasons.some(x => x.check === 'lead_padrao'), false);
+
+  // Chegou ao obrigado e não houve Lead: aí é falha (ex.: Dolarização com Lead desligado)
+  const reached = baseItem({
+    tracking: {
+      meta: { pixelIds: ['328736425190714'], hits: [hit('consent', 'PageView'), hit('submit', 'PageView', { dlPath: `${ORIGIN}/obrigado` })] },
+      urlTrail: [{ phase: 'submit', url: `${ORIGIN}/obrigado` }]
+    }
+  });
+  assert.equal(byId(trackingConformity(reached, {}, { policy }), 'lead_padrao').result, 'falha');
+
+  // Mensagem de sucesso na própria página também conta como confirmação
+  const inline = baseItem({ funnel: { status: 'Envia lead', destinations: [], endpointProbes: [], successMessage: true },
+    tracking: { meta: { pixelIds: ['1'], hits: [hit('load', 'PageView')] } } });
+  assert.equal(byId(trackingConformity(inline, {}, { policy }), 'lead_padrao').result, 'falha');
+});
+
 test('Pixel no ar diferente do cadastrado', () => {
   const item = baseItem({ tracking: { meta: { hits: [], pixelIds: ['328736425190714'] } } });
   const r = trackingConformity(item, { extra: { pixelId: '350426613958835' } }, { policy });

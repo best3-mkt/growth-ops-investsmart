@@ -307,20 +307,33 @@ const CONSENT_SCAN = () => {
   return out;
 };
 
-/** Detecta o banner de cookies e aceita a publicidade, para medir o caminho de quem consente. */
+/** Resolve com `fallback` se a promessa não terminar em `ms` (evaluate/goto podem esperar para sempre). */
+function withTimeout(promise, ms, fallback) {
+  let timer;
+  return Promise.race([
+    Promise.resolve(promise).catch(() => fallback),
+    new Promise(resolve => { timer = setTimeout(() => resolve(fallback), ms); })
+  ]).finally(() => clearTimeout(timer));
+}
+
+const NO_CONSENT = { bannerDetected: false, accepted: false, label: null };
+
+/**
+ * Detecta o banner de cookies e aceita a publicidade, para medir o caminho de quem consente.
+ * Só no documento principal: avaliar iframes ainda carregando (ex.: mapa com loading=lazy) pode
+ * travar a execução indefinidamente.
+ */
 async function acceptConsent(page) {
-  for (const frame of page.frames()) {
-    let candidates = [];
-    try { candidates = await frame.evaluate(CONSENT_SCAN); } catch (error) { continue; }
-    for (const candidate of candidates) {
-      try {
-        await frame.locator(`[data-hc-consent="${candidate.id}"]`).first().click({ timeout: 2500 });
-        return { bannerDetected: true, accepted: true, label: candidate.text };
-      } catch (error) { /* tenta o próximo */ }
-    }
-    if (candidates.length) return { bannerDetected: true, accepted: false, label: candidates[0].text };
+  const frame = page.mainFrame();
+  const candidates = await withTimeout(frame.evaluate(CONSENT_SCAN), 5000, []);
+  for (const candidate of candidates || []) {
+    try {
+      await frame.locator(`[data-hc-consent="${candidate.id}"]`).first().click({ timeout: 2500 });
+      return { bannerDetected: true, accepted: true, label: candidate.text };
+    } catch (error) { /* tenta o próximo */ }
   }
-  return { bannerDetected: false, accepted: false, label: null };
+  if (candidates && candidates.length) return { bannerDetected: true, accepted: false, label: candidates[0].text };
+  return { ...NO_CONSENT };
 }
 
 /**
@@ -1016,7 +1029,7 @@ async function checkLandingPage(browser, record) {
         // para que o envio simulado meça o caminho de quem consente (LPs com opt-in não ficam "sem pixel").
         const loadMetaHits = item.tracking.meta.hits.filter(h => h.phase === 'load').length;
         state.phase = 'consent'; // eventos disparados pelo próprio clique em "Aceitar" contam como pós-consentimento
-        const consent = await acceptConsent(page).catch(() => ({ bannerDetected: false, accepted: false, label: null }));
+        const consent = await withTimeout(acceptConsent(page), 15000, { ...NO_CONSENT });
         Object.assign(item.tracking.consent, consent, { pixelBeforeConsent: consent.bannerDetected && loadMetaHits > 0 });
         if (!consent.accepted) state.phase = 'load';
         if (consent.accepted) {
@@ -1085,7 +1098,11 @@ async function checkLandingPage(browser, record) {
     const fromRecord = /^https?:\/\//i.test(documented) && sameOrigin(documented) && isThankYouUrl(documented) ? urlPath(documented) : '';
     const thankYouUrl = (fromTrail && fromTrail.url) || fromNav || fromRecord;
     if (thankYouUrl && item.page.online && item.page.rendered) {
-      item.tracking.thankYouProbe = await probeThankYou(browser, thankYouUrl, { acceptCookies: item.tracking.consent.accepted });
+      item.tracking.thankYouProbe = await withTimeout(
+        probeThankYou(browser, thankYouUrl, { acceptCookies: item.tracking.consent.accepted }),
+        60000,
+        { url: urlPath(thankYouUrl), leadOnDirectVisit: false, events: [], error: 'tempo esgotado na sonda do obrigado' }
+      );
     }
   } catch (error) {
     item.tracking.thankYouProbe = { url: '', leadOnDirectVisit: false, events: [], error: String(error.message || error).slice(0, 160) };

@@ -68,7 +68,7 @@ A Lovable não instala o aviso `notify-growth-ops.yml` no repositório da LP. Po
 
 Agora o workflow `sync-lovable-growth-ops.yml` roda **de hora em hora** o script `scripts/discover-lovable-repos.mjs`, que:
 
-1. lista os repositórios da organização `gestaobankrio-code` (ignora arquivados, forks e o próprio Growth Ops);
+1. lista os repositórios da conta `gestaobankrio-code` (conta pessoal do GitHub; o script também funciona com organização), ignorando arquivados, forks e o próprio Growth Ops;
 2. reconhece projetos Lovable pelo README (link `lovable.dev/projects/<uuid>` e "Live app") ou pelo arquivo `.lovable`;
 3. cadastra, pelo motor oficial `syncProject`, os que ainda não existem (chave `lovableProjectId`; repositório já mapeado também é ignorado), com status **A validar**;
 4. o passo seguinte do workflow dispara o Health Check só das LPs novas.
@@ -78,13 +78,12 @@ Limites de segurança:
 - Nunca altera nem apaga registros existentes; nunca lê dados de leads.
 - Sem o segredo abaixo, a descoberta fica desligada e nada muda.
 
-### Ativação (uma vez, por um administrador da organização)
+### Ativação (uma vez, pelo dono da conta `gestaobankrio-code`)
 
 1. GitHub → Settings → Developer settings → **Fine-grained personal access tokens** → *Generate new token*.
    - Resource owner: `gestaobankrio-code` · Repository access: **All repositories**.
    - Permissões de repositório: **Contents: Read-only** e **Metadata: Read-only**. Nenhuma outra.
    - Validade: até 1 ano (anote a data para renovar).
-   - Se a organização exigir aprovação de tokens, aprove em *Organization settings → Personal access tokens*.
 2. No repositório `growth-ops-investsmart` → Settings → Secrets and variables → Actions → *New repository secret*:
    - Nome: `GROWTH_OPS_DISCOVERY_TOKEN` · Valor: o token gerado. Não grave o token em nenhum outro lugar.
 3. Teste: Actions → *Sync Lovable Growth Ops* → *Run workflow* (sem preencher campos). O resumo da execução mostra as LPs cadastradas.

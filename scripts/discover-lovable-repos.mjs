@@ -4,7 +4,7 @@
  *
  * Por que existe: a Lovable não instala no repositório da LP o aviso (notify-growth-ops.yml) que
  * dispararia o cadastro. Sem isso, nenhuma LP nova entrava sozinha no Growth Ops. Esta rotina, rodada
- * pelo workflow de sync, lista os repositórios da organização, reconhece os projetos Lovable pelo
+ * pelo workflow de sync, lista os repositórios da conta/organização, reconhece os projetos Lovable pelo
  * README (link "lovable.dev/projects/<uuid>") ou pelo arquivo .lovable, e cadastra os que ainda não
  * estão no Growth Ops usando o mesmo motor oficial (syncProject), com status "A validar".
  *
@@ -84,16 +84,32 @@ async function gh(token, url, accept = 'application/vnd.github+json') {
   return res;
 }
 
-async function listOrgRepos(token, org) {
+async function paginate(token, firstUrl) {
   const all = [];
   for (let page = 1; page <= 20; page++) {
-    const res = await gh(token, `/orgs/${org}/repos?type=all&per_page=100&page=${page}&sort=created&direction=desc`);
-    if (!res.ok) throw new Error(`Falha ao listar repositórios da organização (HTTP ${res.status}). Confira as permissões do token.`);
+    const res = await gh(token, `${firstUrl}&per_page=100&page=${page}`);
+    if (!res.ok) return { status: res.status, repos: null };
     const batch = await res.json();
     all.push(...batch);
     if (batch.length < 100) break;
   }
-  return all;
+  return { status: 200, repos: all };
+}
+
+/**
+ * Lista os repositórios do dono informado. Funciona para organização (/orgs/:org/repos) e para conta
+ * pessoal (gestaobankrio-code é conta pessoal: /orgs responde 404 e a lista vem de /user/repos, que
+ * mostra só o que o token do dono pode ler, inclusive privados).
+ */
+export async function listOwnerRepos(token, owner, request = paginate) {
+  const org = await request(token, `/orgs/${owner}/repos?type=all&sort=created&direction=desc`);
+  if (org.repos) return org.repos;
+  if (org.status !== 404) throw new Error(`Falha ao listar repositórios (HTTP ${org.status}). Confira as permissões do token.`);
+  const user = await request(token, `/user/repos?affiliation=owner&sort=created&direction=desc`);
+  if (!user.repos) throw new Error(`Falha ao listar repositórios da conta (HTTP ${user.status}). Confira se o token é do dono "${owner}" e tem Contents/Metadata read-only.`);
+  const own = user.repos.filter((r) => String(r.owner?.login || '').toLowerCase() === String(owner).toLowerCase());
+  if (!own.length && user.repos.length) throw new Error(`O token não pertence à conta "${owner}" (nenhum repositório dela visível).`);
+  return own;
 }
 
 async function readRaw(token, fullName, file) {
@@ -102,7 +118,7 @@ async function readRaw(token, fullName, file) {
   return res.text();
 }
 
-export async function discover({ token, org = DEFAULT_ORG, since = DEFAULT_SINCE, rootDir = defaultRoot, dryRun = false, listRepos = listOrgRepos, read = readRaw, sync = syncProject } = {}) {
+export async function discover({ token, org = DEFAULT_ORG, since = DEFAULT_SINCE, rootDir = defaultRoot, dryRun = false, listRepos = listOwnerRepos, read = readRaw, sync = syncProject } = {}) {
   const report = { enabled: Boolean(token), created: [], skipped: [], older: [], errors: [] };
   if (!token) return report;
 

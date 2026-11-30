@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseLovableReadme, parseLovableFile, classifyRepos, discover } from '../discover-lovable-repos.mjs';
+import { parseLovableReadme, parseLovableFile, classifyRepos, discover, listOwnerRepos } from '../discover-lovable-repos.mjs';
 import { syncProject, validateAll } from '../sync-lovable-growth-ops.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -86,4 +86,22 @@ test('erro em um repositório não interrompe os demais', async () => {
   });
   assert.equal(report.errors.length, 1);
   assert.equal(report.created.length, 1);
+});
+
+test('conta pessoal: /orgs 404 cai para /user/repos e filtra pelo dono', async () => {
+  const calls = [];
+  const request = async (_t, url) => {
+    calls.push(url);
+    if (url.startsWith('/orgs/')) return { status: 404, repos: null };
+    return { status: 200, repos: [{ ...repo('isday-lesgars'), owner: { login: 'gestaobankrio-code' } }, { ...repo('outra'), full_name: 'terceiro/outra', owner: { login: 'terceiro' } }] };
+  };
+  const repos = await listOwnerRepos('x', 'gestaobankrio-code', request);
+  assert.deepEqual(repos.map(r => r.name), ['isday-lesgars']);
+  assert.equal(calls.length, 2);
+});
+
+test('organização: usa /orgs quando existe; erro diferente de 404 não é mascarado', async () => {
+  const ok = await listOwnerRepos('x', 'org', async () => ({ status: 200, repos: [repo('a')] }));
+  assert.equal(ok.length, 1);
+  await assert.rejects(listOwnerRepos('x', 'org', async () => ({ status: 401, repos: null })), /HTTP 401/);
 });

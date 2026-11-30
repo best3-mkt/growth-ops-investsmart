@@ -41,8 +41,8 @@ Commit automático seguro ([skip ci] para evitar loops)
    O sincronizador possui um scanner nativo via expressões regulares que rejeita imediatamente qualquer payload que contenha tokens de API (`ghp_`, `sk-`, `Bearer`), chaves privadas, senhas ou dados pessoais de leads (ex: CPFs, e-mails reais de formulários).
 4. **Proteção Contra Loop Infinito:**  
    Os commits gerados pela esteira utilizam a tag `[skip ci]` e são assinados pelo `growth-ops-bot`. Os workflows verificam e ignoram commits com essa marcação.
-5. **Fallback por Agendamento:**  
-   O workflow central executa a cada 6 horas (`0 */6 * * *`) para reconciliar eventuais eventos que não tenham sido disparados em tempo real.
+5. **Descoberta por Agendamento:**  
+   O workflow central executa de hora em hora e cadastra projetos Lovable novos encontrados no GitHub da organização (seção 4).
 
 ---
 
@@ -62,7 +62,36 @@ O manifesto central registra o mapeamento completo e atualizado entre o ecossist
 
 ---
 
-## 4. Como Configurar um Novo Repositório de Landing Page
+## 4. Descoberta automática (padrão a partir de 30/11/2026)
+
+A Lovable não instala o aviso `notify-growth-ops.yml` no repositório da LP. Por isso, até 30/11/2026, nenhuma LP entrava sozinha no Growth Ops (todas foram cadastradas manualmente) e a rodada agendada não fazia nada.
+
+Agora o workflow `sync-lovable-growth-ops.yml` roda **de hora em hora** o script `scripts/discover-lovable-repos.mjs`, que:
+
+1. lista os repositórios da organização `gestaobankrio-code` (ignora arquivados, forks e o próprio Growth Ops);
+2. reconhece projetos Lovable pelo README (link `lovable.dev/projects/<uuid>` e "Live app") ou pelo arquivo `.lovable`;
+3. cadastra, pelo motor oficial `syncProject`, os que ainda não existem (chave `lovableProjectId`; repositório já mapeado também é ignorado), com status **A validar**;
+4. o passo seguinte do workflow dispara o Health Check só das LPs novas.
+
+Limites de segurança:
+- Só cadastra repositórios **criados a partir de 30/11/2026** (`DISCOVERY_SINCE`). Repositórios antigos fora do Growth Ops aparecem apenas no resumo da execução, para decisão manual.
+- Nunca altera nem apaga registros existentes; nunca lê dados de leads.
+- Sem o segredo abaixo, a descoberta fica desligada e nada muda.
+
+### Ativação (uma vez, por um administrador da organização)
+
+1. GitHub → Settings → Developer settings → **Fine-grained personal access tokens** → *Generate new token*.
+   - Resource owner: `gestaobankrio-code` · Repository access: **All repositories**.
+   - Permissões de repositório: **Contents: Read-only** e **Metadata: Read-only**. Nenhuma outra.
+   - Validade: até 1 ano (anote a data para renovar).
+   - Se a organização exigir aprovação de tokens, aprove em *Organization settings → Personal access tokens*.
+2. No repositório `growth-ops-investsmart` → Settings → Secrets and variables → Actions → *New repository secret*:
+   - Nome: `GROWTH_OPS_DISCOVERY_TOKEN` · Valor: o token gerado. Não grave o token em nenhum outro lugar.
+3. Teste: Actions → *Sync Lovable Growth Ops* → *Run workflow* (sem preencher campos). O resumo da execução mostra as LPs cadastradas.
+
+O aviso por repositório (seção 5) continua válido como caminho imediato, mas deixa de ser obrigatório.
+
+## 5. Como Configurar um Novo Repositório de Landing Page (opcional)
 
 Para que um novo projeto Lovable envie atualizações automáticas para o Growth Ops:
 
@@ -77,7 +106,7 @@ Para que um novo projeto Lovable envie atualizações automáticas para o Growth
 
 ---
 
-## 5. Suíte de Testes Automatizados
+## 6. Suíte de Testes Automatizados
 
 O script de sincronização inclui uma suíte completa de testes unitários e de integração cobrindo todos os cenários críticos:
 

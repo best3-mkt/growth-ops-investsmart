@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-30 — Cadastro automático de LPs novas da Lovable
+
+- Motivo: a LP `isday-lesgars` (30/11) não entrou no Growth Ops. A Lovable não instala o aviso `notify-growth-ops.yml` nos repositórios, e a rodada agendada do sync rodava sem dados e não fazia nada. Todas as LPs cadastradas até hoje entraram manualmente.
+- Novo `scripts/discover-lovable-repos.mjs`: lista os repositórios da organização, reconhece projetos Lovable pelo README/`.lovable` e cadastra os que faltam pelo motor oficial (`syncProject`), com status "A validar".
+- Só cadastra repositórios criados a partir de 30/11/2026. Os antigos fora do Growth Ops aparecem no resumo, sem cadastro automático. Não altera nem apaga registros existentes.
+- Workflow de sync passa a rodar de hora em hora, com testes da descoberta antes de executar; o Health Check das LPs novas é disparado em seguida.
+- Requer o segredo `GROWTH_OPS_DISCOVERY_TOKEN` (token só leitura). Sem ele, a descoberta fica desligada. Passo a passo em `docs/automacao-sincronizacao-lovable.md`, seção 4.
+
 ## 2026-11-30 — Health Check: conformidade de rastreamento
 
 - Novo bloco de conformidade (Meta Pixel), com regras em `docs/tracking/padrao-rastreamento-lps.md`:

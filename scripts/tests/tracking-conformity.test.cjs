@@ -208,6 +208,17 @@ test('Core Setup da Meta (caso real BeTratus): URL sem caminho não é acusada c
   assert.equal(r.reasons.some(x => x.check === 'url_obrigado'), false);
 });
 
+test('Lead do código (com eventID) + Lead automático da Meta (sem eventID) = duplicado com orientação', () => {
+  const item = baseItem({
+    tracking: {
+      meta: { pixelIds: ['350426613958835'], hits: [hit('load', 'PageView'), hit('submit', 'Lead'), hit('submit', 'Lead', { hasEventId: true })] }
+    }
+  });
+  const d = byId(trackingConformity(item, {}, { policy }), 'lead_unico');
+  assert.equal(d.result, 'falha');
+  assert.match(d.detail, /eventos automáticos/);
+});
+
 test('Pixel no ar diferente do cadastrado', () => {
   const item = baseItem({ tracking: { meta: { hits: [], pixelIds: ['328736425190714'] } } });
   const r = trackingConformity(item, { extra: { pixelId: '350426613958835' } }, { policy });

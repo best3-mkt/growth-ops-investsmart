@@ -489,8 +489,11 @@ function trackingConformity(item, record = {}, ctx = {}) {
 
   // T05 — Lead único por envio
   if (leadHits.length > 1) {
+    const mixed = leadHits.some(h => h.hasEventId) && leadHits.some(h => !h.hasEventId);
     push('lead_unico', 'Um Lead por envio', 'falha',
-      `${leadHits.length} eventos Lead para um único envio: conversões infladas e custo por lead subestimado.`, sev.leadDuplicado);
+      `${leadHits.length} eventos Lead para um único envio: conversões infladas e custo por lead subestimado.` +
+      (mixed ? ' Um deles sai sem eventID: provável recurso "eventos automáticos" da Meta. Desligar em Events Manager → Configurações → "Rastrear eventos automaticamente sem código".' : ''),
+      sev.leadDuplicado);
   } else if (leadHits.length === 1) {
     push('lead_unico', 'Um Lead por envio', 'ok', 'Um Lead por envio.');
   }

@@ -29,6 +29,8 @@ conhecimento do workspace (seção final), para construir as páginas já confor
 
 O Health Check lê a configuração do Pixel (`ProtectedDataMode`) e mostra isso como informação, não como defeito do código. Para conferir, use *Events Manager → dataset → Configurações → Restrições de dados*.
 
+**Eventos automáticos da Meta.** Com "Rastrear eventos automaticamente sem código" ligado no Events Manager (padrão para Pixels novos desde 03/08/2026), a Meta pode disparar `Lead` sozinha no clique do botão do formulário, sem `eventID` e mesmo quando o envio falha. Isso duplica as conversões; foi confirmado na BeTratus em 30/11/2026. Mantenha a opção **desligada** em todos os Pixels das LPs. O Health Check aponta o padrão (um `Lead` com `eventID` e outro sem).
+
 Exceções e severidades ficam em [`data/tracking-policy.json`](../../data/tracking-policy.json):
 
 - `lpsMidiaPaga`: LPs com tráfego pago. Nelas, sem Pixel ou sem Lead vira **Crítico**.

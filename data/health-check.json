@@ -1,11 +1,11 @@
 {
   "schema": "growth-ops-health-check-v2.0",
-  "generatedAt": "2026-11-29T21:47:36.016Z",
+  "generatedAt": "2026-11-30T03:25:41.659Z",
   "mode": "dry-run-funnel",
   "run": {
     "type": "completa"
   },
-  "runUrl": "https://github.com/gestaobankrio-code/growth-ops-investsmart/actions/runs/46313381480",
+  "runUrl": "https://github.com/gestaobankrio-code/growth-ops-investsmart/actions/runs/46346199790",
   "googleServiceAccount": null,
   "totals": {
     "total": 63,
@@ -14,7 +14,7 @@
     "critical": 6,
     "notTestable": 2,
     "online": 61,
-    "sendingLeads": 34,
+    "sendingLeads": 33,
     "notSendingLeads": 6,
     "conversionMonitored": 0,
     "converting": 0,
@@ -51,14 +51,14 @@
       "id": "lp-remix-of-profissao-de-elite-3",
       "ativo": "LP - Remix of Profissao de Elite - 3",
       "url": "https://profission-elite-hub.lovable.app",
-      "checkedAt": "2026-11-29T21:47:00.824Z",
+      "checkedAt": "2026-11-30T03:25:06.827Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://profission-elite-hub.lovable.app/",
         "rendered": true,
         "title": "Profissão de Elite — be.smart",
-        "loadMs": 1789,
+        "loadMs": 1636,
         "lcpMs": null,
         "jsErrors": [
           "F"
@@ -141,14 +141,14 @@
       "id": "lp-bancarios",
       "ativo": "LP - bancarios",
       "url": "https://smart-banking-leap.lovable.app",
-      "checkedAt": "2026-11-29T21:45:05.101Z",
+      "checkedAt": "2026-11-30T03:23:13.046Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://smart-banking-leap.lovable.app/",
         "rendered": true,
         "title": "InvestSmart XP — Sua Carreira Sem Teto Começa Aqui",
-        "loadMs": 1083,
+        "loadMs": 991,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -225,14 +225,14 @@
       "id": "lp-be-smart-home-plan",
       "ativo": "LP - Be Smart Home Plan",
       "url": "https://lpbesmart.lovable.app",
-      "checkedAt": "2026-11-29T21:45:31.163Z",
+      "checkedAt": "2026-11-30T03:23:39.019Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://lpbesmart.lovable.app/",
         "rendered": true,
         "title": "be.smart — Conquiste seu primeiro imóvel com planejamento",
-        "loadMs": 1734,
+        "loadMs": 1501,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -308,14 +308,14 @@
       "id": "lp-investsmart-flow",
       "ativo": "LP - InvestSmart Flow",
       "url": "https://abertura-filial.lovable.app",
-      "checkedAt": "2026-11-29T21:45:59.899Z",
+      "checkedAt": "2026-11-30T03:24:07.572Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://abertura-filial.lovable.app/",
         "rendered": true,
         "title": "InvestSmart — Estrutura institucional para assessores de investimento",
-        "loadMs": 2166,
+        "loadMs": 1448,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -392,14 +392,14 @@
       "id": "lp-profissao-de-elite-2",
       "ativo": "LP - Profissao de Elite - 2",
       "url": "https://profissaodeelite2.lovable.app",
-      "checkedAt": "2026-11-29T21:46:39.362Z",
+      "checkedAt": "2026-11-30T03:24:46.310Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://profissaodeelite2.lovable.app/",
         "rendered": true,
         "title": "Profissão de Elite — be.smart",
-        "loadMs": 1836,
+        "loadMs": 1894,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -473,14 +473,14 @@
       "id": "lp-smart-campus",
       "ativo": "LP - Smart Campus",
       "url": "https://uni-finance-bridge.lovable.app",
-      "checkedAt": "2026-11-29T21:47:14.935Z",
+      "checkedAt": "2026-11-30T03:25:20.794Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://uni-finance-bridge.lovable.app/",
         "rendered": true,
         "title": "Smart Campus — Mercado financeiro dentro da sua universidade",
-        "loadMs": 1853,
+        "loadMs": 1446,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -557,14 +557,14 @@
       "id": "lp-bikeletrica-is",
       "ativo": "LP - Bikeletrica Is",
       "url": "https://bikeletrica-is.lovable.app",
-      "checkedAt": "2026-11-29T21:41:27.032Z",
+      "checkedAt": "2026-11-30T03:19:45.133Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://bikeletrica-is.lovable.app/",
         "rendered": true,
         "title": "Concurso Cultural Corrida pelo Futuro | InvestSmart",
-        "loadMs": 1581,
+        "loadMs": 2214,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -633,14 +633,14 @@
       "id": "lp-consorcio-inteligente-simulador-85",
       "ativo": "LP - consorcio-inteligente-simulador-85",
       "url": "https://consorcio-inteligente-simulador-85.lovable.app",
-      "checkedAt": "2026-11-29T21:41:31.784Z",
+      "checkedAt": "2026-11-30T03:19:48.198Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://consorcio-inteligente-simulador-85.lovable.app/",
         "rendered": true,
         "title": "Simulador de Consórcio - Economia Sem Juros | Parcelas Reduzidas",
-        "loadMs": 1338,
+        "loadMs": 1505,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -708,18 +708,18 @@
       "id": "lp-besmart-parceiros",
       "ativo": "LP - Be.Smart Parceiros",
       "url": "https://be-smart-partner-connect.lovable.app",
-      "checkedAt": "2026-11-29T21:41:00.943Z",
+      "checkedAt": "2026-11-30T03:19:17.884Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://be-smart-partner-connect.lovable.app/",
         "rendered": true,
         "title": "Parceiros Comerciais | be.smart",
-        "loadMs": 1407,
+        "loadMs": 1102,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
-        "textLength": 4741,
+        "textLength": 4736,
         "looksLike404": false
       },
       "form": {
@@ -790,14 +790,14 @@
       "id": "lp-besmart-mag-connect",
       "ativo": "LP - BeSmart MAG Connect",
       "url": "https://carreiraelemdamedicina.lovable.app",
-      "checkedAt": "2026-11-29T21:41:09.336Z",
+      "checkedAt": "2026-11-30T03:19:26.562Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://carreiraelemdamedicina.lovable.app/",
         "rendered": true,
         "title": "Medicina além do que você imagina",
-        "loadMs": 1633,
+        "loadMs": 2247,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -868,17 +868,101 @@
       "verdictSince": "2026-11-25T19:30:14.499Z"
     },
     {
+      "id": "lp-indique-ganhe-5mil",
+      "ativo": "LP - Indique e Ganhe até R$ 5 mil",
+      "url": "https://indiqueeganhe5mil.lovable.app/",
+      "checkedAt": "2026-11-30T03:20:16.161Z",
+      "page": {
+        "online": true,
+        "httpStatus": 200,
+        "finalUrl": "https://indiqueeganhe5mil.lovable.app/",
+        "rendered": true,
+        "title": "InvestSmart — Ganhe até R$ 5 mil indicando um profissional bancário",
+        "loadMs": 2023,
+        "lcpMs": null,
+        "jsErrors": [],
+        "failedResources": 0,
+        "textLength": 4355,
+        "looksLike404": false
+      },
+      "form": {
+        "detected": true,
+        "provider": "Formulário HTML/React"
+      },
+      "funnel": {
+        "status": "Inconclusivo (envio não concluído)",
+        "destinations": [],
+        "requests": [],
+        "whatsapp": false,
+        "successMessage": false,
+        "clicks": [
+          "Quem pode indicar um profissional bancário? +",
+          "Preciso ser bancário para participar? +",
+          "Que tipo de profissional posso indicar? +",
+          "A indicação garante o pagamento da bonificação? +",
+          "Quando a bonificação é paga? +",
+          "Posso indicar mais de uma pessoa? +",
+          "A pessoa indicada precisa saber que foi indicada? +",
+          "Quero indicar"
+        ],
+        "fieldsFilled": 4,
+        "endpointProbes": [],
+        "backgroundRequests": [
+          "indiqueeganhe5mil.lovable.app/__l5e/trackevents"
+        ],
+        "successShown": false
+      },
+      "tracking": {
+        "tags": [],
+        "pixels": [],
+        "pageEvents": [],
+        "submitEvents": [],
+        "fbq": false,
+        "gtag": false
+      },
+      "conversion": {
+        "source": "google-sheet",
+        "auto": true,
+        "status": "Não monitorada",
+        "severity": "neutral",
+        "reason": "GOOGLE_SERVICE_ACCOUNT_JSON não configurado"
+      },
+      "destinationDocumented": true,
+      "online": true,
+      "httpStatus": 200,
+      "formDetected": true,
+      "formProvider": "Formulário HTML/React",
+      "conversionTest": "Inconclusivo (envio não concluído)",
+      "technicalStatus": "Atenção",
+      "note": "O robô não conseguiu concluir o envio (envio não concluído); nenhum dado saiu da página nem houve confirmação. Validar manualmente.",
+      "verdict": "Atenção",
+      "severity": "attention",
+      "score": 80,
+      "reasons": [
+        {
+          "severity": "attention",
+          "text": "O robô não conseguiu concluir o envio (envio não concluído); nenhum dado saiu da página nem houve confirmação. Validar manualmente."
+        },
+        {
+          "severity": "attention",
+          "text": "Nenhum pixel/tag de mensuração detectado (Meta, GTM ou GA4). Campanhas não conseguem otimizar."
+        }
+      ],
+      "previousVerdict": "Atenção",
+      "verdictSince": "2026-11-25T19:30:14.499Z"
+    },
+    {
       "id": "lp-investsmart-ride",
       "ativo": "LP - InvestSmart Ride",
       "url": "https://ride-your-ideas.lovable.app",
-      "checkedAt": "2026-11-29T21:42:04.722Z",
+      "checkedAt": "2026-11-30T03:20:23.745Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://ride-your-ideas.lovable.app/",
         "rendered": true,
         "title": "Concurso Cultural InvestSmart | Concorra a uma Bicicleta Elétrica",
-        "loadMs": 1128,
+        "loadMs": 1156,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -896,7 +980,6 @@
         "whatsapp": false,
         "successMessage": false,
         "clicks": [
-          "Participar agora",
           "Saiba mais",
           "Próximo passo",
           "Enviar minha participação",
@@ -952,14 +1035,14 @@
       "id": "lp-tatiana-guedes",
       "ativo": "LP - LP TATIANA GUEDES",
       "url": "https://patrociniosmartsummit.lovable.app",
-      "checkedAt": "2026-11-29T21:42:32.767Z",
+      "checkedAt": "2026-11-30T03:20:53.428Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://patrociniosmartsummit.lovable.app/",
         "rendered": true,
         "title": "Smart Summit — Patrocínio para marcas do mercado financeiro",
-        "loadMs": 1747,
+        "loadMs": 2005,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -977,11 +1060,12 @@
         "whatsapp": false,
         "successMessage": false,
         "clicks": [
+          "Agendar conversa",
           "Quero ser parceiro",
           "Agendar conversa",
           "Quero ser parceiro"
         ],
-        "fieldsFilled": 6,
+        "fieldsFilled": 9,
         "endpointProbes": [],
         "backgroundRequests": [
           "patrociniosmartsummit.lovable.app/__l5e/trackevents"
@@ -1029,14 +1113,14 @@
       "id": "lp-planeja-brasil",
       "ativo": "LP - Planeja Brasil",
       "url": "https://investsmart-form-hero.lovable.app",
-      "checkedAt": "2026-11-29T21:42:58.843Z",
+      "checkedAt": "2026-11-30T03:21:23.642Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://investsmart-form-hero.lovable.app/",
         "rendered": true,
         "title": "Planeja Brasil — Planejamento financeiro gratuito | InvestSmart XP",
-        "loadMs": 1762,
+        "loadMs": 2569,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -1111,14 +1195,14 @@
       "id": "lp-render-facil-simulador",
       "ativo": "LP - render-facil-simulador",
       "url": "https://render-facil-simulador.lovable.app",
-      "checkedAt": "2026-11-29T21:43:50.595Z",
+      "checkedAt": "2026-11-30T03:21:58.911Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://render-facil-simulador.lovable.app/",
         "rendered": true,
         "title": "Simulador de Renda Fixa Gratuito - Compare CDB, LCI, LCA e Letra de Câmbio",
-        "loadMs": 1072,
+        "loadMs": 1052,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -1187,14 +1271,14 @@
       "id": "lp-smart-conecta-renda-extra-facil",
       "ativo": "LP - Smart Conecta: Renda Extra Fácil",
       "url": "https://smart-network-rewards.lovable.app",
-      "checkedAt": "2026-11-29T21:44:16.516Z",
+      "checkedAt": "2026-11-30T03:22:25.235Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://smart-network-rewards.lovable.app/",
         "rendered": true,
         "title": "Rede Smart — Transforme sua rede de contatos em renda extra",
-        "loadMs": 1808,
+        "loadMs": 2223,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -1264,14 +1348,14 @@
       "id": "lp-recruta-day-betratus",
       "ativo": "LP - Recruta Day betratus",
       "url": "https://recrutadaybestratus.lovable.app",
-      "checkedAt": "2026-11-29T21:43:38.879Z",
+      "checkedAt": "2026-11-30T03:21:42.412Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://recrutadaybestratus.lovable.app/",
         "rendered": true,
         "title": "Recruta Day BeTratus 2026 · Encontro presencial em São Paulo",
-        "loadMs": 1806,
+        "loadMs": 2350,
         "lcpMs": null,
         "jsErrors": [
           "Unexpected token ':'"
@@ -1349,14 +1433,14 @@
       "id": "lp-calculadora-cdb-poupanca",
       "ativo": "LP - Calculadora CDB x Poupança",
       "url": "https://calculadora-rendafixa-investsmart.lovable.app",
-      "checkedAt": "2026-11-29T21:41:30.168Z",
+      "checkedAt": "2026-11-30T03:19:46.639Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://calculadora-rendafixa-investsmart.lovable.app/",
         "rendered": true,
         "title": "Quais investimentos rendem mais que a poupança?",
-        "loadMs": 2175,
+        "loadMs": 2166,
         "lcpMs": null,
         "jsErrors": [
           "Cannot read properties of null (reading 'addEventListener')",
@@ -1409,9 +1493,7 @@
         "backgroundRequests": [
           "calculadora-rendafixa-investsmart.lovable.app/__l5e/trackevents",
           "www.google.com/rmkt/collect/436517334/",
-          "www.google.com/rmkt/collect/930118473/",
-          "www.google.com/pagead/form-data/436517334",
-          "www.google.com/ccm/form-data/436517334"
+          "www.google.com/rmkt/collect/930118473/"
         ],
         "successShown": false
       },
@@ -1423,13 +1505,13 @@
         ],
         "pixels": [
           "Google Ads",
-          "Meta Pixel",
-          "GA4"
+          "GA4",
+          "Meta Pixel"
         ],
         "pageEvents": [
           "Google Ads: conversion",
-          "Meta Pixel: PageView",
           "GA4: page_view",
+          "Meta Pixel: PageView",
           "GA4: load"
         ],
         "submitEvents": [
@@ -1478,14 +1560,14 @@
       "id": "lp-compartilhado-meu-novo-lar-quiz",
       "ativo": "LP - [Compartilhado] Meu Novo Lar - Quiz",
       "url": "https://meu-novo-lar-compartilhado.lovable.app",
-      "checkedAt": "2026-11-29T21:40:34.136Z",
+      "checkedAt": "2026-11-30T03:18:54.075Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://meu-novo-lar-compartilhado.lovable.app/",
         "rendered": true,
         "title": "Diagnóstico Meu Novo Lar — be.smart",
-        "loadMs": 2028,
+        "loadMs": 2383,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -1565,14 +1647,14 @@
       "id": "lp-best-franquias",
       "ativo": "LP - Best Franquias",
       "url": "https://bestfranquia.lovable.app",
-      "checkedAt": "2026-11-29T21:41:11.705Z",
+      "checkedAt": "2026-11-30T03:19:31.441Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://bestfranquia.lovable.app/",
         "rendered": true,
         "title": "Best Franquias — Empreenda com um dos maiores ecossistemas financeiros",
-        "loadMs": 1941,
+        "loadMs": 2732,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -1598,11 +1680,14 @@
         "whatsapp": false,
         "successMessage": false,
         "clicks": [
+          "Quero ser franqueado",
           "Quero ser franqueado"
         ],
         "fieldsFilled": 8,
         "endpointProbes": [],
-        "backgroundRequests": [],
+        "backgroundRequests": [
+          "bestfranquia.lovable.app/__l5e/trackevents"
+        ],
         "successShown": false
       },
       "tracking": {
@@ -1648,14 +1733,14 @@
       "id": "lp-fla-nacao-maracana-22-10",
       "ativo": "LP - Fla Nação - Maracanã 22-10",
       "url": "https://fla-nacao-maracana.lovable.app",
-      "checkedAt": "2026-11-29T21:41:41.772Z",
+      "checkedAt": "2026-11-30T03:19:58.341Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://fla-nacao-maracana.lovable.app/",
         "rendered": true,
         "title": "Flamengo na Libertadores | Concorra a 2 pares de ingressos",
-        "loadMs": 934,
+        "loadMs": 958,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -1673,7 +1758,6 @@
         "whatsapp": false,
         "successMessage": false,
         "clicks": [
-          "Concorra",
           "Quero concorrer",
           "Concorra",
           "Quero concorrer"
@@ -1697,8 +1781,8 @@
           "Meta Pixel: PageView"
         ],
         "submitEvents": [
-          "Meta Pixel: Lead",
-          "Meta Pixel: PageView"
+          "Meta Pixel: PageView",
+          "Meta Pixel: Lead"
         ],
         "fbq": true,
         "gtag": false
@@ -1732,14 +1816,14 @@
       "id": "lp-maracana-flamengo-samyr",
       "ativo": "LP - Flamengo - Samyr",
       "url": "https://maracana-flamengo.lovable.app",
-      "checkedAt": "2026-11-29T21:41:42.002Z",
+      "checkedAt": "2026-11-30T03:20:00.781Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://maracana-flamengo.lovable.app/",
         "rendered": true,
         "title": "Flamengo na Libertadores | Concorra a 1 par de ingressos",
-        "loadMs": 3098,
+        "loadMs": 3502,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -1818,14 +1902,14 @@
       "id": "lp-flu-guerreiro-maracana-14-10",
       "ativo": "LP - Flu Guerreiro - Maracanã 14-10",
       "url": "https://flu-guerreiro-maracana.lovable.app",
-      "checkedAt": "2026-11-29T21:41:44.770Z",
+      "checkedAt": "2026-11-30T03:20:02.550Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://flu-guerreiro-maracana.lovable.app/",
         "rendered": true,
         "title": "Fluminense no Maracanã | Concorra a ingressos de camarote",
-        "loadMs": 3716,
+        "loadMs": 3932,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -1899,14 +1983,14 @@
       "id": "lp-maracana-fluminense-samyr",
       "ativo": "LP - Fluminense - Samyr",
       "url": "https://maracana-fluminense.lovable.app",
-      "checkedAt": "2026-11-29T21:41:52.140Z",
+      "checkedAt": "2026-11-30T03:20:08.646Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://maracana-fluminense.lovable.app/",
         "rendered": true,
         "title": "Fluminense no Maracanã | Concorra a 1 par de ingressos",
-        "loadMs": 3295,
+        "loadMs": 3602,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -1983,100 +2067,17 @@
       "verdictSince": "2026-11-25T19:30:14.499Z"
     },
     {
-      "id": "lp-indique-ganhe-5mil",
-      "ativo": "LP - Indique e Ganhe até R$ 5 mil",
-      "url": "https://indiqueeganhe5mil.lovable.app/",
-      "checkedAt": "2026-11-29T21:41:58.243Z",
-      "page": {
-        "online": true,
-        "httpStatus": 200,
-        "finalUrl": "https://indiqueeganhe5mil.lovable.app/",
-        "rendered": true,
-        "title": "InvestSmart — Ganhe até R$ 5 mil indicando um profissional bancário",
-        "loadMs": 1906,
-        "lcpMs": null,
-        "jsErrors": [],
-        "failedResources": 0,
-        "textLength": 4355,
-        "looksLike404": false
-      },
-      "form": {
-        "detected": true,
-        "provider": "Formulário HTML/React"
-      },
-      "funnel": {
-        "status": "Envia lead",
-        "destinations": [
-          "Função server da LP"
-        ],
-        "requests": [
-          {
-            "url": "https://indiqueeganhe5mil.lovable.app/_serverFn/e211e8c27eee0a1053129b7769a37cb2e31b3dc869a84a1c647eee19cfb57993",
-            "method": "POST",
-            "destination": "Função server da LP"
-          }
-        ],
-        "whatsapp": false,
-        "successMessage": false,
-        "clicks": [
-          "Enviar indicação →"
-        ],
-        "fieldsFilled": 4,
-        "endpointProbes": [],
-        "backgroundRequests": [],
-        "successShown": false
-      },
-      "tracking": {
-        "tags": [],
-        "pixels": [],
-        "pageEvents": [],
-        "submitEvents": [],
-        "fbq": false,
-        "gtag": false
-      },
-      "conversion": {
-        "source": "google-sheet",
-        "auto": true,
-        "status": "Não monitorada",
-        "severity": "neutral",
-        "reason": "GOOGLE_SERVICE_ACCOUNT_JSON não configurado"
-      },
-      "destinationDocumented": true,
-      "online": true,
-      "httpStatus": 200,
-      "formDetected": true,
-      "formProvider": "Formulário HTML/React",
-      "conversionTest": "Envia lead",
-      "technicalStatus": "Atenção",
-      "note": "Nenhum pixel/tag de mensuração detectado (Meta, GTM ou GA4). Campanhas não conseguem otimizar.",
-      "verdict": "Atenção",
-      "severity": "attention",
-      "score": 90,
-      "reasons": [
-        {
-          "severity": "ok",
-          "text": "Envio simulado chegou até: Função server da LP."
-        },
-        {
-          "severity": "attention",
-          "text": "Nenhum pixel/tag de mensuração detectado (Meta, GTM ou GA4). Campanhas não conseguem otimizar."
-        }
-      ],
-      "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-25T19:30:14.499Z"
-    },
-    {
       "id": "lp-isday-matrizrj",
       "ativo": "LP - Isday Matrizrj",
       "url": "https://isday-matrizrj.lovable.app",
-      "checkedAt": "2026-11-29T21:42:27.323Z",
+      "checkedAt": "2026-11-30T03:20:48.696Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://isday-matrizrj.lovable.app/",
         "rendered": true,
         "title": "IS Day 2026 | Matriz RJ — InvestSmart | Sua próxima carreira começa aqui",
-        "loadMs": 1680,
+        "loadMs": 1968,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -2150,14 +2151,14 @@
       "id": "lp-live-ao-vivo-melhor-profissao",
       "ativo": "LP - Live ao Vivo / Melhor Profissão",
       "url": "https://melhorprofissao.lovable.app",
-      "checkedAt": "2026-11-29T21:42:27.513Z",
+      "checkedAt": "2026-11-30T03:20:50.444Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://melhorprofissao.lovable.app/",
         "rendered": true,
         "title": "A Melhor Profissão · Live com Samyr Castro · Seg a qui, 18h",
-        "loadMs": 1671,
+        "loadMs": 1901,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -2238,14 +2239,14 @@
       "id": "lp-besmart",
       "ativo": "LP - Lp Besmart",
       "url": "https://lp-besmart.lovable.app",
-      "checkedAt": "2026-11-29T21:42:31.754Z",
+      "checkedAt": "2026-11-30T03:20:52.987Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://lp-besmart.lovable.app/",
         "rendered": true,
         "title": "be.smart | Todas as soluções financeiras em um só lugar",
-        "loadMs": 1622,
+        "loadMs": 2684,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -2319,18 +2320,18 @@
       "id": "lp-maracana-glow-experience",
       "ativo": "LP - Maracanã Glow Experience",
       "url": "https://maracana-glow-experience.lovable.app/",
-      "checkedAt": "2026-11-29T21:42:35.732Z",
+      "checkedAt": "2026-11-30T03:21:00.601Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://maracana-glow-experience.lovable.app/",
         "rendered": true,
         "title": "Torcida InvestSmart - Ganhe Ingressos VIP para o Maracanã",
-        "loadMs": 903,
+        "loadMs": 1155,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
-        "textLength": 3374,
+        "textLength": 3307,
         "looksLike404": false
       },
       "form": {
@@ -2406,18 +2407,18 @@
       "id": "lp-maracana-magic-landing",
       "ativo": "LP - Maracanã Magic Landing",
       "url": "https://maracana-purple-glow.lovable.app",
-      "checkedAt": "2026-11-29T21:42:44.189Z",
+      "checkedAt": "2026-11-30T03:21:03.005Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://maracana-purple-glow.lovable.app/",
         "rendered": true,
         "title": "Torcida InvestSmart - Ganhe Ingressos VIP para o Maracanã",
-        "loadMs": 2824,
+        "loadMs": 924,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
-        "textLength": 3317,
+        "textLength": 3383,
         "looksLike404": false
       },
       "form": {
@@ -2491,14 +2492,14 @@
       "id": "lp-meu-novo-lar-quiz",
       "ativo": "LP - Meu Novo Lar - Quiz",
       "url": "https://meu-novo-lar-quiz-2.lovable.app",
-      "checkedAt": "2026-11-29T21:42:51.364Z",
+      "checkedAt": "2026-11-30T03:21:08.381Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://meu-novo-lar-quiz-2.lovable.app/",
         "rendered": true,
         "title": "Diagnóstico Meu Novo Lar — be.smart",
-        "loadMs": 1718,
+        "loadMs": 2103,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -2578,14 +2579,14 @@
       "id": "lp-meu-novo-lar-samyr",
       "ativo": "LP - Meu Novo Lar - Samyr",
       "url": "https://meu-novo-lar-samyr.lovable.app",
-      "checkedAt": "2026-11-29T21:42:54.779Z",
+      "checkedAt": "2026-11-30T03:21:17.516Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://meu-novo-lar-samyr.lovable.app/",
         "rendered": true,
         "title": "be.smart — Conquiste seu primeiro imóvel com planejamento",
-        "loadMs": 1611,
+        "loadMs": 1874,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -2661,14 +2662,14 @@
       "id": "lp-patrocinio-smart-summit-samyr",
       "ativo": "LP - Patrocínio Smart Summit - Samyr",
       "url": "https://patrocinio-smart-summit-samyr.gestaobankrio.workers.dev",
-      "checkedAt": "2026-11-29T21:42:58.655Z",
+      "checkedAt": "2026-11-30T03:21:22.213Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://patrocinio-smart-summit-samyr.gestaobankrio.workers.dev/",
         "rendered": true,
         "title": "Smart Summit — Patrocínio para marcas do mercado financeiro",
-        "loadMs": 427,
+        "loadMs": 682,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -2694,7 +2695,6 @@
         "whatsapp": false,
         "successMessage": true,
         "clicks": [
-          "Quero ser parceiro",
           "Agendar conversa"
         ],
         "fieldsFilled": 3,
@@ -2745,14 +2745,14 @@
       "id": "lp-remix-of-meu-novo-lar-quiz",
       "ativo": "LP - Remix of Meu Novo Lar - Quiz",
       "url": "https://meu-novo-lar-quiz.lovable.app",
-      "checkedAt": "2026-11-29T21:43:42.545Z",
+      "checkedAt": "2026-11-30T03:21:57.684Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://meu-novo-lar-quiz.lovable.app/",
         "rendered": true,
         "title": "Diagnóstico Meu Novo Lar",
-        "loadMs": 1609,
+        "loadMs": 1441,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -2832,14 +2832,14 @@
       "id": "lp-seguro-de-vida-patrimonial",
       "ativo": "LP - Seguro de vida Patrimonial",
       "url": "https://segurodevidapatrimonial.lovable.app",
-      "checkedAt": "2026-11-29T21:44:01.979Z",
+      "checkedAt": "2026-11-30T03:22:11.859Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://segurodevidapatrimonial.lovable.app/",
         "rendered": true,
         "title": "Seguro de Vida Patrimonial be.smart",
-        "loadMs": 2299,
+        "loadMs": 2032,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -2913,14 +2913,14 @@
       "id": "lp-simulador-consorcio-20262-organico",
       "ativo": "LP - Simulador Consórcio 2026.2 - Orgânico",
       "url": "https://simuladorconsorcio2026-organico.lovable.app",
-      "checkedAt": "2026-11-29T21:44:03.576Z",
+      "checkedAt": "2026-11-30T03:22:13.304Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://simuladorconsorcio2026-organico.lovable.app/",
         "rendered": true,
         "title": "Simulador de Consórcio be.smart — parcelas reduzidas",
-        "loadMs": 1471,
+        "loadMs": 2129,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -3002,14 +3002,14 @@
       "id": "lp-smart-campus-investsmart-xp",
       "ativo": "LP - Smart Campus - InvestSmart XP",
       "url": "https://smartcampus-is.lovable.app",
-      "checkedAt": "2026-11-29T21:44:14.376Z",
+      "checkedAt": "2026-11-30T03:22:19.874Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://smartcampus-is.lovable.app/",
         "rendered": true,
         "title": "Smart Campus — InvestSmart XP",
-        "loadMs": 1893,
+        "loadMs": 2068,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -3083,14 +3083,14 @@
       "id": "lp-smart-summit-miami-2026",
       "ativo": "LP - Smart Summit - MIAMI",
       "url": "https://ss-miami.lovable.app",
-      "checkedAt": "2026-11-29T21:44:18.511Z",
+      "checkedAt": "2026-11-30T03:22:28.131Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://ss-miami.lovable.app/",
         "rendered": true,
         "title": "Smart Summit Miami 2026 — Guia do Participante",
-        "loadMs": 2798,
+        "loadMs": 3522,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -3168,18 +3168,18 @@
       "id": "lp-smartcarreiras-samyr",
       "ativo": "LP - smartcarreiras-samyr",
       "url": "https://convite.smartcarreiras.com.br/",
-      "checkedAt": "2026-11-29T21:44:27.945Z",
+      "checkedAt": "2026-11-30T03:22:28.291Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://convite.smartcarreiras.com.br/",
         "rendered": true,
         "title": "Smart carreiras — smart carreiras",
-        "loadMs": 902,
+        "loadMs": 989,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
-        "textLength": 1966,
+        "textLength": 1911,
         "looksLike404": false
       },
       "form": {
@@ -3206,6 +3206,7 @@
         "fieldsFilled": 7,
         "endpointProbes": [],
         "backgroundRequests": [
+          "www.youtube-nocookie.com/youtubei/v1/log_event",
           "forms.hsforms.com/embed/v3/counters.gif"
         ],
         "successShown": false
@@ -3251,14 +3252,14 @@
       "id": "lp-vasco-gigante-maracana-20-10",
       "ativo": "LP - Vasco Gigante - Maracanã 20-10",
       "url": "https://maracana-vasco.lovable.app",
-      "checkedAt": "2026-11-29T21:44:30.488Z",
+      "checkedAt": "2026-11-30T03:22:38.431Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://maracana-vasco.lovable.app/",
         "rendered": true,
         "title": "Vasco na Sul-Americana | Concorra a 1 par de ingressos",
-        "loadMs": 2655,
+        "loadMs": 2667,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -3334,14 +3335,14 @@
       "id": "lp-copia-campanha-bike-eletrica",
       "ativo": "LP - [Cópia] - Campanha Bike Eletrica",
       "url": "https://campanhabikeletrica.lovable.app",
-      "checkedAt": "2026-11-29T21:40:34.136Z",
+      "checkedAt": "2026-11-30T03:18:54.076Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://campanhabikeletrica.lovable.app/",
         "rendered": true,
         "title": "Concurso InvestSmart | Concorra a uma Bicicleta Elétrica",
-        "loadMs": 1957,
+        "loadMs": 1622,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -3434,14 +3435,14 @@
       "id": "lp-investsmart-xp",
       "ativo": "LP - Investsmart Xp",
       "url": "https://investsmart-xp.lovable.app",
-      "checkedAt": "2026-11-29T21:42:06.657Z",
+      "checkedAt": "2026-11-30T03:20:33.113Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://investsmart-xp.lovable.app/",
         "rendered": true,
         "title": "Assessor de investimentos profissional | InvestSmart XP",
-        "loadMs": 2294,
+        "loadMs": 2678,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -3471,7 +3472,9 @@
         ],
         "fieldsFilled": 5,
         "endpointProbes": [],
-        "backgroundRequests": [],
+        "backgroundRequests": [
+          "investsmart-xp.lovable.app/__l5e/trackevents"
+        ],
         "successShown": false
       },
       "tracking": {
@@ -3521,14 +3524,14 @@
       "id": "lp-planeja-brasil-12-dobras",
       "ativo": "LP - Planeja Brasil - 12 Dobras",
       "url": "https://planejamento-financeiro-personalizado.lovable.app",
-      "checkedAt": "2026-11-29T21:43:05.316Z",
+      "checkedAt": "2026-11-30T03:21:25.140Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://planejamento-financeiro-personalizado.lovable.app/",
         "rendered": true,
         "title": "Planeja Brasil — Planejamento financeiro gratuito | InvestSmart XP",
-        "loadMs": 2517,
+        "loadMs": 3201,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -3622,14 +3625,14 @@
       "id": "lp-raio-x-diagnostico-patrimonial",
       "ativo": "LP - Raio-X Diagnóstico Patrimonial",
       "url": "https://diagnosticopatrimonial-investsmart.lovable.app",
-      "checkedAt": "2026-11-29T21:43:30.602Z",
+      "checkedAt": "2026-11-30T03:21:37.632Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://diagnosticopatrimonial-investsmart.lovable.app/",
         "rendered": true,
         "title": "Raio-X Diagnóstico Patrimonial | InvestSmart",
-        "loadMs": 1407,
+        "loadMs": 1459,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -3731,14 +3734,14 @@
       "id": "lp-smartsummit-miami",
       "ativo": "LP - smartsummit-miami",
       "url": "https://smartsummit-miami.lovable.app",
-      "checkedAt": "2026-11-29T21:44:29.774Z",
+      "checkedAt": "2026-11-30T03:22:33.257Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://smartsummit-miami.lovable.app/",
         "rendered": true,
         "title": "Smart Summit Miami 2026 | Sponsorship Packages",
-        "loadMs": 1938,
+        "loadMs": 1982,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -3762,7 +3765,7 @@
           }
         ],
         "whatsapp": false,
-        "successMessage": true,
+        "successMessage": false,
         "clicks": [
           "Send me the sponsor kit ›"
         ],
@@ -3771,7 +3774,7 @@
         "backgroundRequests": [
           "smartsummit-miami.lovable.app/__l5e/trackevents"
         ],
-        "successShown": true
+        "successShown": false
       },
       "tracking": {
         "tags": [
@@ -3824,7 +3827,7 @@
       "id": "lp-besmart-partner-hub",
       "ativo": "LP - Be.Smart Partner Hub",
       "url": "",
-      "checkedAt": "2026-11-29T21:41:04.939Z",
+      "checkedAt": "2026-11-30T03:19:22.065Z",
       "page": {
         "online": null,
         "httpStatus": null,
@@ -3885,7 +3888,7 @@
       "id": "lp-elite-path-finder",
       "ativo": "LP - Elite Path Finder",
       "url": "",
-      "checkedAt": "2026-11-29T21:41:41.772Z",
+      "checkedAt": "2026-11-30T03:19:58.341Z",
       "page": {
         "online": null,
         "httpStatus": null,
@@ -3946,14 +3949,14 @@
       "id": "lp-abertura-de-filial",
       "ativo": "LP - Abra sua Filial",
       "url": "https://aberturadefilial02.lovable.app/",
-      "checkedAt": "2026-11-29T21:40:34.136Z",
+      "checkedAt": "2026-11-30T03:18:54.076Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://aberturadefilial02.lovable.app/",
         "rendered": true,
         "title": "Abra uma filial InvestSmart | Estrutura para assessores consolidados",
-        "loadMs": 2330,
+        "loadMs": 2660,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4045,14 +4048,14 @@
       "id": "lp-besmart-recruit-day",
       "ativo": "LP - Be.Smart Recruit Day",
       "url": "https://recruit-shine-leap.lovable.app",
-      "checkedAt": "2026-11-29T21:41:04.939Z",
+      "checkedAt": "2026-11-30T03:19:22.065Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://recruit-shine-leap.lovable.app/",
         "rendered": true,
         "title": "Be.smart Recruta Day - Seu Talento em alta no mercado financeiro",
-        "loadMs": 1138,
+        "loadMs": 1422,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4141,14 +4144,14 @@
       "id": "lp-betratus-corretores-seguro-vida",
       "ativo": "LP - BeTratus - Corretores de Seguro de Vida",
       "url": "https://betratus.lovable.app",
-      "checkedAt": "2026-11-29T21:41:16.331Z",
+      "checkedAt": "2026-11-30T03:19:40.540Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://betratus.lovable.app/",
         "rendered": true,
         "title": "BeTratus | Venda mais Seguro de Vida",
-        "loadMs": 2126,
+        "loadMs": 2072,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4192,8 +4195,7 @@
           "Meta Pixel: PageView"
         ],
         "submitEvents": [
-          "Meta Pixel: Lead",
-          "Meta Pixel: PageView"
+          "Meta Pixel: Lead"
         ],
         "fbq": true,
         "gtag": false
@@ -4229,14 +4231,14 @@
       "id": "lp-consorciobesmartgeral",
       "ativo": "LP - Consorciobesmartgeral",
       "url": "https://consorciobesmartgeral.lovable.app",
-      "checkedAt": "2026-11-29T21:41:38.269Z",
+      "checkedAt": "2026-11-30T03:19:55.895Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://consorciobesmartgeral.lovable.app/",
         "rendered": true,
         "title": "Consórcio be.smart | Imóvel, carro ou moto sem juros",
-        "loadMs": 1470,
+        "loadMs": 1517,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4317,14 +4319,14 @@
       "id": "lp-dolarizacao-patrimonial",
       "ativo": "LP - InvestSmart - Dolarização Patrimonial",
       "url": "https://campanha-dolarizacao.lovable.app",
-      "checkedAt": "2026-11-29T21:42:02.392Z",
+      "checkedAt": "2026-11-30T03:20:18.269Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://campanha-dolarizacao.lovable.app/",
         "rendered": true,
         "title": "Proteja seu patrimônio em dólar | InvestSmart",
-        "loadMs": 1936,
+        "loadMs": 2152,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4396,14 +4398,14 @@
       "id": "lp-is-day-10-de-fevereiro",
       "ativo": "LP - IS DAY - 10 de fevereiro",
       "url": "https://smart-recruit-shine.lovable.app",
-      "checkedAt": "2026-11-29T21:42:11.488Z",
+      "checkedAt": "2026-11-30T03:20:38.624Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://smart-recruit-shine.lovable.app/",
         "rendered": true,
         "title": "IS DAY - Seu Talento em alta no mercado financeiro",
-        "loadMs": 1482,
+        "loadMs": 1597,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4439,9 +4441,7 @@
             "detail": "Edge Function respondeu 200 ao preflight"
           }
         ],
-        "backgroundRequests": [
-          "smart-recruit-shine.lovable.app/__l5e/trackevents"
-        ],
+        "backgroundRequests": [],
         "successShown": false
       },
       "tracking": {
@@ -4489,14 +4489,14 @@
       "id": "lp-is-day-atibaia",
       "ativo": "LP - IS Day Atibaia",
       "url": "https://is-day-atibaia.lovable.app",
-      "checkedAt": "2026-11-29T21:42:16.236Z",
+      "checkedAt": "2026-11-30T03:20:39.623Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://is-day-atibaia.lovable.app/",
         "rendered": true,
         "title": "IS Day Atibaia | Carreira no Mercado Financeiro | InvestSmart",
-        "loadMs": 1061,
+        "loadMs": 1369,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4582,14 +4582,14 @@
       "id": "lp-is-day-atibaia-organico",
       "ativo": "LP - IS Day Atibaia - Orgânico",
       "url": "https://isdayatibaia.lovable.app",
-      "checkedAt": "2026-11-29T21:42:16.889Z",
+      "checkedAt": "2026-11-30T03:20:43.068Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://isdayatibaia.lovable.app/",
         "rendered": true,
         "title": "IS Day Atibaia | Carreira no Mercado Financeiro | InvestSmart",
-        "loadMs": 983,
+        "loadMs": 1343,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4613,7 +4613,7 @@
           }
         ],
         "whatsapp": false,
-        "successMessage": false,
+        "successMessage": true,
         "clicks": [
           "Quero participar do IS DAY"
         ],
@@ -4628,7 +4628,7 @@
         "backgroundRequests": [
           "isdayatibaia.lovable.app/__l5e/trackevents"
         ],
-        "successShown": false
+        "successShown": true
       },
       "tracking": {
         "tags": [
@@ -4675,14 +4675,14 @@
       "id": "lp-is-day-atibaia-vinhedo",
       "ativo": "LP - IS Day Atibaia + Vinhedo",
       "url": "https://is-day-atibaia-vinhedo.lovable.app",
-      "checkedAt": "2026-11-29T21:42:21.708Z",
+      "checkedAt": "2026-11-30T03:20:45.213Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://is-day-atibaia-vinhedo.lovable.app/",
         "rendered": true,
         "title": "IS Day Atibaia + Vinhedo | Carreira no Mercado Financeiro",
-        "loadMs": 1519,
+        "loadMs": 990,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4718,9 +4718,7 @@
             "detail": "Edge Function respondeu 200 ao preflight"
           }
         ],
-        "backgroundRequests": [
-          "is-day-atibaia-vinhedo.lovable.app/__l5e/trackevents"
-        ],
+        "backgroundRequests": [],
         "successShown": false
       },
       "tracking": {
@@ -4768,14 +4766,14 @@
       "id": "lp-is-day-matriz-rj-1411",
       "ativo": "LP - IS Day Matriz RJ - 14/11",
       "url": "https://isday-matriz.lovable.app",
-      "checkedAt": "2026-11-29T21:42:22.122Z",
+      "checkedAt": "2026-11-30T03:20:47.655Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://isday-matriz.lovable.app/",
         "rendered": true,
         "title": "IS Day Matriz RJ | Carreira no Mercado Financeiro | InvestSmart",
-        "loadMs": 1208,
+        "loadMs": 1128,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4811,9 +4809,7 @@
             "detail": "Edge Function respondeu 200 ao preflight"
           }
         ],
-        "backgroundRequests": [
-          "isday-matriz.lovable.app/__l5e/trackevents"
-        ],
+        "backgroundRequests": [],
         "successShown": false
       },
       "tracking": {
@@ -4862,14 +4858,14 @@
       "id": "lp-planeja-brasil-organico",
       "ativo": "LP - Planeja Brasil - Orgânico",
       "url": "https://planejamento-financeiro.investsmart.com.br/",
-      "checkedAt": "2026-11-29T21:43:07.252Z",
+      "checkedAt": "2026-11-30T03:21:25.733Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://planejamento-financeiro.investsmart.com.br/",
         "rendered": true,
         "title": "Planeja Brasil — Planejamento financeiro gratuito | InvestSmart XP",
-        "loadMs": 1012,
+        "loadMs": 1024,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4883,13 +4879,19 @@
       "funnel": {
         "status": "Envia lead",
         "destinations": [
-          "n8n"
+          "n8n",
+          "Função server da LP"
         ],
         "requests": [
           {
             "url": "https://n8n.investsmart.com.br/webhook/fce8c951-5761-4718-a4c3-433a9d4e224e",
             "method": "POST",
             "destination": "n8n"
+          },
+          {
+            "url": "https://planejamento-financeiro.investsmart.com.br/_serverFn/7814168f7a318d2cec2203a12dd74f0cfc25a41663c741de460a54f5fc0c42d2",
+            "method": "POST",
+            "destination": "Função server da LP"
           }
         ],
         "whatsapp": false,
@@ -4906,7 +4908,9 @@
           }
         ],
         "backgroundRequests": [
-          "fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws/events"
+          "fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws/events",
+          "snofje0za8n8.cloud.run/events",
+          "planejamento-financeiro.investsmart.com.br/cdn-cgi/rum"
         ],
         "successShown": false
       },
@@ -4946,14 +4950,14 @@
       "formProvider": "Formulário HTML/React",
       "conversionTest": "Envia lead",
       "technicalStatus": "Operacional",
-      "note": "Envio simulado chegou até: n8n.",
+      "note": "Envio simulado chegou até: n8n, Função server da LP.",
       "verdict": "OK",
       "severity": "ok",
       "score": 100,
       "reasons": [
         {
           "severity": "ok",
-          "text": "Envio simulado chegou até: n8n."
+          "text": "Envio simulado chegou até: n8n, Função server da LP."
         }
       ],
       "previousVerdict": "OK",
@@ -4963,14 +4967,14 @@
       "id": "lp-planeja-brasil-samyr",
       "ativo": "LP - Planeja Brasil - Samyr",
       "url": "https://seu-planejamento-financeiro.investsmart.com.br",
-      "checkedAt": "2026-11-29T21:43:10.976Z",
+      "checkedAt": "2026-11-30T03:21:30.560Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://seu-planejamento-financeiro.investsmart.com.br/",
         "rendered": true,
         "title": "Planeja Brasil — Planejamento financeiro gratuito | InvestSmart XP",
-        "loadMs": 2549,
+        "loadMs": 2990,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -5007,6 +5011,7 @@
           }
         ],
         "backgroundRequests": [
+          "seu-planejamento-financeiro.investsmart.com.br/__l5e/trackevents",
           "fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws/events"
         ],
         "successShown": false
@@ -5064,14 +5069,14 @@
       "id": "lp-planeja-brasil-trafego-pago",
       "ativo": "LP - Planeja Brasil - Tráfego Pago",
       "url": "https://planejamento-financeiro01.lovable.app",
-      "checkedAt": "2026-11-29T21:43:14.356Z",
+      "checkedAt": "2026-11-30T03:21:31.089Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://planejamento-financeiro01.lovable.app/",
         "rendered": true,
         "title": "Planeja Brasil — Planejamento financeiro gratuito | InvestSmart XP",
-        "loadMs": 2471,
+        "loadMs": 3096,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -5165,18 +5170,18 @@
       "id": "lp-profissao-elite-cidades-brasil",
       "ativo": "LP - Profissão de Elite - Cidades do Brasil",
       "url": "https://profissao-elite.lovable.app",
-      "checkedAt": "2026-11-29T21:43:26.896Z",
+      "checkedAt": "2026-11-30T03:21:37.269Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://profissao-elite.lovable.app/",
         "rendered": true,
         "title": "Smart carreiras — smart carreiras",
-        "loadMs": 2413,
+        "loadMs": 2502,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
-        "textLength": 2104,
+        "textLength": 2101,
         "looksLike404": false
       },
       "form": {
@@ -5186,23 +5191,31 @@
       "funnel": {
         "status": "Envia lead",
         "destinations": [
-          "Função server da LP"
+          "Função server da LP",
+          "WhatsApp"
         ],
         "requests": [
           {
             "url": "https://profissao-elite.lovable.app/_serverFn/e211e8c27eee0a1053129b7769a37cb2e31b3dc869a84a1c647eee19cfb57993",
             "method": "POST",
             "destination": "Função server da LP"
+          },
+          {
+            "url": "https://api.whatsapp.com/send/?phone=5521920063523&text=Ol%C3%A1%21+Tenho+interesse+no+programa+Smart+Carreiras&type=phone_number&app_absent=0",
+            "method": "GET",
+            "destination": "WhatsApp"
           }
         ],
-        "whatsapp": false,
+        "whatsapp": true,
         "successMessage": false,
         "clicks": [
           "ENVIAR"
         ],
         "fieldsFilled": 7,
         "endpointProbes": [],
-        "backgroundRequests": [],
+        "backgroundRequests": [
+          "www.youtube-nocookie.com/youtubei/v1/log_event"
+        ],
         "successShown": false
       },
       "tracking": {
@@ -5235,14 +5248,14 @@
       "formProvider": "Formulário HTML/React",
       "conversionTest": "Envia lead",
       "technicalStatus": "Operacional",
-      "note": "Envio simulado chegou até: Função server da LP.",
+      "note": "Envio simulado chegou até: Função server da LP, WhatsApp.",
       "verdict": "OK",
       "severity": "ok",
       "score": 100,
       "reasons": [
         {
           "severity": "ok",
-          "text": "Envio simulado chegou até: Função server da LP."
+          "text": "Envio simulado chegou até: Função server da LP, WhatsApp."
         }
       ],
       "previousVerdict": "OK",
@@ -5252,14 +5265,14 @@
       "id": "lp-remix-of-is-day-10-de-fevereiro",
       "ativo": "LP - Remix of IS DAY - 10 de fevereiro",
       "url": "https://finance-talent-spot.lovable.app",
-      "checkedAt": "2026-11-29T21:43:42.358Z",
+      "checkedAt": "2026-11-30T03:21:53.345Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://finance-talent-spot.lovable.app/",
         "rendered": true,
         "title": "IS DAY - Seu Talento em alta no mercado financeiro",
-        "loadMs": 1035,
+        "loadMs": 1222,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -5295,9 +5308,7 @@
             "detail": "Edge Function respondeu 200 ao preflight"
           }
         ],
-        "backgroundRequests": [
-          "finance-talent-spot.lovable.app/__l5e/trackevents"
-        ],
+        "backgroundRequests": [],
         "successShown": false
       },
       "tracking": {
@@ -5345,14 +5356,14 @@
       "id": "lp-simulador-consorcio-20262-trafego-pago",
       "ativo": "LP - Simulador Consórcio 2026.2 - Tráfego pago",
       "url": "https://simuladorconsorcio2026.lovable.app",
-      "checkedAt": "2026-11-29T21:44:04.901Z",
+      "checkedAt": "2026-11-30T03:22:16.094Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://simuladorconsorcio2026.lovable.app/",
         "rendered": true,
         "title": "Simulador de Consórcio be.smart — parcelas reduzidas",
-        "loadMs": 1731,
+        "loadMs": 2286,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -5440,18 +5451,18 @@
       "id": "lp-smart-carreiras",
       "ativo": "LP - Smart Carreiras",
       "url": "https://smartcarreiras.com.br/",
-      "checkedAt": "2026-11-29T21:44:14.911Z",
+      "checkedAt": "2026-11-30T03:22:24.179Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://smartcarreiras.com.br/",
         "rendered": true,
         "title": "Smart carreiras — smart carreiras",
-        "loadMs": 1066,
+        "loadMs": 1040,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
-        "textLength": 1964,
+        "textLength": 1911,
         "looksLike404": false
       },
       "form": {

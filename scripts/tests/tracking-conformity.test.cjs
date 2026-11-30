@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  trackingConformity, parseMetaHit, buildPixelUsage, verdictFor, loadTrackingPolicy, isThankYouUrl
+  trackingConformity, parseMetaHit, buildPixelUsage, verdictFor, loadTrackingPolicy, isThankYouUrl, detectsCoreSetup
 } = require('../health-check-lps.cjs');
 
 const ORIGIN = 'https://exemplo.lovable.app';
@@ -183,6 +183,29 @@ test('Sem Lead e sem chegar à confirmação = inconclusivo (não acusa defeito)
   const inline = baseItem({ funnel: { status: 'Envia lead', destinations: [], endpointProbes: [], successMessage: true },
     tracking: { meta: { pixelIds: ['1'], hits: [hit('load', 'PageView')] } } });
   assert.equal(byId(trackingConformity(inline, {}, { policy }), 'lead_padrao').result, 'falha');
+});
+
+test('Core Setup da Meta (caso real BeTratus): URL sem caminho não é acusada como defeito de código', () => {
+  const config = 'fbq.registerPlugin(...);instance.optIn("350426613958835","ProtectedDataMode", true);instance.optIn("350426613958835","UnwantedData", true)';
+  assert.equal(detectsCoreSetup(config, '350426613958835'), true);
+  assert.equal(detectsCoreSetup(config, '328736425190714'), false);
+  assert.equal(detectsCoreSetup('optIn("350426613958835","ProtectedDataMode", false)', '350426613958835'), false);
+
+  const item = baseItem({
+    tracking: {
+      meta: {
+        pixelIds: ['350426613958835'], coreSetup: ['350426613958835'],
+        hits: [hit('load', 'PageView'), hit('submit', 'PageView'), hit('submit', 'Lead', { hasEventId: true })]
+      },
+      urlTrail: [{ phase: 'submit', url: `${ORIGIN}/obrigado` }],
+      thankYouProbe: { url: `${ORIGIN}/obrigado`, leadOnDirectVisit: false, events: ['PageView'], error: null }
+    }
+  });
+  const r = trackingConformity(item, {}, { policy });
+  assert.equal(byId(r, 'url_obrigado').result, 'alerta');
+  assert.match(byId(r, 'url_obrigado').detail, /Core Setup/);
+  assert.ok(r.reasons.some(x => x.check === 'core_setup' && x.severity === 'neutral'));
+  assert.equal(r.reasons.some(x => x.check === 'url_obrigado'), false);
 });
 
 test('Pixel no ar diferente do cadastrado', () => {

@@ -23,6 +23,12 @@ conhecimento do workspace (seção final), para construir as páginas já confor
 | 8 | **O obrigado só dispara `Lead` se houve envio nesta sessão** (marcador em `sessionStorage` gravado no envio e consumido uma vez). | Recarga, botão voltar, link compartilhado e robôs viram conversão falsa. | Abre o obrigado diretamente, sem envio, e verifica se sai `Lead`. |
 | 9 | **Pixel só depois do consentimento de publicidade**, com banner e opção de recusar. O consentimento comercial do formulário não autoriza publicidade. | LGPD e consistência da medição entre LPs. | Detecta banner, Pixel antes do aceite, ou Pixel sem nenhum banner. |
 
+**Core Setup (dados protegidos da Meta).** Datasets de categorias restritas (seguros, serviços financeiros, saúde etc.) podem estar em *Core Setup*. Nesse modo, a própria Meta remove da URL de todos os eventos tudo o que vem depois do domínio. Exemplo confirmado em 30/11/2026: Pixel `350426613958835` (BeTratus). Nesses datasets:
+- a regra 7 não se aplica;
+- **conversão personalizada por URL nunca conta**, e a campanha deve otimizar pelo evento padrão `Lead`.
+
+O Health Check lê a configuração do Pixel (`ProtectedDataMode`) e mostra isso como informação, não como defeito do código. Para conferir, use *Events Manager → dataset → Configurações → Restrições de dados*.
+
 Exceções e severidades ficam em [`data/tracking-policy.json`](../../data/tracking-policy.json):
 
 - `lpsMidiaPaga`: LPs com tráfego pago. Nelas, sem Pixel ou sem Lead vira **Crítico**.

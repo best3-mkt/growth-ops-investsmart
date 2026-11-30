@@ -277,6 +277,12 @@ function parseMetaHit(reqUrl, postData = '') {
   };
 }
 
+/** O config do Pixel (signals/config/<id>) declara optIn(<id>, "ProtectedDataMode", true) quando o dataset está em Core Setup. */
+function detectsCoreSetup(configBody, pixelId) {
+  if (!configBody || !/^\d{14,17}$/.test(String(pixelId))) return false;
+  return new RegExp(`optIn\\(\\s*"${pixelId}"\\s*,\\s*"ProtectedDataMode"\\s*,\\s*true`).test(configBody);
+}
+
 function isThankYouUrl(value) {
   try { return THANK_YOU_PATH.test(new URL(value).pathname); } catch (error) { return false; }
 }
@@ -497,7 +503,13 @@ function trackingConformity(item, record = {}, ctx = {}) {
   }
 
   // T07 — Eventos registrados na URL do obrigado (conversões personalizadas por URL)
-  if (thankYou && submitHits.length) {
+  const coreSetup = (meta.coreSetup || []).filter(id => pixelIds.includes(id));
+  if (coreSetup.length) {
+    // Não é defeito do código: a Meta remove o caminho da URL de todos os eventos desse dataset.
+    const detail = `Dataset ${coreSetup.join(', ')} em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: "URL contém obrigado") nunca conta; a campanha deve otimizar pelo evento padrão Lead.`;
+    push('url_obrigado', 'Evento na URL do obrigado', 'alerta', detail);
+    reasons.push({ severity: 'neutral', text: detail, check: 'core_setup' });
+  } else if (thankYou && submitHits.length) {
     const tyPath = urlPath(thankYou.url);
     const onThankYou = submitHits.some(h => h.dlPath && h.dlPath === tyPath);
     if (!onThankYou) {
@@ -894,7 +906,7 @@ async function checkLandingPage(browser, record) {
     tracking: {
       tags: [], pixels: [], pageEvents: [], submitEvents: [],
       // conformidade: cada hit do Meta Pixel (sem dados pessoais: só evento, pixel, eventID sim/não e caminho da URL)
-      meta: { hits: [], pixelIds: [] },
+      meta: { hits: [], pixelIds: [], coreSetup: [] },
       urlTrail: [],
       consent: { bannerDetected: false, accepted: false, pixelBeforeConsent: false },
       thankYouProbe: null,
@@ -939,6 +951,16 @@ async function checkLandingPage(browser, record) {
 
   page.on('pageerror', error => {
     if (item.page.jsErrors.length < 5) item.page.jsErrors.push(String(error.message || error).slice(0, 200));
+  });
+
+  // Core Setup (modo de dados protegidos da Meta): o próprio Pixel corta a URL depois do domínio.
+  page.on('response', async response => {
+    const match = response.url().match(/connect\.facebook\.net\/signals\/config\/(\d{14,17})/i);
+    if (!match) return;
+    try {
+      const body = await response.text();
+      if (detectsCoreSetup(body, match[1]) && !item.tracking.meta.coreSetup.includes(match[1])) item.tracking.meta.coreSetup.push(match[1]);
+    } catch (error) { /* corpo indisponível */ }
   });
 
   page.on('response', response => {
@@ -2018,7 +2040,7 @@ async function main() {
 
 module.exports = {
   validatePayload, analyseConversion, parseDate, timestampsFromRows, classifyLeadDestination, verdictFor, isLandingPage,
-  trackingConformity, parseMetaHit, buildPixelUsage, loadTrackingPolicy, isThankYouUrl
+  trackingConformity, parseMetaHit, buildPixelUsage, loadTrackingPolicy, isThankYouUrl, detectsCoreSetup
 };
 
 if (require.main === module) {

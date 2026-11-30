@@ -105,3 +105,25 @@ test('organização: usa /orgs quando existe; erro diferente de 404 não é masc
   assert.equal(ok.length, 1);
   await assert.rejects(listOwnerRepos('x', 'org', async () => ({ status: 401, repos: null })), /HTTP 401/);
 });
+
+test('repositórios antigos: só relatório, separando já cadastrados, não-Lovable e faltantes', async () => {
+  const knownId = 'f825726d-8d5d-4820-98f3-d6a6e22b0761';
+  const missingId = '99999999-2222-4333-8444-555555555555';
+  const old = (name) => repo(name, { created_at: '2026-10-01T00:00:00Z' });
+  const readmes = {
+    'gestaobankrio-code/lp-registrada': README.replace(NEW_ID, knownId),
+    'gestaobankrio-code/lp-faltante': README.replace(NEW_ID, missingId),
+    'gestaobankrio-code/ponte': '# Ponte\nsem lovable',
+  };
+  let synced = 0;
+  const report = await discover({
+    token: 'x', rootDir: root, since: '2026-11-30',
+    listRepos: async () => [old('lp-registrada'), old('lp-faltante'), old('ponte')],
+    read: async (_t, full, file) => (file === 'README' ? readmes[full] ?? null : null),
+    sync: () => { synced++; return { recordId: 'x' }; },
+  });
+  assert.equal(synced, 0);
+  assert.deepEqual(report.olderKnown, ['gestaobankrio-code/lp-registrada']);
+  assert.deepEqual(report.olderNotLovable, ['gestaobankrio-code/ponte']);
+  assert.deepEqual(report.olderMissing.map(m => m.lovableProjectId), [missingId]);
+});

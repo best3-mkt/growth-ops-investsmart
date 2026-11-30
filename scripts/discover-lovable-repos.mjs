@@ -119,7 +119,7 @@ async function readRaw(token, fullName, file) {
 }
 
 export async function discover({ token, org = DEFAULT_ORG, since = DEFAULT_SINCE, rootDir = defaultRoot, dryRun = false, listRepos = listOwnerRepos, read = readRaw, sync = syncProject } = {}) {
-  const report = { enabled: Boolean(token), created: [], skipped: [], older: [], errors: [] };
+  const report = { enabled: Boolean(token), created: [], skipped: [], older: [], olderMissing: [], olderKnown: [], olderNotLovable: [], errors: [] };
   if (!token) return report;
 
   const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, 'data/lovable-projects.json'), 'utf8'));
@@ -127,6 +127,23 @@ export async function discover({ token, org = DEFAULT_ORG, since = DEFAULT_SINCE
   const repos = await listRepos(token, org);
   const { candidates, older, knownIds } = classifyRepos(repos, manifest, records, since);
   report.older = older;
+
+  // Repositórios antigos: só relatório (nunca cadastra). Separa os que já estão no Growth Ops sem o
+  // repositório anotado dos projetos Lovable que realmente faltam.
+  for (const fullName of older) {
+    try {
+      let info = parseLovableReadme(await read(token, fullName, 'README'));
+      if (!info) {
+        const id = parseLovableFile(await read(token, fullName, '.lovable'));
+        if (id) info = { lovableProjectId: id };
+      }
+      if (!info) report.olderNotLovable.push(fullName);
+      else if (knownIds.has(info.lovableProjectId)) report.olderKnown.push(fullName);
+      else report.olderMissing.push({ repo: fullName, lovableProjectId: info.lovableProjectId, publicUrl: info.publicUrl || null });
+    } catch (error) {
+      report.errors.push({ repo: fullName, erro: String(error.message || error).slice(0, 200) });
+    }
+  }
 
   for (const repo of candidates) {
     try {
@@ -165,8 +182,12 @@ function summary(report) {
   lines.push(`- Ignoradas: ${report.skipped.length}`);
   if (report.errors.length) { lines.push(`- Erros: ${report.errors.length}`); for (const e of report.errors) lines.push(`  - ${e.repo}: ${e.erro}`); }
   if (report.older.length) {
-    lines.push(`- Repositórios anteriores a ${process.env.DISCOVERY_SINCE || DEFAULT_SINCE} fora do Growth Ops (não cadastrados automaticamente): ${report.older.length}`);
-    for (const r of report.older.slice(0, 50)) lines.push(`  - ${r}`);
+    const since = process.env.DISCOVERY_SINCE || DEFAULT_SINCE;
+    lines.push(`- Repositórios anteriores a ${since} sem repositório anotado no Growth Ops: ${report.older.length}`);
+    lines.push(`  - já cadastrados (mesmo projeto Lovable): ${report.olderKnown.length}`);
+    lines.push(`  - não são projetos Lovable: ${report.olderNotLovable.length}`);
+    lines.push(`  - projetos Lovable FORA do Growth Ops (decidir manualmente): ${report.olderMissing.length}`);
+    for (const m of report.olderMissing) lines.push(`    - ${m.repo} · ${m.publicUrl || 'sem URL no README'} · ${m.lovableProjectId}`);
   }
   return lines.join('\n') + '\n';
 }

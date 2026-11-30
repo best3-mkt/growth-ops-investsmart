@@ -21,7 +21,7 @@ on:
         default: false
 
   schedule:
-    # De hora em hora: procura projetos Lovable novos no GitHub da organização e cadastra os que faltam
+    # De hora em hora: procura projetos Lovable novos no GitHub da conta e cadastra os que faltam
     # (scripts/discover-lovable-repos.mjs). Sem o segredo GROWTH_OPS_DISCOVERY_TOKEN, não faz nada.
     - cron: '17 * * * *'
 

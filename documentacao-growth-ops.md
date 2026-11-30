@@ -1,16 +1,16 @@
 # Documentação Growth Ops InvestSmart
 
-Atualização gerada automaticamente em 27/11/2026, 19:33:57.
+Atualização gerada automaticamente em 30/11/2026, 20:08:07.
 
 ## Resumo executivo
 
 | Indicador | Total |
 |---|---:|
-| Registros ativos | 86 |
+| Registros ativos | 88 |
+| Landing Pages | 64 |
 | Validados | 31 |
-| A validar | 12 |
-| Risco alto/crítico | 40 |
-| Sem 2FA | 0 |
+| A validar | 13 |
+| Risco alto/crítico | 38 |
 
 ## Inventário
 
@@ -48,6 +48,7 @@ Atualização gerada automaticamente em 27/11/2026, 19:33:57.
 | LP - IS Day Atibaia | Landing Page | LP Recrutamento | A VALIDAR | Ativo (Edge + Sheets) | A VALIDAR |
 | LP - IS Day Atibaia - Orgânico | Landing Page | LP Recrutamento | A VALIDAR | Ativo (Edge + Sheets) | A VALIDAR |
 | LP - IS Day Atibaia + Vinhedo | Landing Page | LP Recrutamento | A VALIDAR | Ativo (Edge + Sheets) | A VALIDAR |
+| LP - IS DAY Les Gars | Landing Page | Landing Page / IS Day | Marketing | A validar | Baixo |
 | LP - IS Day Matriz RJ - 14/11 | Landing Page | LP Evento | A VALIDAR | Ativo (Edge + Sheets) | A VALIDAR |
 | LP - Isday Matrizrj | Landing Page | Landing Page / IS Day | Marketing | A validar | A VALIDAR |
 | LP - Live ao Vivo / Melhor Profissão | Landing Page | Landing Page / Smart Carreiras | Marketing | Validado | Alto |
@@ -83,9 +84,9 @@ Atualização gerada automaticamente em 27/11/2026, 19:33:57.
 | LP - smartsummit-miami | Landing Page | LP Patrocínio | A VALIDAR | Ativo (DB + Sheets) | A VALIDAR |
 | LP - Vasco Gigante - Maracanã 20-10 | Landing Page | LP Campanha | A VALIDAR | Ativo (Bitrix + Sheets) | A VALIDAR |
 | Linktree - InvestSmart | Linktree | Plataforma / Redes Sociais / Links | Marketing | A validar | Alto |
-| InvestSmart Intelligence | Lovable | Aplicação / Plataforma | Marketing | Validado | Médio |
-| Lovable | Lovable | Licença / Plataforma de Desenvolvimento | Marketing | Validado | Crítico |
-| Make | Make | Automação / Integração | Marketing | Validado | Crítico |
+| InvestSmart Intelligence | Lovable | Aplicação / Plataforma | Marketing | Validado | Baixo |
+| Lovable | Lovable | Licença / Plataforma de Desenvolvimento | Marketing | Validado | Baixo |
+| Make | Make | Automação / Integração | Marketing | Validado | Baixo |
 | Meta Pixel - ISDay | Meta Pixel | Tracking / Meta Pixel / ISDay | Marketing | Validado | Médio |
 | Meta Pixel - Planeja Brasil | Meta Pixel | Tracking / Meta Pixel | Marketing | Validado | Médio |
 | Meta Pixel - Smart Carreiras | Meta Pixel | Tracking / Mensuração | Marketing | Validado | Baixo |
@@ -96,68 +97,10 @@ Atualização gerada automaticamente em 27/11/2026, 19:33:57.
 | Webhook n8n - Planeja Brasil - Tráfego Pago | n8n | Webhook / Integração de Leads | Marketing | Validado | Alto |
 | Claude | Outro | IA | Marketing | Validado | Alto |
 | POP-001 - Governança de Ativos Meta (BMs, Contas e WhatsApp) | Outro | Governança / Documentação / Ativos Meta | Marketing / Growth Ops | Validado | A VALIDAR |
+| Registro histórico: Planeja Brasil Samyr (duplicado) | Outro | Histórico de cadastro / registro duplicado | A VALIDAR | Arquivado | A VALIDAR |
 | Senhas | Outro | Segurança / Senhas / Marketing | Marketing | Validado | Crítico |
 | LP - Página de Obrigado RD Station | RD Station | Tracking / Página de Obrigado / RD Station | Marketing | Validado | Médio |
 | Página de obrigado universal investSmart | RD STATION | Landing Page / Página de Obrigado | Philipe Coutinho | Validado | Baixo |
 | Source - Planeja Brasil - Orgânico | Source / Identificador | Source / Origem de Lead | Marketing | Validado | Baixo |
 | Source - Planeja Brasil - Samyr | Source / Identificador | Source / Origem de Lead | Marketing | Validado | Baixo |
 | Source - Planeja Brasil - Tráfego Pago | Source / Identificador | Source / Origem de Lead | Marketing | Validado | Baixo |
-
-## Pendências
-
-| Ativo | Software | Pendência | Próxima ação |
-|---|---|---|---|
-| Gmail - Gestão BankRio | Gmail | Risco Crítico | Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial. |
-| Gmail - Gestão BankRio | Gmail | Quem recebe o código a validar | Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial. |
-| Gmail - Gestão BankRio | Gmail | Recuperação de acesso não validada | Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial. |
-| LP - Abra sua Filial | Landing Page | Risco Alto | Realizar teste real de lead na LP Abra sua Filial e confirmar se o cadastro aparece na planilha Google Sheets informada.  Validar qual camada faz o envio para a planilha: formulário direto, Google Apps Script, webhook, n8n, worker, backend, conector externo ou outro fluxo.  Confirmar quais campos estão sendo gravados na planilha: nome, e-mail, telefone, profissão/função, tempo de profissão, empresa/instituição, PL/custódia, source Futuro, campanha, pageUrl, UTMs e data de envio.  Definir quem acompanha a planilha e garantir visibilidade operacional para Jorge e/ou Samyr.  Instalar ou validar GTM, GA4, Meta Pixel e Google Ads Conversion Tag, disparando evento de conversão somente após envio real validado.  Confirmar qual domínio é o canônico em produção: aberturadefilial.investsmart.com.br ou URL Lovable.  Após teste confirmado, atualizar o status para Validado e revisar o risco operacional. |
-| LP - bancarios | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - Be Smart Home Plan | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - Be.Smart Parceiros | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - Be.Smart Partner Hub | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - BeSmart MAG Connect | Landing Page | Risco Alto | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - Best Franquias | Landing Page | Risco Alto | Validar com Tecnologia se o fluxo n8n lp-best-franquias está ativo e para onde encaminha os leads.  Confirmar se o destino final é Bitrix, especialmente o item crm_dynamic_items_1166, ou outro canal operacional.  Validar se Jorge e/ou Samyr possuem visibilidade desses leads.  Confirmar se a palavra-chave Queromais / Quero Mais está configurada fora do código, como em ManyChat, WhatsApp, n8n, CRM ou outra automação.  Com Marketing, definir captura de UTMs, envio da URL da página, identificador textual da landing page no payload e tracking de conversão.  Com Processos, definir responsável pelo atendimento e criar backup ou alerta de falha para reduzir risco de perda de lead. |
-| LP - BeTratus - Corretores de Seguro de Vida | Landing Page | Risco Alto | Validar o carregamento da versão publicada em https://betratus.lovable.app e confirmar que ela corresponde ao projeto atual da Lovable.  Realizar teste real controlado de lead e confirmar gravação na aba Leads da planilha Google Sheets.  Instrumentar GTM, GA4 e Meta Pixel, com evento de conversão disparado somente após confirmação real do envio do formulário.  Capturar e persistir UTMs e URL da página junto ao lead.  Avaliar fallback/retry para reduzir dependência exclusiva do Google Sheets.  Persistir a evidência de consentimento e revisar proteção anti-spam, captcha/rate limiting e tratamento de mensagens de erro.  Validar Termos de Uso e Política de Privacidade referenciados no consentimento.  Após teste de produção e validação do fluxo, atualizar o status no Growth Ops. |
-| LP - Calculadora CDB x Poupança | Landing Page | Risco Alto | Validar fórmula financeira contra referência oficial InvestSmart.  Definir regra oficial da poupança com Selic/TR e alinhar texto e cálculo.  Definir fonte oficial e atualização para CDI, Selic e demais taxas.  Corrigir parse decimal.  Instalar/validar GTM e GA4 e rastrear o funil completo.  Corrigir tratamento de erro do CTA do assessor.  Implementar proteção anti-spam e mitigar formula injection.  Definir consentimento e política LGPD.  Completar SEO técnico.  Medir Lighthouse/Core Web Vitals.  Confirmar nomenclatura oficial do ativo. |
-| LP - Elite Path Finder | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - Flamengo - Samyr | Landing Page | Risco Alto | Manter acompanhamento operacional do formulário Bitrix24, da aba Bitrix - Flamengo no Google Sheets e da página de obrigado do RD Station.  Registrar no Growth Ops qualquer futura alteração de formulário, destino de lead, tracking, integração ou página de obrigado antes da substituição em produção. |
-| LP - Fluminense - Samyr | Landing Page | Risco Alto | Manter acompanhamento operacional do formulário Bitrix24, da aba Bitrix - Fluminense no Google Sheets e da página de obrigado do RD Station.  Registrar no Growth Ops qualquer futura alteração de formulário, destino de lead, tracking, integração ou página de obrigado antes da substituição em produção. |
-| LP - Indique e Ganhe até R$ 5 mil | Landing Page | Risco Alto | Validar com a Contabilidade como serão operacionalizados e contabilizados os pagamentos do programa Indique e Ganhe.  Realizar teste real de lead na LP Indique e Ganhe e confirmar se o cadastro aparece na planilha Google Sheets informada.  Validar qual camada faz o envio para a planilha: formulário direto, Google Apps Script, webhook, n8n, worker, backend, conector externo ou outro fluxo.  Confirmar quais campos estão sendo gravados na planilha: nome, e-mail, telefone, cidade/UF, source Dinheiro, campanha, pageUrl, UTMs e data de envio.  Definir quem acompanha a planilha e garantir visibilidade operacional para Jorge e/ou Samyr.  Validar o SLA prometido de 48h úteis na página.  Instalar ou validar GTM, GA4, Meta Pixel e evento de conversão somente após envio real confirmado.  Após validação contábil e teste técnico confirmado, atualizar o status para Validado e revisar o risco operacional. |
-| LP - InvestSmart Flow | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - InvestSmart Ride | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - Live ao Vivo / Melhor Profissão | Landing Page | Risco Alto | Validar com Tecnologia o link e ID da planilha Google Sheets usada pela LP Live ao Vivo.  Confirmar quem possui acesso à aba Leads e quem acompanha os novos cadastros.  Definir responsável operacional e SLA de atendimento dos leads.  Avaliar criação de destino redundante, como banco, fila, webhook n8n ou CRM oficial, para reduzir dependência exclusiva do Google Sheets.  Implementar retry ou alerta de falha caso a gravação na planilha não ocorra.  Com Marketing, definir a UTM/parâmetro Quero Mudar ou Queromudar e incluir esse identificador no payload como source/campanha.  Instrumentar tracking de conversão com GTM, GA4 e/ou Meta Pixel na página /obrigado, disparando evento apenas após envio real confirmado.  Avaliar captura adicional de utm_term, utm_content, gclid, fbclid e referrer. |
-| LP - LP TATIANA GUEDES | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - Maracanã Glow Experience | Landing Page | Risco Alto | Implementar integração adicional para que os leads captados pelo Bitrix24 também sejam gravados no Google Sheets informado.  Validar se a integração será feita via automação Bitrix, webhook, n8n, Google Apps Script, worker ou outro conector.  Após implementação, realizar teste real de lead e confirmar se o cadastro aparece tanto no Bitrix24 quanto na planilha Google Sheets.  Confirmar quais campos serão gravados na planilha: data/hora, nome, WhatsApp, e-mail, campanha, palavra-chave Torcedor, origem/source, pageUrl, UTMs, status no Bitrix, responsável e observações.  Confirmar se Jorge e/ou Samyr possuem acesso ou recebem notificação dos leads no Bitrix24 e na planilha.  Configurar ou validar captura de UTMs e origem dentro do Bitrix24.  Implementar ou validar evento Lead do Meta Pixel após confirmação real de envio do formulário Bitrix.  Criar fallback visual caso o embed Bitrix24 não carregue.  Após teste confirmado, atualizar o status da integração Google Sheets para Validado. |
-| LP - Patrocínio Smart Summit - Samyr | Landing Page | Risco Crítico | Realizar novo teste de lead na LP Patrocínio Smart Summit usando dados de auditoria.  Confirmar se o lead chega na planilha Google Sheets informada.  Validar qual camada faz o envio para a planilha: formulário direto, worker, webhook, n8n, Google Apps Script ou outro conector.  Confirmar quais campos estão sendo gravados na planilha e se incluem nome, WhatsApp, e-mail, source, palavra-chave, pageUrl, UTMs e data de envio.  Definir quem acompanha a planilha e garantir visibilidade para Jorge e/ou Samyr.  Após confirmação do teste real, atualizar o status para Validado e reduzir o risco operacional. |
-| LP - Planeja Brasil | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - Planeja Brasil - Orgânico | Landing Page | Risco Alto | Realizar teste real de lead na LP Planeja Brasil e confirmar se o cadastro aparece na planilha Google Sheets informada.  Validar qual camada faz o envio para a planilha: n8n, Google Apps Script, webhook, worker, backend, conector externo ou outro fluxo.  Confirmar quais campos estão sendo gravados na planilha: nome, telefone, e-mail, respostas do formulário, identificador UC_QZ91TG, campanha, pageUrl, UTMs e data de envio.  Confirmar se Jorge e/ou Samyr possuem visibilidade desses leads por acesso à planilha ou outro canal operacional.  Validar se o n8n continua ativo no fluxo e se ele apenas grava no Google Sheets ou também encaminha para outro destino.  Com Marketing, confirmar tracking de conversão, captura de UTMs e evento de Lead no GTM/Meta Pixel.  Após teste confirmado, atualizar status para Validado e revisar o risco operacional. |
-| LP - Planeja Brasil - Samyr | Landing Page | Risco Alto | Validar com Bruno/Marketing o fluxo n8n vinculado ao source UC_UI1PIS.  Confirmar se, após receber o lead, o n8n grava os dados em Google Sheets, Bitrix, HubSpot, RD Station, e-mail ou outro destino operacional.  Mapear nome da planilha, aba, campos salvos, responsável pelo tratamento dos leads e eventuais etapas comerciais.  Avaliar captura estruturada de UTMs no front-end e implementação de fallback para reduzir risco de perda de leads. |
-| LP - Planeja Brasil - Tráfego Pago | Landing Page | Risco Alto | Registrar separadamente o source 201, o webhook n8n, o Meta Pixel e o GTM. Validar no n8n se os leads estão chegando corretamente com source 201 e confirmar destino final do fluxo. |
-| LP - Profissao de Elite - 2 | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - Profissão de Elite - Cidades do Brasil | Landing Page | Risco Alto | Realizar teste real de lead na LP Profissão de Elite e confirmar se o cadastro aparece na planilha Google Sheets informada.  Validar qual camada faz o envio para a planilha: formulário direto, worker, webhook, n8n, Google Apps Script, backend ou outro conector.  Confirmar quais campos estão sendo gravados na planilha.  Validar se source Carreiras, pageUrl, UTMs e data de envio estão sendo registrados.  Definir quem acompanha a planilha e garantir visibilidade operacional para Jorge e/ou Samyr.  Confirmar se existe evento de conversão no Meta Pixel após o envio real.  Após teste confirmado, atualizar o status para Validado e revisar o risco operacional. |
-| LP - Raio-X Diagnóstico Patrimonial | Landing Page | Risco Alto | Prioridade 1: corrigir a perda silenciosa de leads, exibindo sucesso somente após confirmação real da gravação.  Prioridade 2: instalar tracking real e criar evento de conversão pós-sucesso.  Prioridade 3: completar persistência de UTMs, pageUrl e consentimento.  Prioridade 4: mitigar formula injection, spam e reforçar validação server-side.  Prioridade 5: completar LGPD e SEO técnico.  Pendências operacionais: validar dono da planilha, destino final do lead, responsável comercial, SLA, Natalia, domínio próprio, repositório, campanha, identificador e versão publicada. |
-| LP - Remix of Profissao de Elite - 3 | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - render-facil-simulador | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - Smart Campus | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| LP - Smart Campus - InvestSmart XP | Landing Page | Risco Alto | Condicionar mensagem de sucesso à resposta HTTP 200 real; tratar erros visualmente; capturar e persistir UTMs, gclid, fbclid e pageUrl; instalar GTM, GA4 e Meta Pixel com conversão pós-sucesso; criar fallback de persistência; adicionar honeypot e rate limiting; restringir CORS; inserir Política de Privacidade e Compliance oficiais; definir domínio customizado/publicação e realizar teste real de ponta a ponta antes de liberar tráfego pago. |
-| LP - Smart Conecta: Renda Extra Fácil | Landing Page | Risco Crítico | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
-| Linktree - InvestSmart | Linktree | Risco Alto | Rotacionar a senha compartilhada, salvar a nova credencial em gerenciador corporativo de senhas, registrar somente referência segura à custódia, validar acesso e habilitar 2FA se disponível; confirmar responsáveis e recuperação. |
-| Linktree - InvestSmart | Linktree | Quem recebe o código a validar | Rotacionar a senha compartilhada, salvar a nova credencial em gerenciador corporativo de senhas, registrar somente referência segura à custódia, validar acesso e habilitar 2FA se disponível; confirmar responsáveis e recuperação. |
-| Linktree - InvestSmart | Linktree | Recuperação de acesso não validada | Rotacionar a senha compartilhada, salvar a nova credencial em gerenciador corporativo de senhas, registrar somente referência segura à custódia, validar acesso e habilitar 2FA se disponível; confirmar responsáveis e recuperação. |
-| Lovable | Lovable | Risco Crítico | A validar |
-| Lovable | Lovable | Quem recebe o código a validar | A validar |
-| Make | Make | Risco Crítico | A validar |
-| Make | Make | Quem recebe o código a validar | A validar |
-| Make | Make | Sem segundo administrador | A validar |
-| Meta Pixel - Smart Carreiras | Meta Pixel | Quem recebe o código a validar | Adicionar o disparo do evento Meta Lead ou CompleteRegistration após o envio bem-sucedido do formulário, antes do redirecionamento para WhatsApp.  Validar no Meta Pixel Helper e no Gerenciador de Eventos da Meta se o Pixel 328736425190714 carrega corretamente no domínio https://smartcarreiras.com.br/.  Confirmar se o evento PageView está ativo e testar o disparo do evento Lead após submissão do formulário.  Avaliar implementação futura via GTM e GA4 para melhorar governança de tracking.  Após validação do evento de conversão, atualizar o status do registro para Validado. |
-| n8n InvestSmart | n8n | Risco Crítico | Validar 2FA, método de recuperação, segundo administrador, responsável técnico definitivo e inventário dos workflows ativos. |
-| n8n InvestSmart | n8n | Quem recebe o código a validar | Validar 2FA, método de recuperação, segundo administrador, responsável técnico definitivo e inventário dos workflows ativos. |
-| n8n InvestSmart | n8n | Recuperação de acesso não validada | Validar 2FA, método de recuperação, segundo administrador, responsável técnico definitivo e inventário dos workflows ativos. |
-| Webhook n8n - Planeja Brasil - Orgânico | n8n | Risco Alto | Validar no n8n se os leads com source UC_QZ91TG estão chegando corretamente e confirmar o destino final do fluxo. Avaliar fallback, retry e proteção anti-spam. |
-| Webhook n8n - Planeja Brasil - Tráfego Pago | n8n | Risco Alto | Validar no n8n o destino final dos leads com source 201 e avaliar proteção contra spam, retry, fallback e persistência em caso de falha. |
-| Claude | Outro | Risco Alto | Remover a autenticação por SMS vinculada ao telefone de Eduardo Alves.  Transferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.  Validar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração. |
-| Claude | Outro | Recuperação de acesso não validada | Remover a autenticação por SMS vinculada ao telefone de Eduardo Alves.  Transferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.  Validar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração. |
-| Senhas | Outro | Risco Crítico | A validar |
-| Senhas | Outro | Quem recebe o código a validar | A validar |
-| Senhas | Outro | Recuperação de acesso não validada | A validar |
-| Página de obrigado universal investSmart | RD STATION | Quem recebe o código a validar | A validar |

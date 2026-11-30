@@ -730,5 +730,16 @@
     "lastSeenCommit": "a0ded5231e0a42b34b070354973a5aba43898933",
     "lastSync": "2026-11-26T20:17:04.999Z",
     "active": true
+  },
+  {
+    "lovableProjectId": "53411c98-5589-4f69-a4da-fbdfc4cfcbfb",
+    "nome": "IS DAY Les Gars",
+    "githubRepository": "gestaobankrio-code/isday-lesgars",
+    "growthOpsRecordId": "lp-is-day-les-gars",
+    "publicUrl": "https://isday-lesgars.lovable.app",
+    "status": "A validar",
+    "lastSeenCommit": "f05ef99e48f62cd28acf274efd03d0c21483c924",
+    "lastSync": "2026-11-30T20:08:07.674Z",
+    "active": true
   }
 ]

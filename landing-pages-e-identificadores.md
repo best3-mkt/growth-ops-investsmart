@@ -1,6 +1,6 @@
 # Landing Pages e Identificadores — Growth Ops InvestSmart
 
-Atualizado automaticamente em 27/11/2026, 19:33:57.
+Atualizado automaticamente em 30/11/2026, 20:08:07.
 
 | Ativo | Identificador | Domínio público | URL Lovable/Deploy | Webhook | Destino do lead | Status |
 |---|---|---|---|---|---|---|
@@ -33,6 +33,7 @@ Atualizado automaticamente em 27/11/2026, 19:33:57.
 | LP - IS Day Atibaia |  | https://is-day-atibaia.lovable.app |  |  |  | Ativo (Edge + Sheets) |
 | LP - IS Day Atibaia - Orgânico |  | https://isdayatibaia.lovable.app |  |  |  | Ativo (Edge + Sheets) |
 | LP - IS Day Atibaia + Vinhedo |  | https://is-day-atibaia-vinhedo.lovable.app |  |  |  | Ativo (Edge + Sheets) |
+| LP - IS DAY Les Gars |  | https://isday-lesgars.lovable.app |  |  |  | A validar |
 | LP - IS Day Matriz RJ - 14/11 |  | https://isday-matriz.lovable.app |  |  |  | Ativo (Edge + Sheets) |
 | LP - Isday Matrizrj |  | https://isday-matrizrj.lovable.app |  |  |  | A validar |
 | LP - Live ao Vivo / Melhor Profissão |  | https://melhorprofissao.lovable.app | https://melhorprofissao.lovable.app |  | https://docs.google.com/spreadsheets/d/1EEq_8jSVmuW9rke0-_Q6sepvPavraoAf-UOGfku9n_w/edit?usp=sharing | Validado |
@@ -67,4 +68,3 @@ Atualizado automaticamente em 27/11/2026, 19:33:57.
 | LP - smartcarreiras-samyr |  | https://convite.smartcarreiras.com.br/ | https://smart-carreiras-samyr.lovable.app | Endpoint HubSpot Forms API v3: https://api.hsforms.com/submissions/v3/integration/submit/21347715/b713217b-****-****-****-************ |  | Ativo (HubSpot API) |
 | LP - smartsummit-miami |  | https://smartsummit-miami.lovable.app |  |  |  | Ativo (DB + Sheets) |
 | LP - Vasco Gigante - Maracanã 20-10 |  | https://maracana-vasco.lovable.app |  |  |  | Ativo (Bitrix + Sheets) |
-| Página de obrigado universal investSmart |  | https://materiais.investsmartxp.com.br/obrigado-is |  |  |  | Validado |

@@ -83,14 +83,27 @@ test('Betratus (caso real 30/11): Lead duplicado, URL errada, Lead em acesso dir
 });
 
 test('LP sem Pixel (Recruta Day Betratus): atenção; com mídia paga vira crítico', () => {
-  const item = baseItem({ id: 'lp-recruta-day-betratus', tracking: { pixels: [], fbq: false, meta: { hits: [], pixelIds: [] } } });
-  const r = trackingConformity(item, {}, { policy });
+  const confirmedFunnel = { status: 'Envia lead', destinations: ['Supabase'], endpointProbes: [], successMessage: true };
+  const noPixel = () => baseItem({ id: 'lp-recruta-day-betratus', funnel: confirmedFunnel, tracking: { pixels: [], fbq: false, meta: { hits: [], pixelIds: [] } } });
+  const r = trackingConformity(noPixel(), {}, { policy });
   assert.equal(byId(r, 'pixel_presente').result, 'falha');
   assert.equal(r.reasons[0].severity, 'attention');
 
   const paid = { ...policy, lpsMidiaPaga: ['lp-recruta-day-betratus'] };
-  const v = verdictFor(baseItem({ id: 'lp-recruta-day-betratus', tracking: { pixels: [], fbq: false, meta: { hits: [], pixelIds: [] } } }), {}, { policy: paid });
+  const v = verdictFor(noPixel(), {}, { policy: paid });
   assert.equal(v.verdict, 'Crítico');
+});
+
+test('Sem Pixel na página, envio feito mas sem confirmação = inconclusivo (Pixel pode carregar só no obrigado)', () => {
+  const item = baseItem({ funnel: { status: 'Envia lead', destinations: [], endpointProbes: [] },
+    tracking: { pixels: [], fbq: false, meta: { hits: [], pixelIds: [] } } });
+  const r = trackingConformity(item, {}, { policy });
+  assert.equal(byId(r, 'pixel_presente').result, 'alerta');
+  assert.equal(r.reasons.length, 0);
+  // Envio não concluído e nenhum Pixel (Recruta Day): continua falha
+  const notSent = baseItem({ funnel: { status: 'Inconclusivo (envio não concluído)', destinations: [], endpointProbes: [] },
+    tracking: { pixels: [], fbq: false, meta: { hits: [], pixelIds: [] } } });
+  assert.equal(byId(trackingConformity(notSent, {}, { policy }), 'pixel_presente').result, 'falha');
 });
 
 test('Só eventos personalizados no envio não contam como Lead', () => {

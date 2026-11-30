@@ -408,7 +408,13 @@ function trackingConformity(item, record = {}, ctx = {}) {
   // T01 — Pixel presente (após aceitar cookies, quando há banner)
   const pixelIds = [...new Set(meta.pixelIds || [])];
   const hasMetaSignal = pixelIds.length > 0 || hits.length > 0 || t.fbq || (t.pixels || []).includes('Meta Pixel');
-  if (!hasMetaSignal) {
+  const reachedThankYou = (t.urlTrail || []).some(u => u.phase === 'submit' && isThankYouUrl(u.url));
+  const confirmed = reachedThankYou || Boolean(f.successMessage) || Boolean(f.successShown);
+  if (!hasMetaSignal && f.status === 'Envia lead' && !confirmed) {
+    // Algumas LPs carregam o Pixel só na confirmação (ex.: IS Day Matriz RJ), que o envio simulado não alcançou.
+    push('pixel_presente', 'Meta Pixel instalado', 'alerta',
+      'Inconclusivo: nenhum Pixel na página e o envio simulado não chegou à confirmação, onde algumas LPs carregam o Pixel. Confirmar num envio real.');
+  } else if (!hasMetaSignal) {
     push('pixel_presente', 'Meta Pixel instalado', 'falha',
       paid ? 'LP com mídia paga sem Meta Pixel: a campanha não registra nenhuma conversão.' : 'Nenhum Meta Pixel carregou (nem após aceitar cookies). Se a LP recebe anúncios Meta, ela não pontua.',
       paid ? sev.semPixelMidiaPaga : sev.semPixel);

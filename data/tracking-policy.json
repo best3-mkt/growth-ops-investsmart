@@ -1,0 +1,24 @@
+{
+  "$comment": "Política de conformidade de rastreamento usada pelo Health Check (scripts/health-check-lps.cjs). Editável pela equipe. Severidades: critical | attention | neutral. Padrão descrito em docs/tracking/padrao-rastreamento-lps.md.",
+  "version": "1.0",
+  "severities": {
+    "semPixel": "attention",
+    "semPixelMidiaPaga": "critical",
+    "semLeadPadrao": "attention",
+    "semLeadPadraoMidiaPaga": "critical",
+    "pixelDiferenteDoCadastro": "attention",
+    "pixelCompartilhado": "attention",
+    "leadDuplicado": "attention",
+    "leadSemEventId": "neutral",
+    "eventoSemUrlDoObrigado": "attention",
+    "leadEmAcessoDireto": "attention",
+    "pixelAntesDoConsentimento": "attention",
+    "pixelSemBannerDeConsentimento": "attention"
+  },
+  "$lpsMidiaPaga": "IDs (data/registros.json) das LPs que recebem tráfego pago. Nelas, ausência de Pixel ou de Lead vira Crítico.",
+  "lpsMidiaPaga": [],
+  "$pixelsEsperados": "Pixel/dataset esperado por LP quando o cadastro não tiver extra.pixelId. Ex.: {\"lp-betratus-corretores-seguro-vida\": \"350426613958835\"}",
+  "pixelsEsperados": {},
+  "$compartilhamentoAprovado": "Pixels que podem ser usados por várias LPs (ex.: com conversões personalizadas por domínio). Ex.: {\"328736425190714\": [\"lp-is-day-atibaia\", \"lp-is-day-matriz-rj-1411\"]}. LPs fora da lista geram alerta.",
+  "compartilhamentoAprovado": {}
+}

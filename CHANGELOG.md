@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-11-30 — Health Check: conformidade de rastreamento
+
+- Novo bloco de conformidade (Meta Pixel), com regras em `docs/tracking/padrao-rastreamento-lps.md`:
+  - Pixel presente, igual ao cadastro e não compartilhado.
+  - Um `Lead` padrão por envio, com `eventID`.
+  - URL do obrigado nos eventos.
+  - Obrigado sem `Lead` em acesso direto.
+  - Pixel só após consentimento.
+- Motivo: a auditoria de 30/11 encontrou Lead duplicado, Lead em qualquer visita ao obrigado, eventos com a URL da home e Pixel compartilhado entre 9 LPs. Todas essas LPs estavam como "OK".
+- O robô passa a aceitar o banner de cookies antes do envio simulado. LPs com opt-in deixam de parecer "sem pixel".
+- Os eventos são registrados com contagem (antes eram deduplicados, o que escondia Lead duplicado).
+- Política editável em `data/tracking-policy.json`: severidades, `lpsMidiaPaga` (sem Pixel/Lead = Crítico), `pixelsEsperados`, `compartilhamentoAprovado`.
+- Cadastro (Issue) e sync da Lovable disparam o Health Check só das LPs afetadas (`scripts/changed-lp-ids.cjs`).
+- Workflow: testes das regras antes de rodar, opção `publicar = não` para validar sem mexer no painel nem nas issues, resultado salvo como artefato.
+- Painel: a coluna de tracking mostra "Padrão: conforme" ou "N falha(s)", com detalhes ao passar o mouse.
+
 ## 2026-11-25 — Health Check v2 (saúde + conversão)
 
 - Corrigido: o Health Check falhava todo dia desde 12/11 (`ubuntu-latest` → 26.04, sem suporte no Playwright 1.55). Runner fixado em `ubuntu-24.04`.

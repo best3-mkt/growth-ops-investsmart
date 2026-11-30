@@ -1,0 +1,57 @@
+# Padrão de rastreamento das Landing Pages (v1.0)
+
+Padrão único para Meta Pixel em todas as LPs da InvestSmart, be.smart e BeTratus feitas na Lovable.
+Existe por um motivo prático: em 30/11/2026, uma auditoria encontrou LPs sem Pixel, Lead duplicado,
+Lead disparado em qualquer visita ao obrigado, eventos com a URL errada e o mesmo Pixel em 9 LPs de
+produtos diferentes. Tudo isso passava como "OK" no Health Check anterior.
+
+Este documento é a fonte das regras. O **Health Check** verifica cada uma a cada 4 horas e logo após
+qualquer cadastro ou sincronização da LP no Growth Ops. A **Lovable** recebe o mesmo texto como
+conhecimento do workspace (seção final), para construir as páginas já conformes.
+
+## Regras
+
+| # | Regra | Por que importa | Como o Health Check verifica |
+|---|---|---|---|
+| 1 | **Toda LP com anúncio Meta tem Meta Pixel.** | Sem Pixel, a campanha pontua zero. | Carrega a página (e aceita cookies, se houver banner) e procura o Pixel. LP em `lpsMidiaPaga` sem Pixel = **Crítico**. |
+| 2 | **O Pixel no ar é o Pixel cadastrado.** Registrar `extra.pixelId` no Growth Ops. | Eventos indo para outro dataset não aparecem na campanha. | Compara o `id` das requisições do Pixel com `extra.pixelId` (ou `pixelsEsperados` na política). |
+| 3 | **Um Pixel por produto/marca**, ou compartilhamento aprovado explicitamente. | Pixel compartilhado mistura conversões de produtos diferentes na otimização e na atribuição por clique. | Cruza os Pixels de todas as LPs. Compartilhamento fora de `compartilhamentoAprovado` = alerta. |
+| 4 | **O envio do formulário dispara o evento padrão `Lead`**, só depois de o envio ser confirmado. | Eventos personalizados (`trackCustom`) não servem para campanhas otimizadas para Lead. | Envio simulado e interceptado; exige `Lead` no envio. |
+| 5 | **Exatamente um `Lead` por envio.** | Lead duplicado infla conversões e subestima o custo por lead. | Conta os eventos `Lead` de um único envio. |
+| 6 | **`Lead` com `eventID`** igual ao `event_id` enviado ao servidor/hub. | Necessário para deduplicar com a Conversions API. | Verifica o parâmetro `eid` do evento. (Recomendação; não rebaixa o veredito por padrão.) |
+| 7 | **Se existe página de obrigado, os eventos dela registram a URL do obrigado.** Disparar o Pixel depois que a rota mudou (efeito do componente), nunca em script inline do `<head>` da rota. | Conversão personalizada por "URL contém obrigado" nunca conta se o evento sai com a URL da home. | Compara a URL (`dl`) dos eventos com a URL do obrigado alcançada no envio. |
+| 8 | **O obrigado só dispara `Lead` se houve envio nesta sessão** (marcador em `sessionStorage` gravado no envio e consumido uma vez). | Recarga, botão voltar, link compartilhado e robôs viram conversão falsa. | Abre o obrigado diretamente, sem envio, e verifica se sai `Lead`. |
+| 9 | **Pixel só depois do consentimento de publicidade**, com banner e opção de recusar. O consentimento comercial do formulário não autoriza publicidade. | LGPD e consistência da medição entre LPs. | Detecta banner, Pixel antes do aceite, ou Pixel sem nenhum banner. |
+
+Exceções e severidades ficam em [`data/tracking-policy.json`](../../data/tracking-policy.json):
+
+- `lpsMidiaPaga`: LPs com tráfego pago. Nelas, sem Pixel ou sem Lead vira **Crítico**.
+- `pixelsEsperados`: Pixel esperado quando o cadastro ainda não tem `extra.pixelId`.
+- `compartilhamentoAprovado`: grupos de LPs autorizados a usar o mesmo Pixel (por exemplo, com conversões personalizadas por domínio).
+- `severities`: `critical`, `attention` ou `neutral` para cada regra.
+
+## Onde ver o resultado
+
+- **Painel Growth Ops → Health Check**: a coluna de tracking mostra "Padrão: conforme" ou "Padrão: N falha(s)". Passando o mouse, aparecem o Pixel e as regras que falharam. Os motivos também entram no diagnóstico da LP.
+- **`data/health-check.json`**: `items[].tracking.conformity.checks` (uma linha por regra) e `trackingSummary.pixels` (Pixel → LPs que o usam).
+- **Teste sem publicar:** *Actions → Growth Ops - Health Check LPs → Run workflow*, com `publicar = não`. O resultado sai só como artefato.
+
+Segurança: o Health Check intercepta todos os eventos do Pixel e todos os envios. Nada chega à Meta nem aos destinos de lead. São guardados apenas o nome do evento, o Pixel, se havia `eventID` e o caminho da URL, nunca a query string ou dados pessoais.
+
+## Texto para a Lovable (conhecimento do workspace)
+
+Cole no *Workspace knowledge* da Lovable, para que toda LP nova ou editada já nasça conforme:
+
+```text
+PADRÃO DE RASTREAMENTO — LPs InvestSmart / be.smart / BeTratus (v1.0)
+Fonte: growth-ops-investsmart/docs/tracking/padrao-rastreamento-lps.md. O Health Check do Growth Ops verifica estas regras automaticamente.
+
+1. Meta Pixel: use o Pixel/dataset informado para o produto da LP. Nunca reutilize o Pixel de outra marca/produto sem instrução explícita. Inicialize uma única vez por carregamento (um módulo src/lib/meta-pixel.ts), nunca em várias rotas.
+2. Consentimento: carregue o Pixel só depois do aceite de publicidade (banner com "Aceitar" e "Rejeitar" e acesso permanente a "Configurações de cookies"). Respeite o GPC. O checkbox de contato comercial do formulário NÃO autoriza publicidade. Na revogação, chame fbq('consent','revoke').
+3. Conversão: dispare fbq('track','Lead',{}, {eventID}) UMA vez, somente depois de o servidor confirmar o envio do formulário. Use o mesmo event_id (UUID) enviado ao servidor/hub. Nunca use apenas trackCustom para a conversão.
+4. Página de obrigado: grave um marcador em sessionStorage no envio. No obrigado, dispare o Lead só se o marcador existir, e então remova-o. Recarga, voltar ou acesso direto não disparam Lead. Se o Lead já foi disparado no envio, NÃO dispare outro no obrigado.
+5. Dispare eventos do obrigado dentro de useEffect do componente, depois de a rota mudar. Nunca em script inline do head da rota (head.scripts), porque o evento sai com a URL da página anterior.
+6. Não coloque noscript/img do Pixel quando houver consentimento, porque ele não respeita a escolha do visitante.
+7. Não envie à Meta dados pessoais, respostas financeiras (renda, parcela, patrimônio) ou URLs com query string.
+8. Ao terminar, informe no resumo: Pixel usado, onde o Lead dispara, se há obrigado protegido e como o consentimento funciona.
+```

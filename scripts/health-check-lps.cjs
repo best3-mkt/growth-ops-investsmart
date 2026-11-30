@@ -8,6 +8,11 @@
  *   3. A LP está convertendo ultimamente?           (leads reais lidos do destino: Google Sheets,
  *                                                    Supabase, Bitrix24 ou endpoint JSON) + detecção
  *                                                    estatística de "conversão parada"
+ *   4. O rastreamento está conforme o padrão?       (Pixel esperado e não compartilhado, Lead padrão
+ *                                                    único por envio, eventID, URL do obrigado, obrigado
+ *                                                    sem Lead em acesso direto, consentimento) — regras
+ *                                                    em docs/tracking/padrao-rastreamento-lps.md e
+ *                                                    severidades em data/tracking-policy.json
  *
  * Segurança: durante o envio simulado TODA requisição de escrita (POST/PUT/PATCH/DELETE) e todo
  * GET para hosts de captura de lead é interceptado e respondido localmente com 200 falso.
@@ -34,6 +39,7 @@ const ROOT = process.cwd();
 const OUTPUT_DIR = process.env.HEALTHCHECK_OUTPUT_DIR || path.join(ROOT, 'data');
 const recordsPath = process.env.HEALTHCHECK_RECORDS || path.join(ROOT, 'data', 'registros.json');
 const sourcesPath = path.join(ROOT, 'data', 'conversion-sources.json');
+const policyPath = process.env.HEALTHCHECK_POLICY || path.join(ROOT, 'data', 'tracking-policy.json');
 const outputPath = path.join(OUTPUT_DIR, 'health-check.json');
 const historyPath = path.join(OUTPUT_DIR, 'health-history.json');
 const alertsPath = process.env.HEALTHCHECK_ALERTS_PATH || path.join(OUTPUT_DIR, 'health-alerts.md');
@@ -203,6 +209,319 @@ function classifyLeadDestination(url, method) {
 }
 
 /* ------------------------------------------------------- inspeção da página */
+
+/* ------------------------------------------- conformidade de rastreamento */
+
+const DEFAULT_POLICY = {
+  version: 'padrão',
+  severities: {
+    semPixel: 'attention',
+    semPixelMidiaPaga: 'critical',
+    semLeadPadrao: 'attention',
+    semLeadPadraoMidiaPaga: 'critical',
+    pixelDiferenteDoCadastro: 'attention',
+    pixelCompartilhado: 'attention',
+    leadDuplicado: 'attention',
+    leadSemEventId: 'neutral',
+    eventoSemUrlDoObrigado: 'attention',
+    leadEmAcessoDireto: 'attention',
+    pixelAntesDoConsentimento: 'attention',
+    pixelSemBannerDeConsentimento: 'attention'
+  },
+  lpsMidiaPaga: [],
+  pixelsEsperados: {},
+  compartilhamentoAprovado: {}
+};
+const VALID_SEVERITIES = new Set(['critical', 'attention', 'neutral']);
+
+function loadTrackingPolicy(file = policyPath) {
+  const raw = readJson(file, {}) || {};
+  const severities = { ...DEFAULT_POLICY.severities };
+  for (const [key, value] of Object.entries(raw.severities || {})) {
+    if (key in severities && VALID_SEVERITIES.has(value)) severities[key] = value;
+  }
+  return {
+    version: raw.version || DEFAULT_POLICY.version,
+    severities,
+    lpsMidiaPaga: Array.isArray(raw.lpsMidiaPaga) ? raw.lpsMidiaPaga : [],
+    pixelsEsperados: raw.pixelsEsperados && typeof raw.pixelsEsperados === 'object' ? raw.pixelsEsperados : {},
+    compartilhamentoAprovado: raw.compartilhamentoAprovado && typeof raw.compartilhamentoAprovado === 'object' ? raw.compartilhamentoAprovado : {}
+  };
+}
+
+const THANK_YOU_PATH = /\/(obrigad[oa]s?|thank-?you|sucesso|confirmacao|confirmação)(?:[-/?#]|$)/i;
+
+/** Só o caminho da URL: nunca guarda query string (pode conter UTMs ou dados pessoais). */
+function urlPath(value) {
+  try {
+    const u = new URL(value);
+    return `${u.origin}${u.pathname.replace(/\/+$/, '') || ''}`;
+  } catch (error) {
+    return '';
+  }
+}
+
+/** Lê um hit do Meta Pixel (GET em /tr ou POST com corpo url-encoded). */
+function parseMetaHit(reqUrl, postData = '') {
+  const params = new URLSearchParams();
+  try { new URL(reqUrl).searchParams.forEach((v, k) => params.set(k, v)); } catch (error) { /* ignora */ }
+  if (postData && /(^|&)(ev|id)=/.test(postData)) {
+    try { new URLSearchParams(postData).forEach((v, k) => { if (!params.has(k)) params.set(k, v); }); } catch (error) { /* ignora */ }
+  }
+  const pixelId = (params.get('id') || '').replace(/\D/g, '');
+  return {
+    event: params.get('ev') || null,
+    pixelId: pixelId || null,
+    hasEventId: Boolean(params.get('eid')),
+    dlPath: urlPath(params.get('dl') || '')
+  };
+}
+
+function isThankYouUrl(value) {
+  try { return THANK_YOU_PATH.test(new URL(value).pathname); } catch (error) { return false; }
+}
+
+const CONSENT_SCAN = () => {
+  const ACCEPT = /^(aceitar( todos| tudo| cookies)?|aceito|accept( all)?|concordo|permitir( todos)?|ok,? (entendi|aceito)|entendi e aceito)$/i;
+  const CONTEXT = /(cookie|privacidade|consentimento|lgpd|pol[ií]tica)/i;
+  const visible = el => {
+    const r = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
+  };
+  const out = [];
+  let n = 0;
+  for (const el of document.querySelectorAll('button, [role="button"], a')) {
+    const text = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text || text.length > 40 || !ACCEPT.test(text) || !visible(el)) continue;
+    let node = el.parentElement;
+    let inContext = false;
+    for (let depth = 0; node && depth < 6; depth += 1, node = node.parentElement) {
+      if (CONTEXT.test((node.innerText || '').slice(0, 1500))) { inContext = true; break; }
+    }
+    if (!inContext) continue;
+    const id = `hc-consent-${n += 1}`;
+    el.setAttribute('data-hc-consent', id);
+    out.push({ id, text });
+  }
+  return out;
+};
+
+/** Detecta o banner de cookies e aceita a publicidade, para medir o caminho de quem consente. */
+async function acceptConsent(page) {
+  for (const frame of page.frames()) {
+    let candidates = [];
+    try { candidates = await frame.evaluate(CONSENT_SCAN); } catch (error) { continue; }
+    for (const candidate of candidates) {
+      try {
+        await frame.locator(`[data-hc-consent="${candidate.id}"]`).first().click({ timeout: 2500 });
+        return { bannerDetected: true, accepted: true, label: candidate.text };
+      } catch (error) { /* tenta o próximo */ }
+    }
+    if (candidates.length) return { bannerDetected: true, accepted: false, label: candidates[0].text };
+  }
+  return { bannerDetected: false, accepted: false, label: null };
+}
+
+/**
+ * Abre a página de obrigado num contexto novo, sem envio de formulário, e registra se ela
+ * dispara Lead (conversão falsa em recarga, voltar, link compartilhado ou robô).
+ * Tudo é interceptado: nenhum evento ou dado chega à produção.
+ */
+async function probeThankYou(browser, url, { acceptCookies }) {
+  const result = { url: urlPath(url), leadOnDirectVisit: false, events: [], consentAccepted: false, error: null };
+  const context = await browser.newContext({ userAgent: USER_AGENT, locale: 'pt-BR', viewport: { width: 1366, height: 900 } });
+  try {
+    const page = await context.newPage();
+    context.on('page', popup => popup.close().catch(() => {}));
+    await page.route('**/*', async route => {
+      const request = route.request();
+      const reqUrl = request.url();
+      const method = request.method();
+      if (/facebook\.com\/tr/i.test(reqUrl)) {
+        const hit = parseMetaHit(reqUrl, request.postData() || '');
+        if (hit.event) result.events.push(hit.event);
+        return route.fulfill({ status: 204, body: '' });
+      }
+      if (TRACKING_RULES.some(rule => rule.test(reqUrl))) return route.fulfill({ status: 204, body: '' });
+      if (WHATSAPP_PATTERN.test(reqUrl) && request.isNavigationRequest()) {
+        return route.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>WhatsApp (interceptado)</body></html>' });
+      }
+      if (!['GET', 'HEAD', 'OPTIONS'].includes(method) || (method === 'GET' && LEAD_HOST_PATTERN.test(reqUrl) && !/\.(js|css|png|jpe?g|svg|webp|woff2?)(\?|$)/i.test(reqUrl))) {
+        return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' });
+      }
+      return route.continue();
+    });
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+    if (acceptCookies) {
+      const consent = await acceptConsent(page);
+      result.consentAccepted = consent.accepted;
+    }
+    await sleep(4000);
+    result.leadOnDirectVisit = result.events.some(event => /^Lead$/i.test(event));
+  } catch (error) {
+    result.error = String(error.message || error).split('\n')[0].slice(0, 160);
+  } finally {
+    await context.close().catch(() => {});
+  }
+  return result;
+}
+
+/**
+ * Regras de conformidade. Retorna { checks, reasons }:
+ * checks = lista estável para o painel; reasons = itens que entram no veredito da LP.
+ * ctx.pixelUsage = { pixelId: [lpIds] } (calculado depois de todas as LPs); ctx.policy = política.
+ */
+function trackingConformity(item, record = {}, ctx = {}) {
+  const policy = ctx.policy || DEFAULT_POLICY;
+  const sev = policy.severities || DEFAULT_POLICY.severities;
+  const checks = [];
+  const reasons = [];
+  const t = item.tracking || {};
+  const meta = t.meta || { hits: [], pixelIds: [] };
+  const hits = meta.hits || [];
+  const f = item.funnel || {};
+  const paid = (policy.lpsMidiaPaga || []).includes(item.id);
+  const push = (id, label, result, detail, severity) => {
+    checks.push({ id, label, result, detail });
+    if (result === 'falha' && severity) reasons.push({ severity, text: detail, check: id });
+  };
+
+  if (!item.url || item.page?.online === false || item.page?.rendered === false) {
+    return { checks: [{ id: 'rastreamento', label: 'Rastreamento', result: 'n/a', detail: 'Página não testável nesta execução.' }], reasons };
+  }
+
+  // T01 — Pixel presente (após aceitar cookies, quando há banner)
+  const pixelIds = [...new Set(meta.pixelIds || [])];
+  const hasMetaSignal = pixelIds.length > 0 || hits.length > 0 || t.fbq || (t.pixels || []).includes('Meta Pixel');
+  if (!hasMetaSignal) {
+    push('pixel_presente', 'Meta Pixel instalado', 'falha',
+      paid ? 'LP com mídia paga sem Meta Pixel: a campanha não registra nenhuma conversão.' : 'Nenhum Meta Pixel carregou (nem após aceitar cookies). Se a LP recebe anúncios Meta, ela não pontua.',
+      paid ? sev.semPixelMidiaPaga : sev.semPixel);
+  } else {
+    push('pixel_presente', 'Meta Pixel instalado', 'ok', pixelIds.length ? `Pixel ${pixelIds.join(', ')}.` : 'Pixel detectado.');
+  }
+
+  // T02 — Pixel esperado (cadastro ou política)
+  const expectedRaw = (policy.pixelsEsperados || {})[item.id] || (record.extra || {}).pixelId || '';
+  const expected = /^\d{14,17}$/.test(String(expectedRaw).trim()) ? String(expectedRaw).trim() : '';
+  if (!pixelIds.length) {
+    push('pixel_cadastro', 'Pixel igual ao cadastro', 'n/a', 'Sem Pixel para comparar.');
+  } else if (!expected) {
+    push('pixel_cadastro', 'Pixel igual ao cadastro', 'alerta', `Cadastro sem Pixel definido; no ar: ${pixelIds.join(', ')}. Registrar o Pixel esperado no Growth Ops.`);
+  } else if (!pixelIds.includes(expected) || pixelIds.length > 1) {
+    push('pixel_cadastro', 'Pixel igual ao cadastro', 'falha',
+      `Pixel no ar (${pixelIds.join(', ')}) diferente do esperado (${expected}). Eventos podem estar indo para outro dataset.`, sev.pixelDiferenteDoCadastro);
+  } else {
+    push('pixel_cadastro', 'Pixel igual ao cadastro', 'ok', `Pixel ${expected} conforme cadastro.`);
+  }
+
+  // T03 — Pixel compartilhado com outras LPs (fora do compartilhamento aprovado)
+  if (ctx.pixelUsage && pixelIds.length) {
+    const offenders = [];
+    for (const pid of pixelIds) {
+      const others = (ctx.pixelUsage[pid] || []).filter(id => id !== item.id);
+      const approved = (policy.compartilhamentoAprovado || {})[pid];
+      const approvedSet = Array.isArray(approved) ? new Set(approved) : null;
+      const unapproved = approvedSet && approvedSet.has(item.id) ? others.filter(id => !approvedSet.has(id)) : others;
+      if (unapproved.length) offenders.push(`${pid} (+${unapproved.length} LP: ${unapproved.slice(0, 4).join(', ')}${unapproved.length > 4 ? '…' : ''})`);
+    }
+    if (offenders.length) {
+      push('pixel_compartilhado', 'Pixel exclusivo', 'falha',
+        `Pixel compartilhado com outras LPs: ${offenders.join('; ')}. Conversões de produtos diferentes se misturam na otimização e na atribuição.`, sev.pixelCompartilhado);
+    } else {
+      push('pixel_compartilhado', 'Pixel exclusivo', 'ok', 'Pixel exclusivo ou compartilhamento aprovado.');
+    }
+  }
+
+  // Eventos do envio simulado
+  const submitHits = hits.filter(h => h.phase === 'submit');
+  const leadHits = submitHits.filter(h => /^Lead$/i.test(h.event || ''));
+  const conversionHits = submitHits.filter(h => /^(Lead|CompleteRegistration|SubmitApplication|Contact|Schedule)$/i.test(h.event || ''));
+  const customOnly = submitHits.length && !conversionHits.length && submitHits.some(h => h.event && !/^(PageView|ViewContent)$/i.test(h.event));
+  const submitted = f.status === 'Envia lead';
+
+  // T04 — Lead padrão no envio
+  if (!hasMetaSignal || !submitted) {
+    push('lead_padrao', 'Lead padrão no envio', 'n/a', submitted ? 'Sem Pixel.' : 'Envio simulado não concluído; validar manualmente.');
+  } else if (!leadHits.length) {
+    push('lead_padrao', 'Lead padrão no envio', 'falha',
+      customOnly
+        ? `O envio só dispara eventos personalizados (${[...new Set(submitHits.map(h => h.event))].join(', ')}), nenhum Lead padrão.`
+        : (conversionHits.length ? `O envio dispara ${conversionHits[0].event}, não Lead. Confirmar se a campanha otimiza por esse evento.` : 'O envio não dispara Lead: campanhas otimizadas para Lead não pontuam.'),
+      paid ? sev.semLeadPadraoMidiaPaga : sev.semLeadPadrao);
+  } else {
+    push('lead_padrao', 'Lead padrão no envio', 'ok', 'Lead dispara no envio.');
+  }
+
+  // T05 — Lead único por envio
+  if (leadHits.length > 1) {
+    push('lead_unico', 'Um Lead por envio', 'falha',
+      `${leadHits.length} eventos Lead para um único envio: conversões infladas e custo por lead subestimado.`, sev.leadDuplicado);
+  } else if (leadHits.length === 1) {
+    push('lead_unico', 'Um Lead por envio', 'ok', 'Um Lead por envio.');
+  }
+
+  // T06 — eventID (necessário para deduplicar com a CAPI)
+  if (leadHits.length) {
+    const withoutId = leadHits.filter(h => !h.hasEventId).length;
+    if (withoutId) push('lead_event_id', 'Lead com eventID', 'falha', `Lead sem eventID (${withoutId}/${leadHits.length}): impede deduplicação com a Conversions API.`, sev.leadSemEventId);
+    else push('lead_event_id', 'Lead com eventID', 'ok', 'Lead com eventID.');
+  }
+
+  // T07 — Eventos registrados na URL do obrigado (conversões personalizadas por URL)
+  const thankYou = (item.tracking.urlTrail || []).find(u => u.phase === 'submit' && isThankYouUrl(u.url));
+  if (thankYou && submitHits.length) {
+    const tyPath = urlPath(thankYou.url);
+    const onThankYou = submitHits.some(h => h.dlPath && h.dlPath === tyPath);
+    if (!onThankYou) {
+      const seen = [...new Set(submitHits.map(h => h.dlPath).filter(Boolean))].slice(0, 2).join(', ') || 'sem URL';
+      push('url_obrigado', 'Evento na URL do obrigado', 'falha',
+        `A página de obrigado abre, mas nenhum evento do Pixel registra a URL dela (registrado: ${seen}). Conversão personalizada por "URL contém obrigado" nunca conta.`, sev.eventoSemUrlDoObrigado);
+    } else {
+      push('url_obrigado', 'Evento na URL do obrigado', 'ok', 'Eventos registram a URL do obrigado.');
+    }
+  }
+
+  // T08 — Obrigado não pode disparar Lead sem envio
+  const probe = item.tracking.thankYouProbe;
+  if (probe && !probe.error) {
+    if (probe.leadOnDirectVisit) {
+      push('obrigado_acesso_direto', 'Obrigado sem Lead em acesso direto', 'falha',
+        `Abrir ${probe.url} diretamente, sem enviar formulário, dispara Lead: recarga, botão voltar, link compartilhado ou robô viram conversão falsa.`, sev.leadEmAcessoDireto);
+    } else {
+      push('obrigado_acesso_direto', 'Obrigado sem Lead em acesso direto', 'ok', 'Acesso direto ao obrigado não dispara Lead.');
+    }
+  }
+
+  // T09 — Consentimento
+  const consent = item.tracking.consent || {};
+  const loadHits = hits.filter(h => h.phase === 'load');
+  if (consent.bannerDetected && consent.pixelBeforeConsent) {
+    push('consentimento', 'Pixel só após consentimento', 'falha',
+      'O banner de cookies aparece, mas o Meta Pixel dispara antes do aceite (contradiz o aviso ao visitante; risco LGPD).', sev.pixelAntesDoConsentimento);
+  } else if (!consent.bannerDetected && loadHits.length) {
+    push('consentimento', 'Pixel só após consentimento', 'falha',
+      'Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD).', sev.pixelSemBannerDeConsentimento);
+  } else if (hasMetaSignal) {
+    push('consentimento', 'Pixel só após consentimento', 'ok', consent.bannerDetected ? 'Pixel só carrega após o aceite.' : 'Sem disparo antes de interação.');
+  }
+
+  return { checks, reasons };
+}
+
+/** { pixelId: [lpIds ordenados] } a partir dos Pixels efetivamente vistos em cada LP. */
+function buildPixelUsage(items) {
+  const usage = {};
+  for (const item of items) {
+    for (const pid of (item.tracking && item.tracking.meta && item.tracking.meta.pixelIds) || []) {
+      (usage[pid] = usage[pid] || []).push(item.id);
+    }
+  }
+  for (const pid of Object.keys(usage)) usage[pid] = [...new Set(usage[pid])].sort();
+  return usage;
+}
 
 async function collectPageFacts(page) {
   return page.evaluate(() => {
@@ -547,7 +866,15 @@ async function checkLandingPage(browser, record) {
     page: { online: null, httpStatus: null, finalUrl: null, rendered: null, title: null, loadMs: null, lcpMs: null, jsErrors: [], failedResources: 0 },
     form: { detected: null, provider: null },
     funnel: { status: 'Não executado', destinations: [], requests: [], whatsapp: false, successMessage: false, clicks: [], fieldsFilled: 0, endpointProbes: [] },
-    tracking: { tags: [], pixels: [], pageEvents: [], submitEvents: [] },
+    tracking: {
+      tags: [], pixels: [], pageEvents: [], submitEvents: [],
+      // conformidade: cada hit do Meta Pixel (sem dados pessoais: só evento, pixel, eventID sim/não e caminho da URL)
+      meta: { hits: [], pixelIds: [] },
+      urlTrail: [],
+      consent: { bannerDetected: false, accepted: false, pixelBeforeConsent: false },
+      thankYouProbe: null,
+      conformity: null
+    },
     conversion: null,
     destinationDocumented: Boolean(documentedDestination(record)),
     // campos legados lidos por versões antigas do painel
@@ -578,6 +905,13 @@ async function checkLandingPage(browser, record) {
     popup.close().catch(() => {});
   });
 
+  // Inclui navegações internas de SPA (history API), que não geram requisição de documento.
+  page.on('framenavigated', frame => {
+    if (frame !== page.mainFrame() || item.tracking.urlTrail.length >= 20) return;
+    const navUrl = frame.url();
+    if (/^https?:/i.test(navUrl)) item.tracking.urlTrail.push({ phase: state.phase, url: urlPath(navUrl) });
+  });
+
   page.on('pageerror', error => {
     if (item.page.jsErrors.length < 5) item.page.jsErrors.push(String(error.message || error).slice(0, 200));
   });
@@ -594,7 +928,17 @@ async function checkLandingPage(browser, record) {
     const reqUrl = request.url();
     const method = request.method();
 
+    const configMatch = reqUrl.match(/connect\.facebook\.net\/signals\/config\/(\d{14,17})/i);
+    if (configMatch && !item.tracking.meta.pixelIds.includes(configMatch[1])) item.tracking.meta.pixelIds.push(configMatch[1]);
+
     const tracker = TRACKING_RULES.find(rule => rule.test(reqUrl));
+    if (tracker && tracker.name === 'Meta Pixel' && item.tracking.meta.hits.length < 60) {
+      const hit = parseMetaHit(reqUrl, request.postData() || '');
+      if (hit.event) {
+        item.tracking.meta.hits.push({ phase: state.phase, ...hit });
+        if (hit.pixelId && !item.tracking.meta.pixelIds.includes(hit.pixelId)) item.tracking.meta.pixelIds.push(hit.pixelId);
+      }
+    }
     if (tracker) {
       let event = tracker.event(reqUrl);
       if (!event && method === 'POST') {
@@ -668,7 +1012,25 @@ async function checkLandingPage(browser, record) {
       item.form.provider = provider || 'Não detectado na carga';
 
       if (item.page.rendered) {
+        // Consentimento: registra se o Pixel disparou antes de qualquer escolha e aceita os cookies,
+        // para que o envio simulado meça o caminho de quem consente (LPs com opt-in não ficam "sem pixel").
+        const loadMetaHits = item.tracking.meta.hits.filter(h => h.phase === 'load').length;
+        state.phase = 'consent'; // eventos disparados pelo próprio clique em "Aceitar" contam como pós-consentimento
+        const consent = await acceptConsent(page).catch(() => ({ bannerDetected: false, accepted: false, label: null }));
+        Object.assign(item.tracking.consent, consent, { pixelBeforeConsent: consent.bannerDetected && loadMetaHits > 0 });
+        if (!consent.accepted) state.phase = 'load';
+        if (consent.accepted) {
+          await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
+          await sleep(1500);
+          if (!item.tracking.fbq) item.tracking.fbq = await page.evaluate(() => typeof window.fbq === 'function').catch(() => false);
+        }
+
         const funnel = await runDryRunFunnel(page, state);
+        // Eventos disparados depois do envio (ex.: na página de obrigado) também contam para a conformidade.
+        if (state.leadRequests.length) {
+          await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
+          await sleep(3500);
+        }
         item.funnel.clicks = state.clicks.slice(0, 10);
         item.funnel.fieldsFilled = state.fieldsFilled;
         item.funnel.successMessage = funnel.successMessage;
@@ -712,6 +1074,21 @@ async function checkLandingPage(browser, record) {
     item.page.error = error.message.split('\n')[0].slice(0, 200);
   } finally {
     await context.close().catch(() => {});
+  }
+
+  // Sonda do obrigado: só para a página de obrigado do próprio site, vista no envio ou documentada no cadastro.
+  try {
+    const sameOrigin = value => { try { return new URL(value).origin === origin; } catch (error) { return false; } };
+    const fromTrail = item.tracking.urlTrail.find(u => u.phase === 'submit' && isThankYouUrl(u.url));
+    const fromNav = state.navigations.map(urlPath).find(u => sameOrigin(u) && isThankYouUrl(u));
+    const documented = (record.extra || {}).thankYouPage || '';
+    const fromRecord = /^https?:\/\//i.test(documented) && sameOrigin(documented) && isThankYouUrl(documented) ? urlPath(documented) : '';
+    const thankYouUrl = (fromTrail && fromTrail.url) || fromNav || fromRecord;
+    if (thankYouUrl && item.page.online && item.page.rendered) {
+      item.tracking.thankYouProbe = await probeThankYou(browser, thankYouUrl, { acceptCookies: item.tracking.consent.accepted });
+    }
+  } catch (error) {
+    item.tracking.thankYouProbe = { url: '', leadOnDirectVisit: false, events: [], error: String(error.message || error).slice(0, 160) };
   }
 
   return item;
@@ -1157,7 +1534,7 @@ async function conversionFor(record, sources, sheetUsage, item) {
 
 /* --------------------------------------------- veredito */
 
-function verdictFor(item, record) {
+function verdictFor(item, record, ctx = {}) {
   const reasons = [];
   const add = (severity, text) => reasons.push({ severity, text });
   const p = item.page;
@@ -1203,14 +1580,35 @@ function verdictFor(item, record) {
     score -= 10;
   }
 
-  const hasMeta = item.tracking.pixels.includes('Meta Pixel') || item.tracking.tags.includes('Meta Pixel') || item.tracking.fbq;
-  const hasGoogle = item.tracking.tags.includes('GTM') || item.tracking.tags.includes('gtag') || item.tracking.gtag;
-  if (!hasMeta && !hasGoogle) {
-    add('attention', 'Nenhum pixel/tag de mensuração detectado (Meta, GTM ou GA4). Campanhas não conseguem otimizar.');
-    score -= 10;
-  } else if (f.status === 'Envia lead' && hasMeta && !item.tracking.submitEvents.some(e => /Meta Pixel: (Lead|CompleteRegistration|SubmitApplication|Contact|Schedule)/i.test(e))) {
-    add('attention', 'Meta Pixel instalado, mas nenhum evento de conversão (Lead) dispara no envio.');
-    score -= 6;
+  // Conformidade de rastreamento (Meta Pixel): regras em docs/tracking/padrao-rastreamento-lps.md.
+  if (item.tracking.meta) {
+    const conformity = trackingConformity(item, record, ctx);
+    const failed = conformity.checks.filter(c => c.result === 'falha').length;
+    item.tracking.conformity = {
+      status: conformity.checks.every(c => c.result !== 'falha') ? 'Conforme' : `Não conforme (${failed})`,
+      policyVersion: (ctx.policy || DEFAULT_POLICY).version,
+      checks: conformity.checks
+    };
+    // O painel mostra só os primeiros motivos: os que mais distorcem a medição vêm antes.
+    const SEVERITY_RANK = { critical: 0, attention: 1, neutral: 2 };
+    const IMPACT = ['pixel_presente', 'lead_padrao', 'lead_unico', 'obrigado_acesso_direto', 'url_obrigado',
+      'pixel_cadastro', 'pixel_compartilhado', 'consentimento', 'lead_event_id'];
+    const rank = r => SEVERITY_RANK[r.severity] * 100 + (IMPACT.includes(r.check) ? IMPACT.indexOf(r.check) : 99);
+    for (const reason of [...conformity.reasons].sort((a, b) => rank(a) - rank(b))) {
+      add(reason.severity, `Rastreamento: ${reason.text}`);
+      score -= reason.severity === 'critical' ? 30 : reason.severity === 'attention' ? 5 : 0;
+    }
+  } else {
+    // Itens antigos (sem dados de conformidade): mantém a regra anterior.
+    const hasMeta = item.tracking.pixels.includes('Meta Pixel') || item.tracking.tags.includes('Meta Pixel') || item.tracking.fbq;
+    const hasGoogle = item.tracking.tags.includes('GTM') || item.tracking.tags.includes('gtag') || item.tracking.gtag;
+    if (!hasMeta && !hasGoogle) {
+      add('attention', 'Nenhum pixel/tag de mensuração detectado (Meta, GTM ou GA4). Campanhas não conseguem otimizar.');
+      score -= 10;
+    } else if (f.status === 'Envia lead' && hasMeta && !item.tracking.submitEvents.some(e => /Meta Pixel: (Lead|CompleteRegistration|SubmitApplication|Contact|Schedule)/i.test(e))) {
+      add('attention', 'Meta Pixel instalado, mas nenhum evento de conversão (Lead) dispara no envio.');
+      score -= 6;
+    }
   }
 
   const c = item.conversion || {};
@@ -1440,6 +1838,7 @@ async function main() {
   delete sources.$comment;
   delete sources.$exemplos;
 
+  const policy = loadTrackingPolicy();
   const only = (process.env.HEALTHCHECK_ONLY || '').split(',').map(s => s.trim()).filter(Boolean);
   const lps = records.filter(isLandingPage).filter(record => !only.length || only.includes(record.id));
 
@@ -1462,7 +1861,7 @@ async function main() {
       item = { id: record.id, ativo: record.ativo, url: record.url, checkedAt: new Date().toISOString(), page: { online: false, error: error.message, jsErrors: [] }, form: {}, funnel: { status: 'Erro', destinations: [], endpointProbes: [], requests: [] }, tracking: { tags: [], pixels: [], pageEvents: [], submitEvents: [] } };
     }
     item.conversion = await conversionFor(record, sources, sheetUsage, item);
-    Object.assign(item, verdictFor(item, record));
+    Object.assign(item, verdictFor(item, record, { policy }));
     applyLegacyFields(item);
     return item;
   };
@@ -1509,6 +1908,15 @@ async function main() {
     items = [...kept, ...checked];
   }
 
+  // Pixel compartilhado só pode ser julgado olhando todas as LPs: refaz o veredito das checadas agora.
+  const pixelUsage = buildPixelUsage(items);
+  const recordsById = new Map(lps.map(record => [record.id, record]));
+  for (const item of items) {
+    if (!touchedIds.has(item.id) || !item.tracking || !item.tracking.meta) continue;
+    Object.assign(item, verdictFor(item, recordsById.get(item.id) || {}, { policy, pixelUsage }));
+    applyLegacyFields(item);
+  }
+
   const severityOrder = { critical: 0, attention: 1, neutral: 2, ok: 3 };
   items.sort((a, b) => severityOrder[a.severity] - severityOrder[b.severity] || (a.score ?? 101) - (b.score ?? 101));
 
@@ -1552,6 +1960,12 @@ async function main() {
     },
     conversionTestPolicy: 'Envio simulado: as requisições de envio e os pixels são interceptados e respondidos localmente. Nenhum lead ou evento chega à produção.',
     thresholds: THRESHOLDS,
+    trackingSummary: {
+      policyVersion: policy.version,
+      pixels: pixelUsage,
+      conforming: items.filter(i => i.tracking?.conformity?.status === 'Conforme').length,
+      nonConforming: items.filter(i => String(i.tracking?.conformity?.status || '').startsWith('Não conforme')).length
+    },
     items
   };
 
@@ -1567,7 +1981,10 @@ async function main() {
   console.log(`Health Check concluído: ${items.length} LPs — ${totals.ok} OK, ${totals.attention} atenção, ${totals.critical} críticas.`);
 }
 
-module.exports = { validatePayload, analyseConversion, parseDate, timestampsFromRows, classifyLeadDestination, verdictFor, isLandingPage };
+module.exports = {
+  validatePayload, analyseConversion, parseDate, timestampsFromRows, classifyLeadDestination, verdictFor, isLandingPage,
+  trackingConformity, parseMetaHit, buildPixelUsage, loadTrackingPolicy, isThankYouUrl
+};
 
 if (require.main === module) {
   main().catch(error => {

@@ -1932,6 +1932,12 @@ async function main() {
     if (!touchedIds.has(item.id) || !item.tracking || !item.tracking.meta) continue;
     Object.assign(item, verdictFor(item, recordsById.get(item.id) || {}, { policy, pixelUsage }));
     applyLegacyFields(item);
+    const conformity = item.tracking.conformity;
+    if (conformity) {
+      const failed = conformity.checks.filter(c => c.result === 'falha').map(c => c.label);
+      const pixels = (item.tracking.meta.pixelIds || []).join(',') || 'sem pixel';
+      console.log(`Rastreamento | ${item.id} | ${pixels} | ${conformity.status}${failed.length ? ': ' + failed.join('; ') : ''}`);
+    }
   }
 
   const severityOrder = { critical: 0, attention: 1, neutral: 2, ok: 3 };

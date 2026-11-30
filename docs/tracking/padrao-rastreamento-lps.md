@@ -46,6 +46,22 @@ Exceções e severidades ficam em [`data/tracking-policy.json`](../../data/track
 
 Segurança: o Health Check intercepta todos os eventos do Pixel e todos os envios. Nada chega à Meta nem aos destinos de lead. São guardados apenas o nome do evento, o Pixel, se havia `eventID` e o caminho da URL, nunca a query string ou dados pessoais.
 
+## Skill da Lovable: `lp-pronta-para-capi`
+
+Desde 30/11/2026, o workspace da Lovable tem a skill **`lp-pronta-para-capi`**. O conhecimento do workspace manda usá-la em **toda LP nova de captação**. Ela gera o código-padrão:
+- banner de consentimento com os textos aprovados (nunca inventados);
+- Pixel único com `autoConfig` desligado;
+- `Lead` único no obrigado, com `eventID`;
+- `event_id` gravado junto com o lead;
+- fbp/fbc lidos só com aceite, e IP e user agent capturados pelo servidor da LP;
+- pacote `lp-capi-event/v1`, assinado com HMAC, para o endpoint central de CAPI.
+
+O token da Meta nunca fica na LP. Sem os segredos `CAPI_GATEWAY_URL` e `CAPI_GATEWAY_SECRET`, a LP não envia nada e segue normalmente: fica pronta para ser ligada quando o endpoint central existir.
+
+Contrato do pacote (allowlist): `schema`, `lp_id`, `dataset_id`, `event_name` = `Lead`, `event_id`, `event_time`, `action_source` = `website`, `event_source_url` (só a origem), `user_data.client_ip_address`, `user_data.client_user_agent`, `user_data.fbp`, `user_data.fbc` e `consent` (versão, origem e horário do aceite). Nome, e-mail, telefone, respostas e valores são proibidos. Cabeçalhos: `x-lp-id`, `x-timestamp` e `x-signature` = HMAC-SHA256 de `timestamp.corpo`.
+
+**Pendente para ligar a CAPI:** o endpoint central (workflow novo, separado do hub de leads) recebe o pacote, valida a assinatura e o consentimento, guarda os tokens por dataset, envia à Meta, refaz o envio quando falha e registra o retorno. Ele depende de autorização do responsável pelo n8n e dos tokens de cada dataset.
+
 ## Texto para a Lovable (conhecimento do workspace)
 
 Cole no *Workspace knowledge* da Lovable, para que toda LP nova ou editada já nasça conforme:

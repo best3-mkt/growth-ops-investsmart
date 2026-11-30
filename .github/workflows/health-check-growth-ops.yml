@@ -7,6 +7,12 @@ on:
         description: 'IDs das LPs separados por vírgula (vazio = todas)'
         required: false
         default: ''
+      publicar:
+        description: 'Publicar no painel e abrir alertas (não = só gera o artefato, para validar mudanças)'
+        required: false
+        type: choice
+        options: ['sim', 'não']
+        default: 'sim'
 
   # a cada 4 horas, das 07h às 23h de Brasília (UTC-3)
   schedule:
@@ -25,7 +31,10 @@ jobs:
     # Fixado: o ubuntu-latest passou para 26.04, que o Playwright 1.55 não suporta
     # (falhas diárias silenciosas desde 12/11/2026).
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 45
+    env:
+      # Execução agendada ou disparada pelo cadastro sempre publica; manual pode rodar só como teste.
+      PUBLICAR: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.publicar != 'não' }}
 
     steps:
       - name: Checkout
@@ -46,6 +55,9 @@ jobs:
         run: |
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
+
+      - name: Testar regras de conformidade de rastreamento
+        run: node --test scripts/tests/tracking-conformity.test.cjs
 
       - name: Executar Health Check
         id: check
@@ -74,7 +86,19 @@ jobs:
             node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || { echo "::error::$f não é JSON válido"; exit 1; }
           done
 
+      - name: Guardar resultado como artefato
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-check-${{ github.run_id }}
+          path: |
+            data/health-check.json
+            ${{ runner.temp }}/health-alerts.md
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Registrar resultado
+        if: env.PUBLICAR == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -95,6 +119,7 @@ jobs:
           exit 1
 
       - name: Encerrar aviso de monitor quebrado
+        if: env.PUBLICAR == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -103,7 +128,7 @@ jobs:
           done
 
       - name: Alertar LPs críticas
-        if: steps.check.outputs.critical != '0'
+        if: env.PUBLICAR == 'true' && steps.check.outputs.critical != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -118,7 +143,7 @@ jobs:
           fi
 
       - name: Encerrar alerta quando tudo normalizar
-        if: steps.check.outputs.critical == '0'
+        if: env.PUBLICAR == 'true' && steps.check.outputs.critical == '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -127,7 +152,7 @@ jobs:
           done
 
       - name: Avisar falha do próprio monitor
-        if: failure()
+        if: failure() && env.PUBLICAR == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

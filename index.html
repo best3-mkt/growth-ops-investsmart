@@ -3378,7 +3378,19 @@
       if (!installed.length) return healthBadge('Nenhum pixel', 'attention');
       const conversionEvent = (t.submitEvents || []).find(e => /Lead|CompleteRegistration|SubmitApplication|Contact|Schedule|generate_lead|conversion/i.test(e));
       return `<div class="hc-sub hc-strong">${escapeHtml(installed.join(', '))}</div>` +
-        `<div class="hc-sub">${conversionEvent ? `✓ ${escapeHtml(conversionEvent)} no envio` : 'sem evento de conversão no envio'}</div>`;
+        `<div class="hc-sub">${conversionEvent ? `✓ ${escapeHtml(conversionEvent)} no envio` : 'sem evento de conversão no envio'}</div>` +
+        healthConformityLine(t);
+    }
+
+    // Conformidade com o padrão de rastreamento (docs/tracking/padrao-rastreamento-lps.md)
+    function healthConformityLine(t) {
+      const c = t && t.conformity;
+      if (!c || !Array.isArray(c.checks)) return '';
+      const failed = c.checks.filter(check => check.result === 'falha');
+      const pixels = (t.meta && t.meta.pixelIds && t.meta.pixelIds.length) ? `Pixel ${t.meta.pixelIds.join(', ')}` : 'sem Pixel';
+      const title = [pixels, ...failed.map(check => `✗ ${check.label}: ${check.detail}`)].join('\n');
+      const label = failed.length ? `Padrão: ${failed.length} falha(s)` : 'Padrão: conforme';
+      return `<div class="hc-sub" title="${escapeHtml(title)}">${healthBadge(label, failed.length ? 'attention' : 'ok')}</div>`;
     }
 
     function healthSparkline(daily) {

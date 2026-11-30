@@ -10,6 +10,20 @@ Responde três perguntas por LP, a cada 4 horas (07h–23h de Brasília):
 
 Pixels (Meta, GA4, Google Ads, TikTok) também são interceptados: o painel mostra quais eventos disparariam (ex.: `Meta Pixel: Lead` no envio) sem enviá-los, para não sujar a otimização das campanhas.
 
+### Conformidade de rastreamento (desde 30/11/2026)
+
+Uma quarta pergunta: **o rastreamento segue o padrão?** As regras estão em [`docs/tracking/padrao-rastreamento-lps.md`](tracking/padrao-rastreamento-lps.md):
+
+- Pixel presente, igual ao cadastro e não compartilhado com LPs de outros produtos.
+- Exatamente um `Lead` padrão por envio, com `eventID`.
+- Eventos do obrigado com a URL do obrigado.
+- Obrigado que não dispara `Lead` em acesso direto.
+- Pixel só depois do consentimento.
+
+Para medir LPs com opt-in, o robô aceita o banner de cookies antes do envio simulado e registra se o Pixel disparou antes do aceite. Ele também abre a página de obrigado num navegador limpo, sem enviar nada.
+
+Severidades, LPs com mídia paga e compartilhamentos aprovados ficam em `data/tracking-policy.json`. Quando uma LP é cadastrada ou alterada (Issue do Growth Ops ou sync da Lovable), o Health Check roda imediatamente só para ela.
+
 ## Veredito
 
 - **Crítico** — fora do ar, em branco, formulário que não envia, destino do lead inativo, ou **conversão parada**.

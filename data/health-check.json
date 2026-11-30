@@ -1,6 +1,6 @@
 {
   "schema": "growth-ops-health-check-v2.0",
-  "generatedAt": "2026-11-30T20:20:36.641Z",
+  "generatedAt": "2026-11-30T21:41:17.293Z",
   "mode": "dry-run-funnel",
   "run": {
     "type": "parcial",
@@ -8,7 +8,7 @@
       "lp-is-day-les-gars"
     ]
   },
-  "runUrl": "https://github.com/gestaobankrio-code/growth-ops-investsmart/actions/runs/46504920011",
+  "runUrl": "https://github.com/gestaobankrio-code/growth-ops-investsmart/actions/runs/46519133159",
   "googleServiceAccount": null,
   "totals": {
     "total": 64,
@@ -7234,18 +7234,18 @@
       "id": "lp-is-day-les-gars",
       "ativo": "LP - IS DAY Les Gars",
       "url": "https://isday-lesgars.lovable.app",
-      "checkedAt": "2026-11-30T20:20:22.374Z",
+      "checkedAt": "2026-11-30T21:41:01.815Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://isday-lesgars.lovable.app/",
         "rendered": true,
         "title": "IS Day Matriz RJ | Carreira no Mercado Financeiro | InvestSmart",
-        "loadMs": 1266,
+        "loadMs": 2305,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
-        "textLength": 2698,
+        "textLength": 2647,
         "looksLike404": false
       },
       "form": {

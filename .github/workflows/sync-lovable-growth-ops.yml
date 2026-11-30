@@ -21,8 +21,9 @@ on:
         default: false
 
   schedule:
-    # Executa a cada 6 horas como fallback para integridade e reconciliação
-    - cron: '0 */6 * * *'
+    # De hora em hora: procura projetos Lovable novos no GitHub da organização e cadastra os que faltam
+    # (scripts/discover-lovable-repos.mjs). Sem o segredo GROWTH_OPS_DISCOVERY_TOKEN, não faz nada.
+    - cron: '17 * * * *'
 
 permissions:
   contents: write
@@ -52,6 +53,15 @@ jobs:
         run: |
           node scripts/sync-lovable-growth-ops.mjs
 
+      - name: Descobrir projetos Lovable novos no GitHub
+        # Só nas rodadas sem payload (agendada ou manual sem projeto). Token somente leitura na organização.
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.lovableProjectId == '' && github.event.inputs.projectPayload == '')
+        env:
+          GROWTH_OPS_DISCOVERY_TOKEN: ${{ secrets.GROWTH_OPS_DISCOVERY_TOKEN }}
+        run: |
+          node --test scripts/tests/discover-lovable.test.mjs
+          node scripts/discover-lovable-repos.mjs
+
       - name: Validação obrigatória pré-commit
         run: |
           node scripts/sync-lovable-growth-ops.mjs --validate-only
@@ -76,6 +86,8 @@ jobs:
             PROJECT_NAME="${{ github.event.client_payload.lovableProjectId }}"
           elif [ -n "${{ github.event.inputs.lovableProjectId }}" ]; then
             PROJECT_NAME="${{ github.event.inputs.lovableProjectId }}"
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            PROJECT_NAME="descoberta automática"
           else
             PROJECT_NAME="Marketing"
           fi

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-01 — Mais LPs com "dias sem conversão": ligação pelo endereço publicado e data na planilha do Glow
+
+- Descoberta de fontes: repositório sem ID Lovable passa a ser ligado à LP pelo endereço publicado (nome do repositório = subdomínio `*.lovable.app`/`*.workers.dev`), nome exato primeiro e forma sem hífen só sem ambiguidade. Não cria nem funde cadastros; marcado como `matchedBy: "url-publicada"`. Cobre ~26 LPs que estavam "não monitoradas" (Atibaia orgânico, Vinhedo, Matriz 14/11, Maracanã, Meu Novo Lar, Bancários, Recruit Day etc.).
+- Aba declarada em constante (`SHEET_NAME = 'Página1'`) agora é reconhecida.
+- Maracanã Glow: a planilha "Campanha IS - Maracana" não tinha data do lead. Criada a coluna F "Data do lead" e a função `submit-to-sheets` passou a gravar data/hora de São Paulo nela (e deixou de registrar nome/e-mail/telefone em log). Leads anteriores a 01/12/2026 ficam sem data. Fonte fixada em `conversion-sources.json`.
+- Consórcio Geral: monitor lê a aba "Backup n8n" (ver entrada abaixo no mesmo PR).
+
 ## 2026-12-01 — "Dias sem conversão" automático para todas as LPs
 
 - Motivo: o painel mostrava "Não demonstrável" para as 64 LPs: 46 sem fonte de leads documentada, 15 com planilha mas sem credencial Google e 3 dependentes de `N8N_API_KEY`.

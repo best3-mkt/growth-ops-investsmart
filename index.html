@@ -3446,10 +3446,26 @@
       const flagged = monitored.filter(view => healthNoConversion(view.item).flagged);
       const notDemonstrable = testable.length - monitored.length;
 
+      // Por que cada LP ainda não é monitorada (o que falta para ligar o "dias sem conversão").
+      const pending = { google: 0, share: 0, n8n: 0, none: 0 };
+      testable.filter(view => !healthNoConversion(view.item)).forEach(view => {
+        const reason = String((view.item.conversion && view.item.conversion.reason) || '');
+        if (/GOOGLE_SERVICE_ACCOUNT_JSON/.test(reason)) pending.google += 1;
+        else if (/não compartilhada/i.test(reason)) pending.share += 1;
+        else if (/N8N_API_KEY/.test(reason)) pending.n8n += 1;
+        else pending.none += 1;
+      });
+      const pendingText = [
+        pending.google ? `${pending.google} com planilha identificada, aguardando a conta de serviço Google (<code>GOOGLE_SERVICE_ACCOUNT_JSON</code>)` : '',
+        pending.share ? `${pending.share} com planilha ainda não compartilhada com a conta de serviço` : '',
+        pending.n8n ? `${pending.n8n} que gravam só no n8n (requer <code>N8N_API_KEY</code>, com autorização)` : '',
+        pending.none ? `${pending.none} sem planilha nem n8n no código (banco, CRM ou e-mail: configurar em <code>data/conversion-sources.json</code>)` : ''
+      ].filter(Boolean);
+
       let body;
       if (!monitored.length) {
-        body = `<p><strong>Não demonstrável ainda:</strong> nenhuma das ${testable.length} LPs tem fonte de leads conectada. ` +
-          'Sem ela não há como provar ausência de conversão — configure o segredo <code>N8N_API_KEY</code> no repositório.</p>';
+        body = `<p><strong>Não demonstrável ainda:</strong> nenhuma das ${testable.length} LPs tem fonte de leads conectada.</p>` +
+          (pendingText.length ? `<ul>${pendingText.map(t => `<li>${t}</li>`).join('')}</ul>` : '');
       } else if (!flagged.length) {
         body = `<p>✓ Todas as ${monitored.length} LPs monitoradas tiveram conversão nos últimos ${HEALTH_NO_CONVERSION_DAYS} dias.</p>`;
       } else {
@@ -3464,7 +3480,7 @@
           }).join('') + '</tbody></table>';
       }
       const coverage = monitored.length
-        ? `<small>${monitored.length} de ${testable.length} LPs com fonte de leads${notDemonstrable ? ` · ${notDemonstrable} sem fonte (não demonstrável)` : ''}</small>` : '';
+        ? `<small>${monitored.length} de ${testable.length} LPs com fonte de leads${notDemonstrable ? ` · ${notDemonstrable} não demonstráveis: ${pendingText.join('; ')}` : ''}</small>` : '';
       box.className = `hc-noconv ${flagged.length ? 'hc-noconv-alert' : !monitored.length ? 'hc-noconv-empty' : 'hc-noconv-ok'}`;
       box.innerHTML = `<h3>Sem conversão nos últimos ${HEALTH_NO_CONVERSION_DAYS} dias <span>· data atual ${escapeHtml(today)}</span></h3>${body}${coverage}`;
     }

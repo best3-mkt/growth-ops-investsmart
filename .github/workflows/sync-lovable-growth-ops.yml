@@ -62,6 +62,16 @@ jobs:
           node --test scripts/tests/discover-lovable.test.mjs
           node scripts/discover-lovable-repos.mjs
 
+      - name: Descobrir a fonte de leads de cada LP (planilha ou n8n no código)
+        # Alimenta o "dias sem conversão" do Health Check. Somente leitura; só relê repositórios com push novo.
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.lovableProjectId == '' && github.event.inputs.projectPayload == '')
+        env:
+          GROWTH_OPS_DISCOVERY_TOKEN: ${{ secrets.GROWTH_OPS_DISCOVERY_TOKEN }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          node --test scripts/tests/lead-sources.test.mjs
+          node scripts/discover-lead-sources.mjs
+
       - name: Validação obrigatória pré-commit
         run: |
           node scripts/sync-lovable-growth-ops.mjs --validate-only

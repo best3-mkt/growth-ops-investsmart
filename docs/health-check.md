@@ -72,3 +72,25 @@ Com o segredo `ANTHROPIC_API_KEY`, cada execução gera um resumo executivo prio
 npm install --no-save playwright@1.55.0 && npx playwright install chromium
 HEALTHCHECK_ONLY=lp-planeja-brasil-organico node scripts/health-check-lps.cjs
 ```
+
+## Dias sem conversão automático (fonte de leads lida do código)
+
+Desde 01/12/2026, a rodada de sincronização (`sync-lovable-growth-ops.yml`) roda `scripts/discover-lead-sources.mjs`:
+
+1. lista os repositórios da conta no GitHub (token somente leitura `GROWTH_OPS_DISCOVERY_TOKEN`);
+2. liga cada repositório à LP pelo ID do projeto Lovable;
+3. lê apenas os arquivos de envio/servidor e identifica onde o lead cai: **planilha Google** (ID e aba, ex.: `SPREADSHEET_ID` da função `submit-lead`) ou **webhook n8n**;
+4. grava `data/lead-sources.auto.json` (sem tokens e sem dados de leads). Repositório sem push novo não é relido.
+
+O Health Check usa essa fonte quando a LP não tem fonte em `data/conversion-sources.json` (que continua tendo prioridade) nem no cadastro, e calcula último lead, dias sem conversão, queda e "conversão parada". O painel mostra, para cada LP ainda não monitorada, o que falta.
+
+### Ativação da leitura das planilhas (uma vez)
+
+Sem custo: usa uma conta de serviço do Google Cloud apenas para **ler** planilhas. Alternativas avaliadas: o conector de planilhas da Lovable não é acessível pelo GitHub Actions, e o n8n exigiria uma chave de API com autorização do time institucional.
+
+1. Google Cloud Console → criar (ou escolher) um projeto → ativar a **Google Sheets API**.
+2. IAM → Contas de serviço → criar conta (ex.: `growth-ops-leitura`), sem papéis no projeto → Chaves → Adicionar chave → JSON.
+3. No GitHub, repositório `best3-mkt/growth-ops-investsmart` → Settings → Secrets and variables → Actions → New repository secret: nome `GOOGLE_SERVICE_ACCOUNT_JSON`, valor = conteúdo do JSON. Não salvar o JSON em nenhum outro lugar.
+4. Compartilhar cada planilha de leads como **Leitor** com o e-mail da conta de serviço (`...@...iam.gserviceaccount.com`). A lista de planilhas a compartilhar aparece no resumo da execução "Sync Lovable Growth Ops".
+
+LPs que gravam só em banco (Supabase), CRM (Bitrix, HubSpot) ou e-mail continuam como "não demonstráveis" até terem a fonte configurada em `data/conversion-sources.json` (ver exemplos no próprio arquivo).

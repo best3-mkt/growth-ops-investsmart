@@ -39,6 +39,8 @@ const ROOT = process.cwd();
 const OUTPUT_DIR = process.env.HEALTHCHECK_OUTPUT_DIR || path.join(ROOT, 'data');
 const recordsPath = process.env.HEALTHCHECK_RECORDS || path.join(ROOT, 'data', 'registros.json');
 const sourcesPath = path.join(ROOT, 'data', 'conversion-sources.json');
+// Fontes lidas automaticamente do código das LPs (scripts/discover-lead-sources.mjs); prioridade menor que conversion-sources.json.
+const autoSourcesPath = path.join(ROOT, 'data', 'lead-sources.auto.json');
 const policyPath = process.env.HEALTHCHECK_POLICY || path.join(ROOT, 'data', 'tracking-policy.json');
 const outputPath = path.join(OUTPUT_DIR, 'health-check.json');
 const historyPath = path.join(OUTPUT_DIR, 'health-history.json');
@@ -1523,7 +1525,12 @@ function analyseConversion(result, now = Date.now()) {
   return conversion;
 }
 
-async function conversionFor(record, sources, sheetUsage, item) {
+function autoSourceConfig(autoSources, recordId) {
+  const entry = autoSources && autoSources[recordId];
+  return entry && entry.config && entry.config.type ? { ...entry.config } : null;
+}
+
+async function conversionFor(record, sources, sheetUsage, item, autoSources = {}) {
   let config = sources[record.id];
   if (!config) {
     // 1º n8n: o webhook capturado no envio simulado (ou documentado) identifica o workflow sozinho
@@ -1531,11 +1538,22 @@ async function conversionFor(record, sources, sheetUsage, item) {
     const documented = [record.extra && record.extra.webhookUrl, documentedDestination(record)].find(v => /\/webhook\//.test(v || ''));
     const webhookUrl = (captured && captured.url) || documented;
     const spreadsheetId = spreadsheetIdFrom(record);
-    if (webhookUrl && (n8nCredentials() || !spreadsheetId)) config = { type: 'n8n', webhookUrl, auto: true };
+    // 2º fonte lida do código da LP no GitHub (planilha da função de envio ou webhook n8n)
+    const fromCode = autoSourceConfig(autoSources, record.id);
+    if (webhookUrl && n8nCredentials()) config = { type: 'n8n', webhookUrl, auto: true };
     else if (spreadsheetId) config = { type: 'google-sheet', spreadsheetId, auto: true };
+    else if (fromCode && (fromCode.type !== 'n8n' || n8nCredentials() || !webhookUrl)) config = fromCode;
+    else if (webhookUrl) config = { type: 'n8n', webhookUrl, auto: true };
   }
   if (!config) {
-    return { status: 'Não monitorada', severity: 'neutral', reason: 'Destino do lead não usa n8n nem planilha documentada; configurar em data/conversion-sources.json.' };
+    const scanned = autoSources && autoSources[record.id];
+    return {
+      status: 'Não monitorada',
+      severity: 'neutral',
+      reason: scanned
+        ? 'O código da LP não grava em planilha Google nem em webhook n8n (ex.: banco, CRM ou e-mail); configurar a fonte em data/conversion-sources.json.'
+        : 'Destino do lead não usa n8n nem planilha documentada e o repositório da LP não foi lido; configurar em data/conversion-sources.json.'
+    };
   }
 
   const base = { source: config.type, auto: Boolean(config.auto) };
@@ -1795,7 +1813,7 @@ function writeAlerts(items, payload) {
     lines.push('**Não demonstrável:** nenhuma LP tem fonte de leads conectada, então não há como comprovar conversões nem a falta delas.');
   }
   if (notDemonstrable.length) {
-    lines.push('', `⚠️ ${notDemonstrable.length} LP(s) sem fonte de leads conectada: ausência de conversão **não demonstrável** para elas (configurar N8N_API_KEY).`);
+    lines.push('', `⚠️ ${notDemonstrable.length} LP(s) sem fonte de leads conectada: ausência de conversão **não demonstrável** para elas (ver no painel o que falta: conta de serviço Google, compartilhar planilha ou N8N_API_KEY).`);
   }
   if (payload.summary?.ai) lines.push('', '### Resumo (IA)', '', payload.summary.ai.text);
   lines.push('', 'Painel: https://best3-mkt.github.io/growth-ops-investsmart/');
@@ -1891,6 +1909,7 @@ async function main() {
   const sources = readJson(sourcesPath, {});
   delete sources.$comment;
   delete sources.$exemplos;
+  const autoSources = (readJson(autoSourcesPath, {}) || {}).sources || {};
 
   const policy = loadTrackingPolicy();
   const only = (process.env.HEALTHCHECK_ONLY || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -1898,7 +1917,9 @@ async function main() {
 
   const sheetUsage = {};
   lps.forEach(record => {
-    const id = (sources[record.id] && sources[record.id].spreadsheetId) || spreadsheetIdFrom(record);
+    const fromCode = autoSourceConfig(autoSources, record.id);
+    const id = (sources[record.id] && sources[record.id].spreadsheetId) || spreadsheetIdFrom(record)
+      || (fromCode && fromCode.type === 'google-sheet' ? fromCode.spreadsheetId : null);
     if (id) sheetUsage[id] = (sheetUsage[id] || 0) + 1;
   });
 
@@ -1914,7 +1935,7 @@ async function main() {
     } catch (error) {
       item = { id: record.id, ativo: record.ativo, url: record.url, checkedAt: new Date().toISOString(), page: { online: false, error: error.message, jsErrors: [] }, form: {}, funnel: { status: 'Erro', destinations: [], endpointProbes: [], requests: [] }, tracking: { tags: [], pixels: [], pageEvents: [], submitEvents: [] } };
     }
-    item.conversion = await conversionFor(record, sources, sheetUsage, item);
+    item.conversion = await conversionFor(record, sources, sheetUsage, item, autoSources);
     Object.assign(item, verdictFor(item, record, { policy }));
     applyLegacyFields(item);
     return item;
@@ -2043,7 +2064,8 @@ async function main() {
 
 module.exports = {
   validatePayload, analyseConversion, parseDate, timestampsFromRows, classifyLeadDestination, verdictFor, isLandingPage,
-  trackingConformity, parseMetaHit, buildPixelUsage, loadTrackingPolicy, isThankYouUrl, detectsCoreSetup
+  trackingConformity, parseMetaHit, buildPixelUsage, loadTrackingPolicy, isThankYouUrl, detectsCoreSetup,
+  conversionFor, autoSourceConfig
 };
 
 if (require.main === module) {

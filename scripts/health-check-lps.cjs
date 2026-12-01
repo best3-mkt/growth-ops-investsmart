@@ -1798,7 +1798,7 @@ function writeAlerts(items, payload) {
     lines.push('', `⚠️ ${notDemonstrable.length} LP(s) sem fonte de leads conectada: ausência de conversão **não demonstrável** para elas (configurar N8N_API_KEY).`);
   }
   if (payload.summary?.ai) lines.push('', '### Resumo (IA)', '', payload.summary.ai.text);
-  lines.push('', 'Painel: https://gestaobankrio-code.github.io/growth-ops-investsmart/');
+  lines.push('', 'Painel: https://best3-mkt.github.io/growth-ops-investsmart/');
   writeFileAtomic(alertsPath, lines.join('\n') + '\n', false);
   return { critical: critical.length, newCritical: newly.length };
 }

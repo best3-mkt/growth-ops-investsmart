@@ -2,10 +2,10 @@
 # Copie este arquivo para .github/workflows/notify-growth-ops.yml em cada repositório de LP conectado ao Lovable.
 #
 # Uso: este arquivo é apenas um MODELO. Ele fica em docs/templates/ no Growth Ops central
-# e NÃO deve ser instalado em gestaobankrio-code/growth-ops-investsmart (evita chamadas circulares).
+# e NÃO deve ser instalado em best3-mkt/growth-ops-investsmart (evita chamadas circulares).
 #
 # Pré-requisito:
-# Cadastrar a secret 'GROWTH_OPS_PAT' no repositório da LP (ou no nível da organização gestaobankrio-code).
+# Cadastrar a secret 'GROWTH_OPS_PAT' no repositório da LP (ou no nível da organização best3-mkt).
 # Permissão mínima: fine-grained PAT com acesso apenas ao repositório growth-ops-investsmart e
 # permissão "Contents: Read and write" (exigida pela API repository_dispatch). Nunca grave o token no código.
 
@@ -21,7 +21,7 @@ on:
 jobs:
   dispatch-to-growth-ops:
     # Não disparar para commits de robôs de sync para evitar loops
-    if: "github.repository != 'gestaobankrio-code/growth-ops-investsmart' && !contains(github.event.head_commit.message, '[skip ci]')"
+    if: "github.repository != 'best3-mkt/growth-ops-investsmart' && !contains(github.event.head_commit.message, '[skip ci]')"
     runs-on: ubuntu-latest
 
     steps:
@@ -51,7 +51,7 @@ jobs:
         uses: peter-evans/repository-dispatch@v3
         with:
           token: ${{ secrets.GROWTH_OPS_PAT }}
-          repository: gestaobankrio-code/growth-ops-investsmart
+          repository: best3-mkt/growth-ops-investsmart
           event-type: lovable_sync
           client-payload: >-
             {

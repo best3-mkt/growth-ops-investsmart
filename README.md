@@ -7,7 +7,7 @@ Painel operacional em GitHub Pages para gestão de plataformas, licenças, acess
 Depois de ativar o GitHub Pages:
 
 ```txt
-https://gestaobankrio-code.github.io/growth-ops-investsmart/
+https://best3-mkt.github.io/growth-ops-investsmart/
 ```
 
 ## Fonte oficial

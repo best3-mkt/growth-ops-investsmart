@@ -1,6 +1,6 @@
 'use strict';
 
-const repo = 'gestaobankrio-code/growth-ops-investsmart';
+const repo = 'best3-mkt/growth-ops-investsmart';
 
 const softwareProfiles = {
   'Make': {

@@ -3,7 +3,7 @@
 Acesse o painel principal pelo GitHub Pages:
 
 ```txt
-https://gestaobankrio-code.github.io/growth-ops-investsmart/
+https://best3-mkt.github.io/growth-ops-investsmart/
 ```
 
 Arquivos principais:

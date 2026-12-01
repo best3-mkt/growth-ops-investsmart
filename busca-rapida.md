@@ -16,5 +16,5 @@ Use o painel principal para buscar por:
 Busca no GitHub:
 
 ```txt
-https://github.com/gestaobankrio-code/growth-ops-investsmart/search
+https://github.com/best3-mkt/growth-ops-investsmart/search
 ```

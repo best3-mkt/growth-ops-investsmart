@@ -11,7 +11,7 @@ import { syncProject, validateAll } from '../sync-lovable-growth-ops.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const NEW_ID = '53411c98-5589-4f69-a4da-fbdfc4cfcbfb';
 const README = `# IS DAY Les Gars\n\nThis project was built with [Lovable](https://lovable.dev).\n\n**Live app**: https://isday-lesgars.lovable.app\n\nContinue in the [Lovable editor](https://lovable.dev/projects/${NEW_ID}).\n`;
-const repo = (name, extra = {}) => ({ name, full_name: `gestaobankrio-code/${name}`, created_at: '2026-12-01T10:00:00Z', archived: false, fork: false, ...extra });
+const repo = (name, extra = {}) => ({ name, full_name: `best3-mkt/${name}`, created_at: '2026-12-01T10:00:00Z', archived: false, fork: false, ...extra });
 
 function sandbox() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'discovery-'));
@@ -27,7 +27,7 @@ test('lê id, nome e URL publicada do README da Lovable', () => {
 });
 
 test('ignora arquivados, forks, o próprio Growth Ops e repositórios já mapeados; separa os antigos', () => {
-  const manifest = [{ lovableProjectId: 'f825726d-8d5d-4820-98f3-d6a6e22b0761', githubRepository: 'gestaobankrio-code/isday-matrizrj' }];
+  const manifest = [{ lovableProjectId: 'f825726d-8d5d-4820-98f3-d6a6e22b0761', githubRepository: 'best3-mkt/isday-matrizrj' }];
   const { candidates, older } = classifyRepos([
     repo('isday-lesgars'),
     repo('isday-matrizrj'),
@@ -37,7 +37,7 @@ test('ignora arquivados, forks, o próprio Growth Ops e repositórios já mapead
     repo('lp-antiga', { created_at: '2026-10-01T00:00:00Z' }),
   ], manifest, [], '2026-11-30');
   assert.deepEqual(candidates.map(r => r.name), ['isday-lesgars']);
-  assert.deepEqual(older, ['gestaobankrio-code/lp-antiga']);
+  assert.deepEqual(older, ['best3-mkt/lp-antiga']);
 });
 
 test('sem token não faz nada', async () => {
@@ -62,7 +62,7 @@ test('cadastra projeto Lovable novo uma única vez e ignora não-Lovable e já c
   };
   const report = await discover({ token: 'x', rootDir: dir, since: '2026-11-30', listRepos: async () => repos, read, sync: syncProject });
   assert.equal(report.created.length, 1);
-  assert.equal(report.created[0].repo, 'gestaobankrio-code/isday-lesgars');
+  assert.equal(report.created[0].repo, 'best3-mkt/isday-lesgars');
   assert.deepEqual(report.skipped.map(s => s.motivo).sort(), ['não é projeto Lovable', 'projeto já cadastrado']);
 
   const after = JSON.parse(fs.readFileSync(path.join(dir, 'data/registros.json'), 'utf8'));
@@ -93,9 +93,9 @@ test('conta pessoal: /orgs 404 cai para /user/repos e filtra pelo dono', async (
   const request = async (_t, url) => {
     calls.push(url);
     if (url.startsWith('/orgs/')) return { status: 404, repos: null };
-    return { status: 200, repos: [{ ...repo('isday-lesgars'), owner: { login: 'gestaobankrio-code' } }, { ...repo('outra'), full_name: 'terceiro/outra', owner: { login: 'terceiro' } }] };
+    return { status: 200, repos: [{ ...repo('isday-lesgars'), owner: { login: 'best3-mkt' } }, { ...repo('outra'), full_name: 'terceiro/outra', owner: { login: 'terceiro' } }] };
   };
-  const repos = await listOwnerRepos('x', 'gestaobankrio-code', request);
+  const repos = await listOwnerRepos('x', 'best3-mkt', request);
   assert.deepEqual(repos.map(r => r.name), ['isday-lesgars']);
   assert.equal(calls.length, 2);
 });
@@ -111,9 +111,9 @@ test('repositórios antigos: só relatório, separando já cadastrados, não-Lov
   const missingId = '99999999-2222-4333-8444-555555555555';
   const old = (name) => repo(name, { created_at: '2026-10-01T00:00:00Z' });
   const readmes = {
-    'gestaobankrio-code/lp-registrada': README.replace(NEW_ID, knownId),
-    'gestaobankrio-code/lp-faltante': README.replace(NEW_ID, missingId),
-    'gestaobankrio-code/ponte': '# Ponte\nsem lovable',
+    'best3-mkt/lp-registrada': README.replace(NEW_ID, knownId),
+    'best3-mkt/lp-faltante': README.replace(NEW_ID, missingId),
+    'best3-mkt/ponte': '# Ponte\nsem lovable',
   };
   let synced = 0;
   const report = await discover({
@@ -123,7 +123,14 @@ test('repositórios antigos: só relatório, separando já cadastrados, não-Lov
     sync: () => { synced++; return { recordId: 'x' }; },
   });
   assert.equal(synced, 0);
-  assert.deepEqual(report.olderKnown, ['gestaobankrio-code/lp-registrada']);
-  assert.deepEqual(report.olderNotLovable, ['gestaobankrio-code/ponte']);
+  assert.deepEqual(report.olderKnown, ['best3-mkt/lp-registrada']);
+  assert.deepEqual(report.olderNotLovable, ['best3-mkt/ponte']);
   assert.deepEqual(report.olderMissing.map(m => m.lovableProjectId), [missingId]);
+});
+
+test('troca de nome da conta: repositório já mapeado com o dono antigo continua reconhecido', () => {
+  const manifest = [{ lovableProjectId: 'f825726d-8d5d-4820-98f3-d6a6e22b0761', githubRepository: 'gestaobankrio-code/isday-matrizrj' }];
+  const { candidates, older } = classifyRepos([repo('isday-matrizrj')], manifest, [], '2026-11-30');
+  assert.equal(candidates.length, 0);
+  assert.equal(older.length, 0);
 });

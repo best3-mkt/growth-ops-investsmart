@@ -212,7 +212,7 @@
       "projectName": "Abertura de Filial",
       "lovableProjectId": "916a021c-04ba-42b2-9f23-5d0bba0b9136",
       "deployUrl": "https://aberturadefilial02.lovable.app/",
-      "githubRepository": "gestaobankrio-code/aberturadefilial02",
+      "githubRepository": "best3-mkt/aberturadefilial02",
       "formType": "Formulário próprio em React",
       "formComponent": "src/components/ContactForm.tsx",
       "formFields": "Nome, e-mail, telefone, profissão/função, tempo de profissão, empresa/instituição e PL/custódia",
@@ -879,7 +879,7 @@
       "lovableProjectId": "583c0c5b-3f79-4c4b-b627-d8a48c1addfe",
       "deployUrl": "https://maracana-flamengo.lovable.app",
       "publicUrl": "https://maracana-flamengo.lovable.app",
-      "githubRepository": "gestaobankrio-code/maracana-flamengo",
+      "githubRepository": "best3-mkt/maracana-flamengo",
       "formProvider": "Bitrix24",
       "leadDestination": "Bitrix24 + Google Sheets",
       "finalLeadDestination": "Bitrix24",
@@ -1021,7 +1021,7 @@
       "lovableProjectId": "128f549e-26ee-481a-aa19-afce32862eda",
       "deployUrl": "https://maracana-fluminense.lovable.app",
       "publicUrl": "https://maracana-fluminense.lovable.app",
-      "githubRepository": "gestaobankrio-code/maracana-fluminense",
+      "githubRepository": "best3-mkt/maracana-fluminense",
       "formProvider": "Bitrix24",
       "leadDestination": "Bitrix24 + Google Sheets",
       "finalLeadDestination": "Bitrix24",
@@ -1083,7 +1083,7 @@
       "lovableProjectId": "9dc65ca2-3d02-4b06-beda-ab687c6001df",
       "lovableUrl": "https://indiqueeganhe5mil.lovable.app/",
       "deployUrl": "https://indiqueeganhe5mil.lovable.app/",
-      "githubRepository": "gestaobankrio-code/indiqueeganhe5mil",
+      "githubRepository": "best3-mkt/indiqueeganhe5mil",
       "leadDestination": "https://docs.google.com/spreadsheets/d/1UKsv-C_UiSbQXjb-RzDmLAqyVohzU-PPd8MEohjmeco/edit",
       "lovableWorkspaceStatus": "Ativo (Sheets)",
       "lovableAuditDate": "30/10/2026",
@@ -1142,8 +1142,8 @@
       "previewUrl": "https://id-preview--b74fba2b-04ff-459b-a548-2f8d32e8ee2d.lovable.app",
       "deployUrl": "https://campanha-dolarizacao.lovable.app",
       "publicDomain": "campanha-dolarizacao.lovable.app; nenhum domínio customizado localizado",
-      "githubRepository": "NÃO LOCALIZADO para o código-fonte da LP; repositório institucional de documentação: gestaobankrio-code/growth-ops-investsmart",
-      "documentationRepository": "gestaobankrio-code/growth-ops-investsmart",
+      "githubRepository": "NÃO LOCALIZADO para o código-fonte da LP; repositório institucional de documentação: best3-mkt/growth-ops-investsmart",
+      "documentationRepository": "best3-mkt/growth-ops-investsmart",
       "githubBranch": "main na cópia local Lovable e no Growth Ops; Git Sync do código-fonte com repositório GitHub próprio NÃO LOCALIZADO",
       "auditedCommit": "a0ded5231e0a42b34b070354973a5aba43898933 (commit local Lovable)",
       "route": "/ e /obrigado; ambas responderam HTTP 200 na URL publicada em 26/11/2026",
@@ -1442,7 +1442,7 @@
       "lovableProjectId": "53411c98-5589-4f69-a4da-fbdfc4cfcbfb",
       "documentationPath": "docs/landing-pages/lp-is-day-les-gars.md",
       "documentationStatus": "Disponível no repositório",
-      "githubRepository": "gestaobankrio-code/isday-lesgars"
+      "githubRepository": "best3-mkt/isday-lesgars"
     },
     "createdAt": "2026-11-30T20:08:07.674Z",
     "updatedAt": "2026-11-30T20:08:07.674Z"
@@ -1504,7 +1504,7 @@
     "next": "Validar repositório e commit com acesso GitHub, verificar publicação, formulário, tracking, destino dos leads e consentimento; não submeter leads reais sem autorização.",
     "extra": {
       "lovableProjectId": "f825726d-8d5d-4820-98f3-d6a6e22b0761",
-      "githubRepository": "gestaobankrio-code/isday-matrizrj",
+      "githubRepository": "best3-mkt/isday-matrizrj",
       "githubVerificationStatus": "Informado pela auditoria Lovable; aguardando verificação independente",
       "documentationPath": "docs/landing-pages/lp-isday-matrizrj.md",
       "documentationStatus": "Disponível no repositório"
@@ -1936,7 +1936,7 @@
       "identifier": "UC_QZ91TG",
       "lovableProjectId": "835c39dc-d444-4caf-af2e-42c65cb5ebaa",
       "publicDomain": "https://planejamento-financeiro.investsmart.com.br/",
-      "githubRepository": "gestaobankrio-code/planejamento-financeiro-patrimonial",
+      "githubRepository": "best3-mkt/planejamento-financeiro-patrimonial",
       "leadDestination": "Google Sheets informado operacionalmente",
       "finalLeadDestination": "Google Sheets",
       "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1-3qBh7C07Rd_UeUV21IgQMLE9IX4Oga5hoqo6LwGnqg/edit?usp=sharing",
@@ -2042,7 +2042,7 @@
       "lovableUrl": "https://id-preview--02443493-1a69-4550-82a9-4acb562d302d.lovable.app",
       "deployUrl": "https://planejamento-financeiro01.lovable.app",
       "publicDomain": "https://planejamento-financeiro01.lovable.app",
-      "githubRepository": "gestaobankrio-code/planeja-brasil-04",
+      "githubRepository": "best3-mkt/planeja-brasil-04",
       "leadDestination": "Fluxo n8n InvestSmart",
       "webhookUrl": "Registrar em ativo próprio",
       "gtmId": "GTM-TSMQ7JH",
@@ -2698,7 +2698,7 @@
     "next": "Validar repositório e commit com acesso GitHub, verificar publicação, formulário, tracking, destino dos leads e consentimento; não submeter leads reais sem autorização.",
     "extra": {
       "lovableProjectId": "1f4a35c0-0826-4607-a3f6-41f3a6dc7451",
-      "githubRepository": "gestaobankrio-code/ss-miami",
+      "githubRepository": "best3-mkt/ss-miami",
       "githubVerificationStatus": "Informado pela auditoria Lovable; aguardando verificação independente",
       "documentationPath": "docs/landing-pages/lp-smart-summit-miami-2026.md",
       "documentationStatus": "Disponível no repositório"
@@ -2876,7 +2876,7 @@
     "extra": {
       "lovableProjectId": "59f4d220-1c73-44be-85dc-800f8b5d8995",
       "tipo": "Aplicação / Plataforma",
-      "githubRepository": "gestaobankrio-code/investsmart-intelligence"
+      "githubRepository": "best3-mkt/investsmart-intelligence"
     },
     "createdAt": "2026-11-06T14:11:00.548Z",
     "updatedAt": "2026-11-06T14:28:39.059Z"

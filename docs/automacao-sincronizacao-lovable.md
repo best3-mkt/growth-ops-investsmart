@@ -2,7 +2,7 @@
 
 ## 1. Visão Geral da Arquitetura
 
-Esta esteira garante que qualquer alteração ou criação de Landing Pages e projetos Lovable utilizados pelo Marketing seja sincronizada automaticamente com o repositório central `gestaobankrio-code/growth-ops-investsmart` e refletida no Painel Executivo sem intervenção manual.
+Esta esteira garante que qualquer alteração ou criação de Landing Pages e projetos Lovable utilizados pelo Marketing seja sincronizada automaticamente com o repositório central `best3-mkt/growth-ops-investsmart` e refletida no Painel Executivo sem intervenção manual.
 
 ```
 Lovable Platform
@@ -14,7 +14,7 @@ Repositório GitHub da Landing Page
 Workflow: .github/workflows/notify-growth-ops.yml
    │  (Dispara repository_dispatch com token seguro GROWTH_OPS_PAT)
    ▼
-Repositório Central: gestaobankrio-code/growth-ops-investsmart
+Repositório Central: best3-mkt/growth-ops-investsmart
    │  (Workflow: .github/workflows/sync-lovable-growth-ops.yml)
    ▼
 Script: scripts/sync-lovable-growth-ops.mjs
@@ -52,7 +52,7 @@ O manifesto central registra o mapeamento completo e atualizado entre o ecossist
 
 - `lovableProjectId`: UUID canônico na plataforma Lovable.
 - `nome`: Nome do ativo ou campanha.
-- `githubRepository`: Repositório GitHub correspondente (ex: `gestaobankrio-code/aberturadefilial02`).
+- `githubRepository`: Repositório GitHub correspondente (ex: `best3-mkt/aberturadefilial02`).
 - `growthOpsRecordId`: ID único canônico no Growth Ops (ex: `lp-abertura-de-filial`).
 - `publicUrl`: URL de produção ou preview da LP.
 - `status`: Situação operacional (`Validado`, `A validar`, etc.).
@@ -68,7 +68,7 @@ A Lovable não instala o aviso `notify-growth-ops.yml` no repositório da LP. Po
 
 Agora o workflow `sync-lovable-growth-ops.yml` roda **de hora em hora** o script `scripts/discover-lovable-repos.mjs`, que:
 
-1. lista os repositórios da conta `gestaobankrio-code` (conta pessoal do GitHub; o script também funciona com organização), ignorando arquivados, forks e o próprio Growth Ops;
+1. lista os repositórios da conta `best3-mkt` (conta pessoal do GitHub; o script também funciona com organização), ignorando arquivados, forks e o próprio Growth Ops;
 2. reconhece projetos Lovable pelo README (link `lovable.dev/projects/<uuid>` e "Live app") ou pelo arquivo `.lovable`;
 3. cadastra, pelo motor oficial `syncProject`, os que ainda não existem (chave `lovableProjectId`; repositório já mapeado também é ignorado), com status **A validar**;
 4. o passo seguinte do workflow dispara o Health Check só das LPs novas.
@@ -78,10 +78,10 @@ Limites de segurança:
 - Nunca altera nem apaga registros existentes; nunca lê dados de leads.
 - Sem o segredo abaixo, a descoberta fica desligada e nada muda.
 
-### Ativação (uma vez, pelo dono da conta `gestaobankrio-code`)
+### Ativação (uma vez, pelo dono da conta `best3-mkt`)
 
 1. GitHub → Settings → Developer settings → **Fine-grained personal access tokens** → *Generate new token*.
-   - Resource owner: `gestaobankrio-code` · Repository access: **All repositories**.
+   - Resource owner: `best3-mkt` · Repository access: **All repositories**.
    - Permissões de repositório: **Contents: Read-only** e **Metadata: Read-only**. Nenhuma outra.
    - Validade: até 1 ano (anote a data para renovar).
 2. No repositório `growth-ops-investsmart` → Settings → Secrets and variables → Actions → *New repository secret*:
@@ -94,9 +94,9 @@ O aviso por repositório (seção 5) continua válido como caminho imediato, mas
 
 Para que um novo projeto Lovable envie atualizações automáticas para o Growth Ops:
 
-1. No repositório da Landing Page (ex: `gestaobankrio-code/lp-nova-campanha`), adicione a secret:
+1. No repositório da Landing Page (ex: `best3-mkt/lp-nova-campanha`), adicione a secret:
    - **Nome:** `GROWTH_OPS_PAT`
-   - **Valor:** GitHub Personal Access Token (Fine-grained ou Classic) com permissão `contents: write` ou `repo` no repositório `gestaobankrio-code/growth-ops-investsmart`.
+   - **Valor:** GitHub Personal Access Token (Fine-grained ou Classic) com permissão `contents: write` ou `repo` no repositório `best3-mkt/growth-ops-investsmart`.
 2. Adicione o arquivo de workflow `.github/workflows/notify-growth-ops.yml` utilizando o modelo disponível em:
    `.github/workflows/notify-growth-ops.template.yml`
 3. Se o repositório não contiver o arquivo `.lovable` com o UUID do projeto, configure também a secret:

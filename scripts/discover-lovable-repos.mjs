@@ -28,7 +28,9 @@ import { syncProject } from './sync-lovable-growth-ops.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultRoot = path.resolve(__dirname, '..');
 
-export const DEFAULT_ORG = 'gestaobankrio-code';
+// Dono dos repositórios. No GitHub Actions vem de GITHUB_REPOSITORY_OWNER, então renomear a conta
+// (ex.: gestaobankrio-code → best3-mkt em 01/12/2026) não quebra a descoberta.
+export const DEFAULT_ORG = process.env.GITHUB_REPOSITORY_OWNER || 'best3-mkt';
 export const DEFAULT_SINCE = '2026-11-30';
 const SELF_REPO = 'growth-ops-investsmart';
 const UUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
@@ -51,15 +53,18 @@ export function parseLovableFile(text) {
 
 /** Decide, sem efeitos colaterais, quais repositórios avaliar e quais já estão cadastrados. */
 export function classifyRepos(repos, manifest, records, since = DEFAULT_SINCE) {
+  // Compara só o nome do repositório (sem o dono): todos são da mesma conta, e assim uma troca de nome
+  // da conta não faz repositórios já cadastrados parecerem novos.
+  const repoName = (full) => String(full || '').toLowerCase().split('/').pop();
   const knownRepos = new Set();
   const knownIds = new Set();
   for (const m of manifest || []) {
-    if (m.githubRepository) knownRepos.add(String(m.githubRepository).toLowerCase());
+    if (m.githubRepository) knownRepos.add(repoName(m.githubRepository));
     if (m.lovableProjectId) knownIds.add(String(m.lovableProjectId).toLowerCase());
   }
   for (const r of records || []) {
     const extra = r.extra || {};
-    if (extra.githubRepository) knownRepos.add(String(extra.githubRepository).toLowerCase());
+    if (extra.githubRepository) knownRepos.add(repoName(extra.githubRepository));
     const id = extra.lovableProjectId || r.lovableProjectId;
     if (id) knownIds.add(String(id).toLowerCase());
   }
@@ -69,7 +74,7 @@ export function classifyRepos(repos, manifest, records, since = DEFAULT_SINCE) {
   for (const repo of repos || []) {
     if (!repo || repo.archived || repo.disabled || repo.fork) continue;
     if (repo.name === SELF_REPO) continue;
-    if (knownRepos.has(String(repo.full_name).toLowerCase())) continue;
+    if (knownRepos.has(repoName(repo.full_name))) continue;
     const created = Date.parse(repo.created_at || '');
     if (Number.isFinite(sinceTs) && Number.isFinite(created) && created < sinceTs) older.push(repo.full_name);
     else candidates.push(repo);
@@ -98,7 +103,7 @@ async function paginate(token, firstUrl) {
 
 /**
  * Lista os repositórios do dono informado. Funciona para organização (/orgs/:org/repos) e para conta
- * pessoal (gestaobankrio-code é conta pessoal: /orgs responde 404 e a lista vem de /user/repos, que
+ * pessoal (a conta best3-mkt, antes gestaobankrio-code, é conta pessoal: /orgs responde 404 e a lista vem de /user/repos, que
  * mostra só o que o token do dono pode ler, inclusive privados).
  */
 export async function listOwnerRepos(token, owner, request = paginate) {

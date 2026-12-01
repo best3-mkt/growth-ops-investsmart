@@ -6,7 +6,7 @@
 
 - **Project ID Lovable:** `f825726d-8d5d-4820-98f3-d6a6e22b0761`
 - **URL registrada:** https://isday-matrizrj.lovable.app
-- **Repositório GitHub informado:** `gestaobankrio-code/isday-matrizrj`
+- **Repositório GitHub informado:** `best3-mkt/isday-matrizrj`
 - **Status:** A validar
 - **Último commit visto:** A VALIDAR. Não atribuir SHA sem consulta independente.
 - **Data do cadastro:** 25/11/2026

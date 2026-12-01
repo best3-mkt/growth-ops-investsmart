@@ -768,7 +768,7 @@ export function runTestSuite(rootDir = defaultRoot) {
       publicUrl: 'https://novacampanha.investsmart.com.br',
       leadDestination: 'https://docs.google.com/spreadsheets/d/teste123/edit',
       gtmId: 'GTM-TESTB',
-      githubRepository: 'gestaobankrio-code/nova-campanha'
+      githubRepository: 'best3-mkt/nova-campanha'
     }, tmpDir);
 
     if (!res.success || res.action !== 'CRIADO') throw new Error('Falha ao criar novo projeto');

@@ -6,7 +6,7 @@
 
 - **Project ID Lovable:** `1f4a35c0-0826-4607-a3f6-41f3a6dc7451`
 - **URL registrada:** https://ss-miami.lovable.app
-- **Repositório GitHub informado:** `gestaobankrio-code/ss-miami`
+- **Repositório GitHub informado:** `best3-mkt/ss-miami`
 - **Status:** A validar
 - **Último commit visto:** A VALIDAR. Não atribuir SHA sem consulta independente.
 - **Data do cadastro:** 25/11/2026

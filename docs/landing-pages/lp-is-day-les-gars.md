@@ -16,7 +16,7 @@
 - **Projeto provavelmente oficial:** A VALIDAR
 
 ## 2. Tecnologia e arquivos críticos
-- **Repositório GitHub:** gestaobankrio-code/isday-lesgars
+- **Repositório GitHub:** best3-mkt/isday-lesgars
 - **Arquivos críticos:** A VALIDAR no repositório do projeto.
 
 ## 3. Formulário, campos e validações

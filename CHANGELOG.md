@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 — Conta do GitHub renomeada para best3-mkt
+
+- A conta dona dos repositórios passou de `gestaobankrio-code` para `best3-mkt`.
+- Atualizados os caminhos de repositório no cadastro (`registros.json`, `landing-pages.json`, `lovable-projects.json`), nas fichas das LPs, nos links do painel (Actions, Issues, GitHub Pages) e na documentação.
+- Histórico preservado: `data/auditoria.json` e `data/health-check.json` não foram reescritos (o Health Check se regenera sozinho).
+- Descoberta automática: o dono vem de `GITHUB_REPOSITORY_OWNER` no Actions e a comparação com o cadastro usa só o nome do repositório, para que uma nova troca de nome da conta não quebre o cadastro automático nem gere duplicidade.
+- Painel agora em https://best3-mkt.github.io/growth-ops-investsmart/ (o endereço antigo do GitHub Pages deixa de funcionar com a troca de nome).
+
 ## 2026-11-30 — Cadastro automático de LPs novas da Lovable
 
 - Motivo: a LP `isday-lesgars` (30/11) não entrou no Growth Ops. A Lovable não instala o aviso `notify-growth-ops.yml` nos repositórios, e a rodada agendada do sync rodava sem dados e não fazia nada. Todas as LPs cadastradas até hoje entraram manualmente.

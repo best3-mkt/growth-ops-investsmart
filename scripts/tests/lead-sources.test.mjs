@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { pickFiles, extractSources, toConversionConfig, discoverLeadSources, OUTPUT } from '../discover-lead-sources.mjs';
+import { pickFiles, extractSources, toConversionConfig, discoverLeadSources, recordsBySlug, OUTPUT } from '../discover-lead-sources.mjs';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -91,6 +91,55 @@ test('liga repositório à LP (cadastro ou README), grava fonte e reaproveita qu
   assert.equal(second.reused, 2);
   assert.equal(second.scanned, 0);
   assert.ok(rawCalls - callsBefore <= 1, 'repositório sem push novo não é relido');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('aba declarada em constante (SHEET_NAME) também é reconhecida', () => {
+  const found = extractSources([{ path: 'supabase/functions/submit-to-sheets/index.ts', text: `const SPREADSHEET_ID = '${SHEET2}';\nconst SHEET_NAME = 'Página1';\nconst url = \`\${GW}/v4/spreadsheets/\${SPREADSHEET_ID}/values/\${SHEET_NAME}!A:F:append\`;` }]);
+  assert.equal(found.spreadsheets[0].tab, 'Página1');
+  assert.equal(toConversionConfig(found).range, "'Página1'");
+});
+
+test('liga pelo subdomínio publicado: nome exato primeiro, sem hífen só quando não há ambiguidade', () => {
+  const map = recordsBySlug([
+    { id: 'lp-is-day-atibaia', url: 'https://is-day-atibaia.lovable.app' },
+    { id: 'lp-is-day-atibaia-organico', url: 'https://isdayatibaia.lovable.app' },
+    { id: 'lp-vasco', url: 'https://maracana-vasco.lovable.app' },
+    { id: 'lp-samyr', url: 'https://patrocinio-x.gestaobankrio.workers.dev' },
+    { id: 'lp-dominio-proprio', url: 'https://smartcarreiras.com.br/' },
+    { id: 'meta-pixel-x', url: 'https://algo.lovable.app' },
+  ]);
+  assert.equal(map.get('isdayatibaia'), 'lp-is-day-atibaia-organico');
+  assert.equal(map.get('is-day-atibaia'), 'lp-is-day-atibaia');
+  assert.equal(map.get('Maracana_Vasco'), 'lp-vasco');
+  assert.equal(map.get('patrocinio-x'), 'lp-samyr');
+  assert.equal(map.get('smartcarreiras'), null, 'domínio próprio não entra');
+  assert.equal(map.get('algo'), null, 'só cadastros de LP');
+  assert.equal(map.get('is.day.atibaia'), null, 'forma sem hífen ambígua fica de fora');
+});
+
+test('repositório sem ID Lovable é ligado pela URL publicada, sem tomar LP já ligada por ID', async () => {
+  const dir = sandbox();
+  fs.writeFileSync(path.join(dir, 'data/registros.json'), JSON.stringify([
+    { id: 'lp-vinhedo', url: 'https://is-day-atibaia-vinhedo.lovable.app' },
+    { id: 'lp-simulador', url: 'https://simulador.lovable.app' },
+  ]));
+  const repos = [
+    { name: 'is-day-atibaia-vinhedo', full_name: 'best3-mkt/is-day-atibaia-vinhedo', default_branch: 'main', pushed_at: '2026-12-01T10:00:00Z' },
+    { name: 'simulador', full_name: 'best3-mkt/simulador', default_branch: 'main', pushed_at: '2026-12-01T10:00:00Z' },
+  ];
+  const api = {
+    listRepos: async () => repos,
+    readme: async (_t, full) => (full.endsWith('/simulador') ? 'https://lovable.dev/projects/000df8ec-9177-4749-84b9-4d2dc0fb74b1' : '# sem id'),
+    tree: async () => [{ type: 'blob', path: 'supabase/functions/submit-lead/index.ts', size: 500 }],
+    raw: async (_t, _full, file) => (file === '.lovable' ? null : EDGE),
+  };
+  const report = await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api });
+  assert.deepEqual(report.unmatched, []);
+  assert.deepEqual(report.matchedByUrl, ['best3-mkt/is-day-atibaia-vinhedo → lp-vinhedo']);
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, OUTPUT), 'utf8'));
+  assert.equal(saved.sources['lp-vinhedo'].matchedBy, 'url-publicada');
+  assert.equal(saved.sources['lp-simulador'].repo, 'best3-mkt/simulador');
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

@@ -39,5 +39,12 @@
     "range": "'Backup n8n'!A:Z",
     "timestampColumn": "data_recebimento",
     "$motivo": "Leads pagos caem na aba 'Backup n8n' (PAID_CAMPAIGNS vazio); a aba 'Tráfego Pago' está parada desde 10/11/2026. Definido em 01/12/2026."
+  },
+  "lp-maracana-glow-experience": {
+    "type": "google-sheet",
+    "spreadsheetId": "18RT3H-tnXDqdL6Wrg3YN4mB7lyJn3Z1LWKFKnHovm2I",
+    "range": "'Página1'!A:F",
+    "timestampColumn": "Data do lead",
+    "$motivo": "Planilha 'Campanha IS - Maracana' não tinha data; coluna F 'Data do lead' criada em 01/12/2026 e gravada pela função submit-to-sheets a partir daí. Leads anteriores ficam sem data."
   }
 }

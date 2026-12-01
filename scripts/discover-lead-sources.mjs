@@ -34,6 +34,8 @@ const SHEET_PATTERNS = [
   /(?:SPREADSHEET_ID|SHEET_ID|spreadsheetId|sheetId)\s*[:=]\s*["'`]([a-zA-Z0-9_-]{25,})["'`]/g,
 ];
 const RANGE_PATTERN = /["'`]'?([A-Za-zÀ-ÿ0-9 _.-]{1,60})'?!\$?[A-Z]{1,3}\$?\d*:\$?[A-Z]{1,3}\$?\d*["'`]/g;
+// Aba declarada numa constante (ex.: const SHEET_NAME = 'Página1'; usada depois em `${SHEET_NAME}!A:E`).
+const TAB_CONST_PATTERN = /(?:SHEET_NAME|SHEET_TAB|TAB_NAME|sheetName|sheetTab|tabName)\s*[:=]\s*["'`]([A-Za-zÀ-ÿ0-9 _.-]{1,60})["'`]/g;
 const N8N_PATTERN = /https:\/\/n8n\.[a-z0-9.-]+\/webhook(?:-test)?\/[A-Za-z0-9_\-/]+/g;
 
 /** Arquivos que costumam conter o envio do lead (servidor, funções, formulários, libs). */
@@ -55,7 +57,8 @@ export function extractSources(files) {
     if (!text) continue;
     const ids = new Set();
     for (const re of SHEET_PATTERNS) for (const m of text.matchAll(re)) ids.add(m[1]);
-    const tabs = [...new Set([...text.matchAll(RANGE_PATTERN)].map(m => m[1].trim()))];
+    let tabs = [...new Set([...text.matchAll(RANGE_PATTERN)].map(m => m[1].trim()))];
+    if (!tabs.length) tabs = [...new Set([...text.matchAll(TAB_CONST_PATTERN)].map(m => m[1].trim()))];
     for (const id of ids) {
       const entry = sheets.get(id) || { spreadsheetId: id, tab: null, files: [] };
       if (!entry.tab && tabs.length === 1) entry.tab = tabs[0];
@@ -79,6 +82,43 @@ export function toConversionConfig(found) {
     return { type: 'n8n', webhookUrl: found.n8nWebhooks[0], auto: true, origin: 'codigo-da-lp' };
   }
   return null;
+}
+
+/** Subdomínio publicado (isdayatibaia.lovable.app → "isdayatibaia"); só hosts gerados pela Lovable/Workers. */
+export function publishedSubdomain(url) {
+  let host;
+  try { host = new URL(String(url || '')).hostname.toLowerCase(); } catch (error) { return null; }
+  const m = host.match(/^([a-z0-9-]+)\.(?:lovable\.app|[a-z0-9-]+\.workers\.dev)$/);
+  return m ? m[1] : null;
+}
+export function normalizeSlug(text) {
+  return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+}
+/**
+ * Liga nome de repositório → LP pelo subdomínio publicado. Primeiro o nome exato (is-day-atibaia ≠ isdayatibaia);
+ * sem nome exato, a forma sem hífens/pontos, desde que só uma LP tenha aquela forma.
+ */
+export function recordsBySlug(records) {
+  const exact = new Map();
+  const loose = new Map();
+  const dupExact = new Set();
+  const dupLoose = new Set();
+  for (const r of records || []) {
+    if (!r || !/^lp-/.test(String(r.id || ''))) continue;
+    const sub = publishedSubdomain(r.url);
+    if (!sub) continue;
+    if (exact.has(sub) && exact.get(sub) !== r.id) dupExact.add(sub); else exact.set(sub, r.id);
+    const n = normalizeSlug(sub);
+    if (loose.has(n) && loose.get(n) !== r.id) dupLoose.add(n); else loose.set(n, r.id);
+  }
+  for (const k of dupExact) exact.delete(k);
+  for (const k of dupLoose) loose.delete(k);
+  return {
+    get(repoName) {
+      const name = String(repoName || '').toLowerCase();
+      return exact.get(name) || loose.get(normalizeSlug(name)) || null;
+    },
+  };
 }
 
 async function gh(token, url, accept = 'application/vnd.github+json') {
@@ -127,14 +167,16 @@ export async function discoverLeadSources({ token, owner = DEFAULT_ORG, rootDir 
   }
 
   const sources = {};
-  const repos = await listRepos(token, owner);
+  const repos = (await listRepos(token, owner)).filter(repo => repo && !repo.archived && !repo.disabled && !repo.fork);
+
+  // 1ª passada: ligação forte (cadastro/manifesto ou ID do projeto Lovable no README/.lovable).
+  const strong = new Map(); // repo.full_name → recordId
+  const pending = [];
   for (const repo of repos) {
-    if (!repo || repo.archived || repo.disabled || repo.fork) continue;
     try {
       const cached = Object.values(prevSources).find(s => s.repo && repoName(s.repo) === repoName(repo.full_name));
-      if (cached && cached.pushedAt && cached.pushedAt === repo.pushed_at) {
-        sources[cached.recordId] = { ...cached, repo: repo.full_name };
-        report.reused += 1;
+      if (cached && cached.pushedAt && cached.pushedAt === repo.pushed_at && cached.matchedBy !== 'url-publicada') {
+        strong.set(repo.full_name, cached.recordId);
         continue;
       }
       let recordId = recordByRepo.get(repoName(repo.full_name)) || null;
@@ -146,7 +188,40 @@ export async function discoverLeadSources({ token, owner = DEFAULT_ORG, rootDir 
         }
         if (info) recordId = recordByProject.get(info.lovableProjectId) || null;
       }
-      if (!recordId) { report.unmatched.push(repo.full_name); continue; }
+      if (recordId) strong.set(repo.full_name, recordId);
+      else pending.push(repo);
+    } catch (error) {
+      report.errors.push({ repo: repo.full_name, erro: String(error.message || error).slice(0, 200) });
+    }
+  }
+
+  // 2ª passada: repositório com o mesmo nome do subdomínio publicado da LP (ex.: repo is-day-atibaia-vinhedo ↔
+  // is-day-atibaia-vinhedo.lovable.app). Só para LPs que nenhum repositório reivindicou na 1ª passada.
+  const taken = new Set(strong.values());
+  const bySlug = recordsBySlug(records);
+  const matchedBy = new Map();
+  for (const repo of pending) {
+    const recordId = bySlug.get(repoName(repo.full_name));
+    if (recordId && !taken.has(recordId)) {
+      strong.set(repo.full_name, recordId);
+      taken.add(recordId);
+      matchedBy.set(repo.full_name, 'url-publicada');
+    } else {
+      report.unmatched.push(repo.full_name);
+    }
+  }
+  report.matchedByUrl = [...matchedBy.keys()].map(full => `${full} → ${strong.get(full)}`);
+
+  for (const repo of repos) {
+    const recordId = strong.get(repo.full_name);
+    if (!recordId) continue;
+    try {
+      const cached = Object.values(prevSources).find(s => s.repo && repoName(s.repo) === repoName(repo.full_name));
+      if (cached && cached.recordId === recordId && cached.pushedAt && cached.pushedAt === repo.pushed_at) {
+        sources[recordId] = { ...cached, repo: repo.full_name };
+        report.reused += 1;
+        continue;
+      }
 
       const entries = await readTree(token, repo.full_name, repo.default_branch || 'main');
       if (!entries) throw new Error('não foi possível ler a árvore do repositório');
@@ -157,6 +232,7 @@ export async function discoverLeadSources({ token, owner = DEFAULT_ORG, rootDir 
       sources[recordId] = {
         recordId,
         repo: repo.full_name,
+        ...(matchedBy.has(repo.full_name) ? { matchedBy: 'url-publicada' } : {}),
         pushedAt: repo.pushed_at || null,
         scannedAt: new Date().toISOString(),
         spreadsheets: found.spreadsheets,
@@ -197,6 +273,7 @@ function summary(report, clientEmail) {
     `- Repositórios lidos agora: ${report.scanned} · sem mudança desde a última leitura: ${report.reused}`];
   if (ambiguous.length) lines.push(`- Mais de uma planilha no código (definir em conversion-sources.json): ${ambiguous.map(s => s.recordId).join(', ')}`);
   if (none.length) lines.push(`- Sem planilha nem n8n no código (ex.: banco, CRM, e-mail): ${none.map(s => s.recordId).join(', ')}`);
+  if ((report.matchedByUrl || []).length) lines.push(`- Ligados pelo endereço publicado (nome do repositório = subdomínio da LP): ${report.matchedByUrl.join(' · ')}`);
   if (report.errors.length) lines.push(`- Erros: ${report.errors.map(e => `${e.repo}: ${e.erro}`).join(' · ')}`);
   lines.push('', `**Compartilhar como Leitor com ${clientEmail || 'a conta de serviço do GOOGLE_SERVICE_ACCOUNT_JSON'}:**`);
   for (const s of sheets) lines.push(`- ${s.recordId}: https://docs.google.com/spreadsheets/d/${s.config.spreadsheetId}/edit`);

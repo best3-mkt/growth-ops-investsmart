@@ -78,8 +78,8 @@ HEALTHCHECK_ONLY=lp-planeja-brasil-organico node scripts/health-check-lps.cjs
 Desde 01/12/2026, a rodada de sincronização (`sync-lovable-growth-ops.yml`) roda `scripts/discover-lead-sources.mjs`:
 
 1. lista os repositórios da conta no GitHub (token somente leitura `GROWTH_OPS_DISCOVERY_TOKEN`);
-2. liga cada repositório à LP pelo ID do projeto Lovable;
-3. lê apenas os arquivos de envio/servidor e identifica onde o lead cai: **planilha Google** (ID e aba, ex.: `SPREADSHEET_ID` da função `submit-lead`) ou **webhook n8n**;
+2. liga cada repositório à LP pelo ID do projeto Lovable (cadastro/manifesto, README ou `.lovable`); se o repositório não tiver ID, usa o **endereço publicado**: o nome do repositório igual ao subdomínio da LP (`is-day-atibaia-vinhedo` ↔ `is-day-atibaia-vinhedo.lovable.app`). Primeiro o nome exato; a forma sem hífens só vale quando uma única LP tem aquela forma. Essa ligação só define de onde ler leads: não cria, funde nem altera cadastros (a reconciliação de projetos continua estritamente por `lovableProjectId`). Fica marcada como `matchedBy: "url-publicada"` e listada no resumo da execução;
+3. lê apenas os arquivos de envio/servidor e identifica onde o lead cai: **planilha Google** (ID e aba, ex.: `SPREADSHEET_ID` + `SHEET_RANGE`/`SHEET_NAME` da função de envio) ou **webhook n8n**;
 4. grava `data/lead-sources.auto.json` (sem tokens e sem dados de leads). Repositório sem push novo não é relido.
 
 O Health Check usa essa fonte quando a LP não tem fonte em `data/conversion-sources.json` (que continua tendo prioridade) nem no cadastro, e calcula último lead, dias sem conversão, queda e "conversão parada". O painel mostra, para cada LP ainda não monitorada, o que falta.

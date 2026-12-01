@@ -1,11 +1,20 @@
 {
   "schema": "growth-ops-health-check-v2.0",
-  "generatedAt": "2026-12-01T13:39:34.003Z",
+  "generatedAt": "2026-12-01T14:02:24.866Z",
   "mode": "dry-run-funnel",
   "run": {
-    "type": "completa"
+    "type": "parcial",
+    "checked": [
+      "lp-is-day-10-de-fevereiro",
+      "lp-is-day-atibaia",
+      "lp-is-day-atibaia-organico",
+      "lp-is-day-atibaia-vinhedo",
+      "lp-is-day-matriz-rj-1411",
+      "lp-planeja-brasil-samyr",
+      "lp-smartsummit-miami"
+    ]
   },
-  "runUrl": "https://github.com/gestaobankrio-code/growth-ops-investsmart/actions/runs/46657184577",
+  "runUrl": "https://github.com/gestaobankrio-code/growth-ops-investsmart/actions/runs/46662592234",
   "googleServiceAccount": null,
   "totals": {
     "total": 64,
@@ -80,9 +89,6 @@
         "lp-smart-carreiras",
         "lp-vasco-gigante-maracana-20-10"
       ],
-      "1949159712442429": [
-        "lp-abertura-de-filial"
-      ],
       "335022500542433": [
         "lp-besmart-recruit-day",
         "lp-planeja-brasil-12-dobras",
@@ -90,13 +96,16 @@
         "lp-planeja-brasil-samyr",
         "lp-planeja-brasil-trafego-pago"
       ],
-      "712363303725160": [
-        "lp-betratus-corretores-seguro-vida"
-      ],
       "648474480088837": [
         "lp-besmart",
         "lp-investsmart-xp",
         "lp-smartsummit-miami"
+      ],
+      "1949159712442429": [
+        "lp-abertura-de-filial"
+      ],
+      "712363303725160": [
+        "lp-betratus-corretores-seguro-vida"
       ]
     },
     "conforming": 11,
@@ -3111,252 +3120,6 @@
       "verdictSince": "2026-11-25T19:30:14.499Z"
     },
     {
-      "id": "lp-is-day-matriz-rj-1411",
-      "ativo": "LP - IS Day Matriz RJ - 14/11",
-      "url": "https://isday-matriz.lovable.app",
-      "checkedAt": "2026-12-01T13:34:10.589Z",
-      "page": {
-        "online": true,
-        "httpStatus": 200,
-        "finalUrl": "https://isday-matriz.lovable.app/",
-        "rendered": true,
-        "title": "IS Day Matriz RJ | Carreira no Mercado Financeiro | InvestSmart",
-        "loadMs": 1255,
-        "lcpMs": null,
-        "jsErrors": [],
-        "failedResources": 0,
-        "textLength": 2688,
-        "looksLike404": false
-      },
-      "form": {
-        "detected": true,
-        "provider": "Formulário HTML/React"
-      },
-      "funnel": {
-        "status": "Envia lead",
-        "destinations": [
-          "Supabase Edge Function"
-        ],
-        "requests": [
-          {
-            "url": "https://kjmygmrbwmozooqwjcph.supabase.co/functions/v1/submit-lead",
-            "method": "POST",
-            "destination": "Supabase Edge Function"
-          }
-        ],
-        "whatsapp": false,
-        "successMessage": false,
-        "clicks": [
-          "Quero participar do IS DAY"
-        ],
-        "fieldsFilled": 7,
-        "endpointProbes": [
-          {
-            "destination": "Supabase Edge Function",
-            "status": "Ativo",
-            "detail": "Edge Function respondeu 200 ao preflight"
-          }
-        ],
-        "backgroundRequests": [
-          "isday-matriz.lovable.app/__l5e/trackevents"
-        ],
-        "successShown": false
-      },
-      "tracking": {
-        "tags": [
-          "Meta Pixel"
-        ],
-        "pixels": [
-          "Meta Pixel"
-        ],
-        "pageEvents": [
-          "Meta Pixel: PageView"
-        ],
-        "submitEvents": [
-          "Meta Pixel: Lead",
-          "Meta Pixel: PageView"
-        ],
-        "meta": {
-          "hits": [
-            {
-              "phase": "load",
-              "event": "PageView",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://isday-matriz.lovable.app"
-            },
-            {
-              "phase": "submit",
-              "event": "Lead",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://isday-matriz.lovable.app"
-            },
-            {
-              "phase": "submit",
-              "event": "PageView",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://isday-matriz.lovable.app"
-            },
-            {
-              "phase": "submit",
-              "event": "Lead",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://isday-matriz.lovable.app"
-            }
-          ],
-          "pixelIds": [
-            "328736425190714"
-          ],
-          "coreSetup": [
-            "328736425190714"
-          ]
-        },
-        "urlTrail": [
-          {
-            "phase": "load",
-            "url": "https://isday-matriz.lovable.app"
-          },
-          {
-            "phase": "load",
-            "url": "https://isday-matriz.lovable.app"
-          },
-          {
-            "phase": "submit",
-            "url": "https://isday-matriz.lovable.app/obrigado"
-          }
-        ],
-        "consent": {
-          "bannerDetected": false,
-          "accepted": false,
-          "pixelBeforeConsent": false,
-          "label": null
-        },
-        "thankYouProbe": {
-          "url": "https://isday-matriz.lovable.app/obrigado",
-          "leadOnDirectVisit": true,
-          "events": [
-            "PageView",
-            "Lead"
-          ],
-          "consentAccepted": false,
-          "error": null
-        },
-        "conformity": {
-          "status": "Não conforme (5)",
-          "policyVersion": "1.0",
-          "checks": [
-            {
-              "id": "pixel_presente",
-              "label": "Meta Pixel instalado",
-              "result": "ok",
-              "detail": "Pixel 328736425190714."
-            },
-            {
-              "id": "pixel_cadastro",
-              "label": "Pixel igual ao cadastro",
-              "result": "alerta",
-              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714. Registrar o Pixel esperado no Growth Ops."
-            },
-            {
-              "id": "pixel_compartilhado",
-              "label": "Pixel exclusivo",
-              "result": "falha",
-              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-            },
-            {
-              "id": "lead_padrao",
-              "label": "Lead padrão no envio",
-              "result": "ok",
-              "detail": "Lead dispara no envio."
-            },
-            {
-              "id": "lead_unico",
-              "label": "Um Lead por envio",
-              "result": "falha",
-              "detail": "2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado."
-            },
-            {
-              "id": "lead_event_id",
-              "label": "Lead com eventID",
-              "result": "falha",
-              "detail": "Lead sem eventID (2/2): impede deduplicação com a Conversions API."
-            },
-            {
-              "id": "url_obrigado",
-              "label": "Evento na URL do obrigado",
-              "result": "alerta",
-              "detail": "Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
-            },
-            {
-              "id": "obrigado_acesso_direto",
-              "label": "Obrigado sem Lead em acesso direto",
-              "result": "falha",
-              "detail": "Abrir https://isday-matriz.lovable.app/obrigado diretamente, sem enviar formulário, dispara Lead: recarga, botão voltar, link compartilhado ou robô viram conversão falsa."
-            },
-            {
-              "id": "consentimento",
-              "label": "Pixel só após consentimento",
-              "result": "falha",
-              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-            }
-          ]
-        },
-        "fbq": true,
-        "gtag": false
-      },
-      "conversion": {
-        "status": "Não monitorada",
-        "severity": "neutral",
-        "reason": "Destino do lead não usa n8n nem planilha documentada; configurar em data/conversion-sources.json."
-      },
-      "destinationDocumented": false,
-      "online": true,
-      "httpStatus": 200,
-      "formDetected": true,
-      "formProvider": "Formulário HTML/React",
-      "conversionTest": "Envia lead",
-      "technicalStatus": "Atenção",
-      "note": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado.",
-      "verdict": "Atenção",
-      "severity": "attention",
-      "score": 80,
-      "reasons": [
-        {
-          "severity": "ok",
-          "text": "Envio simulado chegou até: Supabase Edge Function."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Abrir https://isday-matriz.lovable.app/obrigado diretamente, sem enviar formulário, dispara Lead: recarga, botão voltar, link compartilhado ou robô viram conversão falsa."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-        },
-        {
-          "severity": "neutral",
-          "text": "Rastreamento: Lead sem eventID (2/2): impede deduplicação com a Conversions API."
-        },
-        {
-          "severity": "neutral",
-          "text": "Rastreamento: Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
-        }
-      ],
-      "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-30T19:40:01.008Z"
-    },
-    {
       "id": "lp-besmart",
       "ativo": "LP - Lp Besmart",
       "url": "https://lp-besmart.lovable.app",
@@ -5135,651 +4898,6 @@
       "verdictSince": "2026-11-25T19:30:14.499Z"
     },
     {
-      "id": "lp-is-day-atibaia",
-      "ativo": "LP - IS Day Atibaia",
-      "url": "https://is-day-atibaia.lovable.app",
-      "checkedAt": "2026-12-01T13:33:57.221Z",
-      "page": {
-        "online": true,
-        "httpStatus": 200,
-        "finalUrl": "https://is-day-atibaia.lovable.app/",
-        "rendered": true,
-        "title": "IS Day Atibaia | Carreira no Mercado Financeiro | InvestSmart",
-        "loadMs": 1222,
-        "lcpMs": null,
-        "jsErrors": [],
-        "failedResources": 0,
-        "textLength": 2734,
-        "looksLike404": false
-      },
-      "form": {
-        "detected": true,
-        "provider": "Formulário HTML/React"
-      },
-      "funnel": {
-        "status": "Envia lead",
-        "destinations": [
-          "Supabase Edge Function"
-        ],
-        "requests": [
-          {
-            "url": "https://cuopwgwqppsofijdtyrh.supabase.co/functions/v1/submit-lead",
-            "method": "POST",
-            "destination": "Supabase Edge Function"
-          }
-        ],
-        "whatsapp": false,
-        "successMessage": false,
-        "clicks": [
-          "Quero participar do IS DAY"
-        ],
-        "fieldsFilled": 7,
-        "endpointProbes": [
-          {
-            "destination": "Supabase Edge Function",
-            "status": "Ativo",
-            "detail": "Edge Function respondeu 200 ao preflight"
-          }
-        ],
-        "backgroundRequests": [
-          "is-day-atibaia.lovable.app/__l5e/trackevents"
-        ],
-        "successShown": false
-      },
-      "tracking": {
-        "tags": [
-          "Meta Pixel"
-        ],
-        "pixels": [
-          "Meta Pixel"
-        ],
-        "pageEvents": [
-          "Meta Pixel: PageView"
-        ],
-        "submitEvents": [
-          "Meta Pixel: Lead"
-        ],
-        "meta": {
-          "hits": [
-            {
-              "phase": "load",
-              "event": "PageView",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://is-day-atibaia.lovable.app"
-            },
-            {
-              "phase": "submit",
-              "event": "Lead",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://is-day-atibaia.lovable.app"
-            },
-            {
-              "phase": "submit",
-              "event": "Lead",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://is-day-atibaia.lovable.app"
-            }
-          ],
-          "pixelIds": [
-            "328736425190714"
-          ],
-          "coreSetup": [
-            "328736425190714"
-          ]
-        },
-        "urlTrail": [
-          {
-            "phase": "load",
-            "url": "https://is-day-atibaia.lovable.app"
-          },
-          {
-            "phase": "load",
-            "url": "https://is-day-atibaia.lovable.app"
-          }
-        ],
-        "consent": {
-          "bannerDetected": false,
-          "accepted": false,
-          "pixelBeforeConsent": false,
-          "label": null
-        },
-        "thankYouProbe": null,
-        "conformity": {
-          "status": "Não conforme (4)",
-          "policyVersion": "1.0",
-          "checks": [
-            {
-              "id": "pixel_presente",
-              "label": "Meta Pixel instalado",
-              "result": "ok",
-              "detail": "Pixel 328736425190714."
-            },
-            {
-              "id": "pixel_cadastro",
-              "label": "Pixel igual ao cadastro",
-              "result": "alerta",
-              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714. Registrar o Pixel esperado no Growth Ops."
-            },
-            {
-              "id": "pixel_compartilhado",
-              "label": "Pixel exclusivo",
-              "result": "falha",
-              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-            },
-            {
-              "id": "lead_padrao",
-              "label": "Lead padrão no envio",
-              "result": "ok",
-              "detail": "Lead dispara no envio."
-            },
-            {
-              "id": "lead_unico",
-              "label": "Um Lead por envio",
-              "result": "falha",
-              "detail": "2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado."
-            },
-            {
-              "id": "lead_event_id",
-              "label": "Lead com eventID",
-              "result": "falha",
-              "detail": "Lead sem eventID (2/2): impede deduplicação com a Conversions API."
-            },
-            {
-              "id": "url_obrigado",
-              "label": "Evento na URL do obrigado",
-              "result": "alerta",
-              "detail": "Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
-            },
-            {
-              "id": "consentimento",
-              "label": "Pixel só após consentimento",
-              "result": "falha",
-              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-            }
-          ]
-        },
-        "fbq": true,
-        "gtag": false
-      },
-      "conversion": {
-        "status": "Não monitorada",
-        "severity": "neutral",
-        "reason": "Destino do lead não usa n8n nem planilha documentada; configurar em data/conversion-sources.json."
-      },
-      "destinationDocumented": false,
-      "online": true,
-      "httpStatus": 200,
-      "formDetected": true,
-      "formProvider": "Formulário HTML/React",
-      "conversionTest": "Envia lead",
-      "technicalStatus": "Atenção",
-      "note": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado.",
-      "verdict": "Atenção",
-      "severity": "attention",
-      "score": 85,
-      "reasons": [
-        {
-          "severity": "ok",
-          "text": "Envio simulado chegou até: Supabase Edge Function."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-        },
-        {
-          "severity": "neutral",
-          "text": "Rastreamento: Lead sem eventID (2/2): impede deduplicação com a Conversions API."
-        },
-        {
-          "severity": "neutral",
-          "text": "Rastreamento: Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
-        }
-      ],
-      "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-30T19:40:01.008Z"
-    },
-    {
-      "id": "lp-is-day-atibaia-organico",
-      "ativo": "LP - IS Day Atibaia - Orgânico",
-      "url": "https://isdayatibaia.lovable.app",
-      "checkedAt": "2026-12-01T13:33:57.616Z",
-      "page": {
-        "online": true,
-        "httpStatus": 200,
-        "finalUrl": "https://isdayatibaia.lovable.app/",
-        "rendered": true,
-        "title": "IS Day Atibaia | Carreira no Mercado Financeiro | InvestSmart",
-        "loadMs": 1243,
-        "lcpMs": null,
-        "jsErrors": [],
-        "failedResources": 0,
-        "textLength": 2706,
-        "looksLike404": false
-      },
-      "form": {
-        "detected": true,
-        "provider": "Formulário HTML/React"
-      },
-      "funnel": {
-        "status": "Envia lead",
-        "destinations": [
-          "Supabase Edge Function"
-        ],
-        "requests": [
-          {
-            "url": "https://hlwznbximxjueiyywrgz.supabase.co/functions/v1/submit-lead",
-            "method": "POST",
-            "destination": "Supabase Edge Function"
-          }
-        ],
-        "whatsapp": false,
-        "successMessage": false,
-        "clicks": [
-          "Quero participar do IS DAY"
-        ],
-        "fieldsFilled": 7,
-        "endpointProbes": [
-          {
-            "destination": "Supabase Edge Function",
-            "status": "Ativo",
-            "detail": "Edge Function respondeu 200 ao preflight"
-          }
-        ],
-        "backgroundRequests": [
-          "isdayatibaia.lovable.app/__l5e/trackevents"
-        ],
-        "successShown": false
-      },
-      "tracking": {
-        "tags": [
-          "Meta Pixel"
-        ],
-        "pixels": [
-          "Meta Pixel"
-        ],
-        "pageEvents": [
-          "Meta Pixel: PageView"
-        ],
-        "submitEvents": [
-          "Meta Pixel: Lead"
-        ],
-        "meta": {
-          "hits": [
-            {
-              "phase": "load",
-              "event": "PageView",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://isdayatibaia.lovable.app"
-            },
-            {
-              "phase": "submit",
-              "event": "Lead",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://isdayatibaia.lovable.app"
-            },
-            {
-              "phase": "submit",
-              "event": "Lead",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://isdayatibaia.lovable.app"
-            }
-          ],
-          "pixelIds": [
-            "328736425190714"
-          ],
-          "coreSetup": [
-            "328736425190714"
-          ]
-        },
-        "urlTrail": [
-          {
-            "phase": "load",
-            "url": "https://isdayatibaia.lovable.app"
-          },
-          {
-            "phase": "load",
-            "url": "https://isdayatibaia.lovable.app"
-          }
-        ],
-        "consent": {
-          "bannerDetected": false,
-          "accepted": false,
-          "pixelBeforeConsent": false,
-          "label": null
-        },
-        "thankYouProbe": null,
-        "conformity": {
-          "status": "Não conforme (4)",
-          "policyVersion": "1.0",
-          "checks": [
-            {
-              "id": "pixel_presente",
-              "label": "Meta Pixel instalado",
-              "result": "ok",
-              "detail": "Pixel 328736425190714."
-            },
-            {
-              "id": "pixel_cadastro",
-              "label": "Pixel igual ao cadastro",
-              "result": "alerta",
-              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714. Registrar o Pixel esperado no Growth Ops."
-            },
-            {
-              "id": "pixel_compartilhado",
-              "label": "Pixel exclusivo",
-              "result": "falha",
-              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-            },
-            {
-              "id": "lead_padrao",
-              "label": "Lead padrão no envio",
-              "result": "ok",
-              "detail": "Lead dispara no envio."
-            },
-            {
-              "id": "lead_unico",
-              "label": "Um Lead por envio",
-              "result": "falha",
-              "detail": "2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado."
-            },
-            {
-              "id": "lead_event_id",
-              "label": "Lead com eventID",
-              "result": "falha",
-              "detail": "Lead sem eventID (2/2): impede deduplicação com a Conversions API."
-            },
-            {
-              "id": "url_obrigado",
-              "label": "Evento na URL do obrigado",
-              "result": "alerta",
-              "detail": "Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
-            },
-            {
-              "id": "consentimento",
-              "label": "Pixel só após consentimento",
-              "result": "falha",
-              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-            }
-          ]
-        },
-        "fbq": true,
-        "gtag": false
-      },
-      "conversion": {
-        "status": "Não monitorada",
-        "severity": "neutral",
-        "reason": "Destino do lead não usa n8n nem planilha documentada; configurar em data/conversion-sources.json."
-      },
-      "destinationDocumented": false,
-      "online": true,
-      "httpStatus": 200,
-      "formDetected": true,
-      "formProvider": "Formulário HTML/React",
-      "conversionTest": "Envia lead",
-      "technicalStatus": "Atenção",
-      "note": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado.",
-      "verdict": "Atenção",
-      "severity": "attention",
-      "score": 85,
-      "reasons": [
-        {
-          "severity": "ok",
-          "text": "Envio simulado chegou até: Supabase Edge Function."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-        },
-        {
-          "severity": "neutral",
-          "text": "Rastreamento: Lead sem eventID (2/2): impede deduplicação com a Conversions API."
-        },
-        {
-          "severity": "neutral",
-          "text": "Rastreamento: Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
-        }
-      ],
-      "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-30T19:40:01.008Z"
-    },
-    {
-      "id": "lp-is-day-atibaia-vinhedo",
-      "ativo": "LP - IS Day Atibaia + Vinhedo",
-      "url": "https://is-day-atibaia-vinhedo.lovable.app",
-      "checkedAt": "2026-12-01T13:34:06.531Z",
-      "page": {
-        "online": true,
-        "httpStatus": 200,
-        "finalUrl": "https://is-day-atibaia-vinhedo.lovable.app/",
-        "rendered": true,
-        "title": "IS Day Atibaia + Vinhedo | Carreira no Mercado Financeiro",
-        "loadMs": 1473,
-        "lcpMs": null,
-        "jsErrors": [],
-        "failedResources": 0,
-        "textLength": 2757,
-        "looksLike404": false
-      },
-      "form": {
-        "detected": true,
-        "provider": "Formulário HTML/React"
-      },
-      "funnel": {
-        "status": "Envia lead",
-        "destinations": [
-          "Supabase Edge Function"
-        ],
-        "requests": [
-          {
-            "url": "https://wulcyuwvkdexzmvrwwxd.supabase.co/functions/v1/submit-lead",
-            "method": "POST",
-            "destination": "Supabase Edge Function"
-          }
-        ],
-        "whatsapp": false,
-        "successMessage": false,
-        "clicks": [
-          "Quero participar do IS DAY"
-        ],
-        "fieldsFilled": 7,
-        "endpointProbes": [
-          {
-            "destination": "Supabase Edge Function",
-            "status": "Ativo",
-            "detail": "Edge Function respondeu 200 ao preflight"
-          }
-        ],
-        "backgroundRequests": [
-          "is-day-atibaia-vinhedo.lovable.app/__l5e/trackevents"
-        ],
-        "successShown": false
-      },
-      "tracking": {
-        "tags": [
-          "Meta Pixel"
-        ],
-        "pixels": [
-          "Meta Pixel"
-        ],
-        "pageEvents": [
-          "Meta Pixel: PageView"
-        ],
-        "submitEvents": [
-          "Meta Pixel: Lead"
-        ],
-        "meta": {
-          "hits": [
-            {
-              "phase": "load",
-              "event": "PageView",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://is-day-atibaia-vinhedo.lovable.app"
-            },
-            {
-              "phase": "submit",
-              "event": "Lead",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://is-day-atibaia-vinhedo.lovable.app"
-            },
-            {
-              "phase": "submit",
-              "event": "Lead",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://is-day-atibaia-vinhedo.lovable.app"
-            }
-          ],
-          "pixelIds": [
-            "328736425190714"
-          ],
-          "coreSetup": [
-            "328736425190714"
-          ]
-        },
-        "urlTrail": [
-          {
-            "phase": "load",
-            "url": "https://is-day-atibaia-vinhedo.lovable.app"
-          },
-          {
-            "phase": "load",
-            "url": "https://is-day-atibaia-vinhedo.lovable.app"
-          }
-        ],
-        "consent": {
-          "bannerDetected": false,
-          "accepted": false,
-          "pixelBeforeConsent": false,
-          "label": null
-        },
-        "thankYouProbe": null,
-        "conformity": {
-          "status": "Não conforme (4)",
-          "policyVersion": "1.0",
-          "checks": [
-            {
-              "id": "pixel_presente",
-              "label": "Meta Pixel instalado",
-              "result": "ok",
-              "detail": "Pixel 328736425190714."
-            },
-            {
-              "id": "pixel_cadastro",
-              "label": "Pixel igual ao cadastro",
-              "result": "alerta",
-              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714. Registrar o Pixel esperado no Growth Ops."
-            },
-            {
-              "id": "pixel_compartilhado",
-              "label": "Pixel exclusivo",
-              "result": "falha",
-              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-            },
-            {
-              "id": "lead_padrao",
-              "label": "Lead padrão no envio",
-              "result": "ok",
-              "detail": "Lead dispara no envio."
-            },
-            {
-              "id": "lead_unico",
-              "label": "Um Lead por envio",
-              "result": "falha",
-              "detail": "2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado."
-            },
-            {
-              "id": "lead_event_id",
-              "label": "Lead com eventID",
-              "result": "falha",
-              "detail": "Lead sem eventID (2/2): impede deduplicação com a Conversions API."
-            },
-            {
-              "id": "url_obrigado",
-              "label": "Evento na URL do obrigado",
-              "result": "alerta",
-              "detail": "Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
-            },
-            {
-              "id": "consentimento",
-              "label": "Pixel só após consentimento",
-              "result": "falha",
-              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-            }
-          ]
-        },
-        "fbq": true,
-        "gtag": false
-      },
-      "conversion": {
-        "status": "Não monitorada",
-        "severity": "neutral",
-        "reason": "Destino do lead não usa n8n nem planilha documentada; configurar em data/conversion-sources.json."
-      },
-      "destinationDocumented": false,
-      "online": true,
-      "httpStatus": 200,
-      "formDetected": true,
-      "formProvider": "Formulário HTML/React",
-      "conversionTest": "Envia lead",
-      "technicalStatus": "Atenção",
-      "note": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado.",
-      "verdict": "Atenção",
-      "severity": "attention",
-      "score": 85,
-      "reasons": [
-        {
-          "severity": "ok",
-          "text": "Envio simulado chegou até: Supabase Edge Function."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-        },
-        {
-          "severity": "neutral",
-          "text": "Rastreamento: Lead sem eventID (2/2): impede deduplicação com a Conversions API."
-        },
-        {
-          "severity": "neutral",
-          "text": "Rastreamento: Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
-        }
-      ],
-      "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-30T19:40:01.008Z"
-    },
-    {
       "id": "lp-is-day-les-gars",
       "ativo": "LP - IS DAY Les Gars",
       "url": "https://isday-lesgars.lovable.app",
@@ -6514,256 +5632,6 @@
       "verdictSince": "2026-11-25T18:54:32.358Z"
     },
     {
-      "id": "lp-planeja-brasil-samyr",
-      "ativo": "LP - Planeja Brasil - Samyr",
-      "url": "https://seu-planejamento-financeiro.investsmart.com.br",
-      "checkedAt": "2026-12-01T13:35:02.589Z",
-      "page": {
-        "online": true,
-        "httpStatus": 200,
-        "finalUrl": "https://seu-planejamento-financeiro.investsmart.com.br/",
-        "rendered": true,
-        "title": "Planeja Brasil — Planejamento financeiro gratuito | InvestSmart XP",
-        "loadMs": 3741,
-        "lcpMs": null,
-        "jsErrors": [],
-        "failedResources": 0,
-        "textLength": 5482,
-        "looksLike404": false
-      },
-      "form": {
-        "detected": true,
-        "provider": "Formulário HTML/React"
-      },
-      "funnel": {
-        "status": "Envia lead",
-        "destinations": [
-          "n8n"
-        ],
-        "requests": [
-          {
-            "url": "https://n8n.investsmart.com.br/webhook/fce8c951-5761-4718-a4c3-433a9d4e224e",
-            "method": "POST",
-            "destination": "n8n"
-          }
-        ],
-        "whatsapp": false,
-        "successMessage": false,
-        "clicks": [
-          "Quero receber um planejamento gratuito"
-        ],
-        "fieldsFilled": 8,
-        "endpointProbes": [
-          {
-            "destination": "n8n",
-            "status": "Ativo",
-            "detail": "Webhook n8n registrado (aceita POST)"
-          }
-        ],
-        "backgroundRequests": [
-          "seu-planejamento-financeiro.investsmart.com.br/__l5e/trackevents",
-          "fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws/events",
-          "snofje0za8n8.cloud.run/events",
-          "seu-planejamento-financeiro.investsmart.com.br/cdn-cgi/rum"
-        ],
-        "successShown": false
-      },
-      "tracking": {
-        "tags": [
-          "GTM",
-          "Meta Pixel",
-          "gtag"
-        ],
-        "pixels": [
-          "GA4",
-          "Meta Pixel"
-        ],
-        "pageEvents": [
-          "GA4: page_view",
-          "Meta Pixel: PageView"
-        ],
-        "submitEvents": [
-          "Meta Pixel: Lead",
-          "Meta Pixel: PageView",
-          "GA4: form_start"
-        ],
-        "meta": {
-          "hits": [
-            {
-              "phase": "load",
-              "event": "PageView",
-              "pixelId": "335022500542433",
-              "hasEventId": true,
-              "dlPath": "https://seu-planejamento-financeiro.investsmart.com.br"
-            },
-            {
-              "phase": "submit",
-              "event": "Lead",
-              "pixelId": "335022500542433",
-              "hasEventId": true,
-              "dlPath": "https://seu-planejamento-financeiro.investsmart.com.br"
-            },
-            {
-              "phase": "submit",
-              "event": "Lead",
-              "pixelId": "335022500542433",
-              "hasEventId": true,
-              "dlPath": "https://seu-planejamento-financeiro.investsmart.com.br"
-            },
-            {
-              "phase": "submit",
-              "event": "PageView",
-              "pixelId": "335022500542433",
-              "hasEventId": true,
-              "dlPath": "https://seu-planejamento-financeiro.investsmart.com.br"
-            }
-          ],
-          "pixelIds": [
-            "328736425190714",
-            "335022500542433"
-          ],
-          "coreSetup": [
-            "335022500542433"
-          ]
-        },
-        "urlTrail": [
-          {
-            "phase": "load",
-            "url": "https://seu-planejamento-financeiro.investsmart.com.br"
-          },
-          {
-            "phase": "load",
-            "url": "https://seu-planejamento-financeiro.investsmart.com.br"
-          },
-          {
-            "phase": "submit",
-            "url": "https://seu-planejamento-financeiro.investsmart.com.br/obrigado"
-          }
-        ],
-        "consent": {
-          "bannerDetected": false,
-          "accepted": false,
-          "pixelBeforeConsent": false,
-          "label": null
-        },
-        "thankYouProbe": {
-          "url": "https://seu-planejamento-financeiro.investsmart.com.br/obrigado",
-          "leadOnDirectVisit": false,
-          "events": [
-            "PageView",
-            "SubmitApplication"
-          ],
-          "consentAccepted": false,
-          "error": null
-        },
-        "conformity": {
-          "status": "Não conforme (3)",
-          "policyVersion": "1.0",
-          "checks": [
-            {
-              "id": "pixel_presente",
-              "label": "Meta Pixel instalado",
-              "result": "ok",
-              "detail": "Pixel 328736425190714, 335022500542433."
-            },
-            {
-              "id": "pixel_cadastro",
-              "label": "Pixel igual ao cadastro",
-              "result": "alerta",
-              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714, 335022500542433. Registrar o Pixel esperado no Growth Ops."
-            },
-            {
-              "id": "pixel_compartilhado",
-              "label": "Pixel exclusivo",
-              "result": "falha",
-              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…); 335022500542433 (+4 LP: lp-besmart-recruit-day, lp-planeja-brasil-12-dobras, lp-planeja-brasil-organico, lp-planeja-brasil-trafego-pago). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-            },
-            {
-              "id": "lead_padrao",
-              "label": "Lead padrão no envio",
-              "result": "ok",
-              "detail": "Lead dispara no envio."
-            },
-            {
-              "id": "lead_unico",
-              "label": "Um Lead por envio",
-              "result": "falha",
-              "detail": "2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado."
-            },
-            {
-              "id": "lead_event_id",
-              "label": "Lead com eventID",
-              "result": "ok",
-              "detail": "Lead com eventID."
-            },
-            {
-              "id": "url_obrigado",
-              "label": "Evento na URL do obrigado",
-              "result": "alerta",
-              "detail": "Dataset 335022500542433 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
-            },
-            {
-              "id": "obrigado_acesso_direto",
-              "label": "Obrigado sem Lead em acesso direto",
-              "result": "ok",
-              "detail": "Acesso direto ao obrigado não dispara Lead."
-            },
-            {
-              "id": "consentimento",
-              "label": "Pixel só após consentimento",
-              "result": "falha",
-              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-            }
-          ]
-        },
-        "fbq": true,
-        "gtag": true
-      },
-      "conversion": {
-        "source": "google-sheet",
-        "auto": true,
-        "sharedSource": true,
-        "status": "Não monitorada",
-        "severity": "neutral",
-        "reason": "GOOGLE_SERVICE_ACCOUNT_JSON não configurado"
-      },
-      "destinationDocumented": true,
-      "online": true,
-      "httpStatus": 200,
-      "formDetected": true,
-      "formProvider": "Formulário HTML/React",
-      "conversionTest": "Envia lead",
-      "technicalStatus": "Atenção",
-      "note": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado.",
-      "verdict": "Atenção",
-      "severity": "attention",
-      "score": 85,
-      "reasons": [
-        {
-          "severity": "ok",
-          "text": "Envio simulado chegou até: n8n."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…); 335022500542433 (+4 LP: lp-besmart-recruit-day, lp-planeja-brasil-12-dobras, lp-planeja-brasil-organico, lp-planeja-brasil-trafego-pago). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-        },
-        {
-          "severity": "neutral",
-          "text": "Rastreamento: Dataset 335022500542433 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
-        }
-      ],
-      "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-30T19:40:01.008Z"
-    },
-    {
       "id": "lp-render-facil-simulador",
       "ativo": "LP - render-facil-simulador",
       "url": "https://render-facil-simulador.lovable.app",
@@ -7009,21 +5877,21 @@
       "verdictSince": "2026-11-25T19:30:14.499Z"
     },
     {
-      "id": "lp-smartsummit-miami",
-      "ativo": "LP - smartsummit-miami",
-      "url": "https://smartsummit-miami.lovable.app",
-      "checkedAt": "2026-12-01T13:36:26.132Z",
+      "id": "lp-is-day-10-de-fevereiro",
+      "ativo": "LP - IS DAY - 10 de fevereiro",
+      "url": "https://smart-recruit-shine.lovable.app",
+      "checkedAt": "2026-12-01T14:01:54.244Z",
       "page": {
         "online": true,
         "httpStatus": 200,
-        "finalUrl": "https://smartsummit-miami.lovable.app/",
+        "finalUrl": "https://smart-recruit-shine.lovable.app/",
         "rendered": true,
-        "title": "Smart Summit Miami 2026 | Sponsorship Packages",
-        "loadMs": 1903,
+        "title": "IS DAY - Seu Talento em alta no mercado financeiro",
+        "loadMs": 1292,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
-        "textLength": 3276,
+        "textLength": 2359,
         "looksLike404": false
       },
       "form": {
@@ -7033,26 +5901,30 @@
       "funnel": {
         "status": "Envia lead",
         "destinations": [
-          "Função server da LP"
+          "Supabase Edge Function"
         ],
         "requests": [
           {
-            "url": "https://smartsummit-miami.lovable.app/_serverFn/4003baf88497c130740c2cfbb11a9c2215a567dd6ffc892de9350e9ba2ee841b",
+            "url": "https://tchbrpofdjdrrzykuoqu.supabase.co/functions/v1/submit-lead",
             "method": "POST",
-            "destination": "Função server da LP"
+            "destination": "Supabase Edge Function"
           }
         ],
         "whatsapp": false,
         "successMessage": false,
         "clicks": [
-          "Send me the sponsor kit ›"
+          "Quero participar do IS DAY"
         ],
-        "fieldsFilled": 7,
-        "endpointProbes": [],
+        "fieldsFilled": 6,
+        "endpointProbes": [
+          {
+            "destination": "Supabase Edge Function",
+            "status": "Ativo",
+            "detail": "Edge Function respondeu 200 ao preflight"
+          }
+        ],
         "backgroundRequests": [
-          "smartsummit-miami.lovable.app/__l5e/trackevents",
-          "p0-b38350eb7d034b0fb67b0b36c767d56f.ecs.us-east-1.on.aws/events",
-          "snofje0za8n8.cloud.run/events"
+          "smart-recruit-shine.lovable.app/__l5e/trackevents"
         ],
         "successShown": false
       },
@@ -7061,59 +5933,65 @@
           "Meta Pixel"
         ],
         "pixels": [
-          "LinkedIn Insight",
           "Meta Pixel"
         ],
         "pageEvents": [
-          "LinkedIn Insight: event",
           "Meta Pixel: PageView"
         ],
         "submitEvents": [
-          "LinkedIn Insight: event",
-          "Meta Pixel: PageView",
-          "Meta Pixel: Lead"
+          "Meta Pixel: Lead",
+          "Meta Pixel: PageView"
         ],
         "meta": {
           "hits": [
             {
               "phase": "load",
               "event": "PageView",
-              "pixelId": "648474480088837",
-              "hasEventId": true,
-              "dlPath": "https://smartsummit-miami.lovable.app"
-            },
-            {
-              "phase": "submit",
-              "event": "PageView",
-              "pixelId": "648474480088837",
-              "hasEventId": true,
-              "dlPath": "https://smartsummit-miami.lovable.app/obrigado"
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://smart-recruit-shine.lovable.app"
             },
             {
               "phase": "submit",
               "event": "Lead",
-              "pixelId": "648474480088837",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://smart-recruit-shine.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "PageView",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://smart-recruit-shine.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "Lead",
+              "pixelId": "328736425190714",
               "hasEventId": true,
-              "dlPath": "https://smartsummit-miami.lovable.app/obrigado"
+              "dlPath": "https://smart-recruit-shine.lovable.app"
             }
           ],
           "pixelIds": [
-            "648474480088837"
+            "328736425190714"
           ],
-          "coreSetup": []
+          "coreSetup": [
+            "328736425190714"
+          ]
         },
         "urlTrail": [
           {
             "phase": "load",
-            "url": "https://smartsummit-miami.lovable.app"
+            "url": "https://smart-recruit-shine.lovable.app"
           },
           {
             "phase": "load",
-            "url": "https://smartsummit-miami.lovable.app"
+            "url": "https://smart-recruit-shine.lovable.app"
           },
           {
             "phase": "submit",
-            "url": "https://smartsummit-miami.lovable.app/obrigado"
+            "url": "https://smart-recruit-shine.lovable.app/obrigado"
           }
         ],
         "consent": {
@@ -7123,36 +6001,35 @@
           "label": null
         },
         "thankYouProbe": {
-          "url": "https://smartsummit-miami.lovable.app/obrigado",
-          "leadOnDirectVisit": true,
+          "url": "https://smart-recruit-shine.lovable.app/obrigado",
+          "leadOnDirectVisit": false,
           "events": [
-            "PageView",
-            "Lead"
+            "PageView"
           ],
           "consentAccepted": false,
           "error": null
         },
         "conformity": {
-          "status": "Não conforme (3)",
+          "status": "Não conforme (4)",
           "policyVersion": "1.0",
           "checks": [
             {
               "id": "pixel_presente",
               "label": "Meta Pixel instalado",
               "result": "ok",
-              "detail": "Pixel 648474480088837."
+              "detail": "Pixel 328736425190714."
             },
             {
               "id": "pixel_cadastro",
               "label": "Pixel igual ao cadastro",
               "result": "alerta",
-              "detail": "Cadastro sem Pixel definido; no ar: 648474480088837. Registrar o Pixel esperado no Growth Ops."
+              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714. Registrar o Pixel esperado no Growth Ops."
             },
             {
               "id": "pixel_compartilhado",
               "label": "Pixel exclusivo",
               "result": "falha",
-              "detail": "Pixel compartilhado com outras LPs: 648474480088837 (+2 LP: lp-besmart, lp-investsmart-xp). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
             },
             {
               "id": "lead_padrao",
@@ -7163,26 +6040,26 @@
             {
               "id": "lead_unico",
               "label": "Um Lead por envio",
-              "result": "ok",
-              "detail": "Um Lead por envio."
+              "result": "falha",
+              "detail": "2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\"."
             },
             {
               "id": "lead_event_id",
               "label": "Lead com eventID",
-              "result": "ok",
-              "detail": "Lead com eventID."
+              "result": "falha",
+              "detail": "Lead sem eventID (1/2): impede deduplicação com a Conversions API."
             },
             {
               "id": "url_obrigado",
               "label": "Evento na URL do obrigado",
-              "result": "ok",
-              "detail": "Eventos registram a URL do obrigado."
+              "result": "alerta",
+              "detail": "Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
             },
             {
               "id": "obrigado_acesso_direto",
               "label": "Obrigado sem Lead em acesso direto",
-              "result": "falha",
-              "detail": "Abrir https://smartsummit-miami.lovable.app/obrigado diretamente, sem enviar formulário, dispara Lead: recarga, botão voltar, link compartilhado ou robô viram conversão falsa."
+              "result": "ok",
+              "detail": "Acesso direto ao obrigado não dispara Lead."
             },
             {
               "id": "consentimento",
@@ -7207,30 +6084,976 @@
       "formProvider": "Formulário HTML/React",
       "conversionTest": "Envia lead",
       "technicalStatus": "Atenção",
-      "note": "Rastreamento: Abrir https://smartsummit-miami.lovable.app/obrigado diretamente, sem enviar formulário, dispara Lead: recarga, botão voltar, link compartilhado ou robô viram conversão falsa.",
+      "note": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\".",
       "verdict": "Atenção",
       "severity": "attention",
       "score": 85,
       "reasons": [
         {
           "severity": "ok",
-          "text": "Envio simulado chegou até: Função server da LP."
+          "text": "Envio simulado chegou até: Supabase Edge Function."
         },
         {
           "severity": "attention",
-          "text": "Rastreamento: Abrir https://smartsummit-miami.lovable.app/obrigado diretamente, sem enviar formulário, dispara Lead: recarga, botão voltar, link compartilhado ou robô viram conversão falsa."
+          "text": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\"."
         },
         {
           "severity": "attention",
-          "text": "Rastreamento: Pixel compartilhado com outras LPs: 648474480088837 (+2 LP: lp-besmart, lp-investsmart-xp). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
         },
         {
           "severity": "attention",
           "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+        },
+        {
+          "severity": "neutral",
+          "text": "Rastreamento: Lead sem eventID (1/2): impede deduplicação com a Conversions API."
+        },
+        {
+          "severity": "neutral",
+          "text": "Rastreamento: Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-25T19:30:14.499Z"
+      "verdictSince": "2026-11-30T19:40:01.008Z"
+    },
+    {
+      "id": "lp-is-day-atibaia",
+      "ativo": "LP - IS Day Atibaia",
+      "url": "https://is-day-atibaia.lovable.app",
+      "checkedAt": "2026-12-01T14:01:54.245Z",
+      "page": {
+        "online": true,
+        "httpStatus": 200,
+        "finalUrl": "https://is-day-atibaia.lovable.app/",
+        "rendered": true,
+        "title": "IS Day Atibaia | Carreira no Mercado Financeiro | InvestSmart",
+        "loadMs": 907,
+        "lcpMs": null,
+        "jsErrors": [],
+        "failedResources": 0,
+        "textLength": 2734,
+        "looksLike404": false
+      },
+      "form": {
+        "detected": true,
+        "provider": "Formulário HTML/React"
+      },
+      "funnel": {
+        "status": "Envia lead",
+        "destinations": [
+          "Supabase Edge Function"
+        ],
+        "requests": [
+          {
+            "url": "https://cuopwgwqppsofijdtyrh.supabase.co/functions/v1/submit-lead",
+            "method": "POST",
+            "destination": "Supabase Edge Function"
+          }
+        ],
+        "whatsapp": false,
+        "successMessage": false,
+        "clicks": [
+          "Quero participar do IS DAY"
+        ],
+        "fieldsFilled": 7,
+        "endpointProbes": [
+          {
+            "destination": "Supabase Edge Function",
+            "status": "Ativo",
+            "detail": "Edge Function respondeu 200 ao preflight"
+          }
+        ],
+        "backgroundRequests": [
+          "is-day-atibaia.lovable.app/__l5e/trackevents"
+        ],
+        "successShown": false
+      },
+      "tracking": {
+        "tags": [
+          "Meta Pixel"
+        ],
+        "pixels": [
+          "Meta Pixel"
+        ],
+        "pageEvents": [
+          "Meta Pixel: PageView"
+        ],
+        "submitEvents": [
+          "Meta Pixel: Lead"
+        ],
+        "meta": {
+          "hits": [
+            {
+              "phase": "load",
+              "event": "PageView",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://is-day-atibaia.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "Lead",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://is-day-atibaia.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "Lead",
+              "pixelId": "328736425190714",
+              "hasEventId": true,
+              "dlPath": "https://is-day-atibaia.lovable.app"
+            }
+          ],
+          "pixelIds": [
+            "328736425190714"
+          ],
+          "coreSetup": [
+            "328736425190714"
+          ]
+        },
+        "urlTrail": [
+          {
+            "phase": "load",
+            "url": "https://is-day-atibaia.lovable.app"
+          },
+          {
+            "phase": "load",
+            "url": "https://is-day-atibaia.lovable.app"
+          }
+        ],
+        "consent": {
+          "bannerDetected": false,
+          "accepted": false,
+          "pixelBeforeConsent": false,
+          "label": null
+        },
+        "thankYouProbe": null,
+        "conformity": {
+          "status": "Não conforme (4)",
+          "policyVersion": "1.0",
+          "checks": [
+            {
+              "id": "pixel_presente",
+              "label": "Meta Pixel instalado",
+              "result": "ok",
+              "detail": "Pixel 328736425190714."
+            },
+            {
+              "id": "pixel_cadastro",
+              "label": "Pixel igual ao cadastro",
+              "result": "alerta",
+              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714. Registrar o Pixel esperado no Growth Ops."
+            },
+            {
+              "id": "pixel_compartilhado",
+              "label": "Pixel exclusivo",
+              "result": "falha",
+              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+            },
+            {
+              "id": "lead_padrao",
+              "label": "Lead padrão no envio",
+              "result": "ok",
+              "detail": "Lead dispara no envio."
+            },
+            {
+              "id": "lead_unico",
+              "label": "Um Lead por envio",
+              "result": "falha",
+              "detail": "2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\"."
+            },
+            {
+              "id": "lead_event_id",
+              "label": "Lead com eventID",
+              "result": "falha",
+              "detail": "Lead sem eventID (1/2): impede deduplicação com a Conversions API."
+            },
+            {
+              "id": "url_obrigado",
+              "label": "Evento na URL do obrigado",
+              "result": "alerta",
+              "detail": "Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
+            },
+            {
+              "id": "consentimento",
+              "label": "Pixel só após consentimento",
+              "result": "falha",
+              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+            }
+          ]
+        },
+        "fbq": true,
+        "gtag": false
+      },
+      "conversion": {
+        "status": "Não monitorada",
+        "severity": "neutral",
+        "reason": "Destino do lead não usa n8n nem planilha documentada; configurar em data/conversion-sources.json."
+      },
+      "destinationDocumented": false,
+      "online": true,
+      "httpStatus": 200,
+      "formDetected": true,
+      "formProvider": "Formulário HTML/React",
+      "conversionTest": "Envia lead",
+      "technicalStatus": "Atenção",
+      "note": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\".",
+      "verdict": "Atenção",
+      "severity": "attention",
+      "score": 85,
+      "reasons": [
+        {
+          "severity": "ok",
+          "text": "Envio simulado chegou até: Supabase Edge Function."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\"."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+        },
+        {
+          "severity": "neutral",
+          "text": "Rastreamento: Lead sem eventID (1/2): impede deduplicação com a Conversions API."
+        },
+        {
+          "severity": "neutral",
+          "text": "Rastreamento: Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
+        }
+      ],
+      "previousVerdict": "Atenção",
+      "verdictSince": "2026-11-30T19:40:01.008Z"
+    },
+    {
+      "id": "lp-is-day-atibaia-organico",
+      "ativo": "LP - IS Day Atibaia - Orgânico",
+      "url": "https://isdayatibaia.lovable.app",
+      "checkedAt": "2026-12-01T14:01:54.245Z",
+      "page": {
+        "online": true,
+        "httpStatus": 200,
+        "finalUrl": "https://isdayatibaia.lovable.app/",
+        "rendered": true,
+        "title": "IS Day Atibaia | Carreira no Mercado Financeiro | InvestSmart",
+        "loadMs": 1484,
+        "lcpMs": null,
+        "jsErrors": [],
+        "failedResources": 0,
+        "textLength": 2706,
+        "looksLike404": false
+      },
+      "form": {
+        "detected": true,
+        "provider": "Formulário HTML/React"
+      },
+      "funnel": {
+        "status": "Envia lead",
+        "destinations": [
+          "Supabase Edge Function"
+        ],
+        "requests": [
+          {
+            "url": "https://hlwznbximxjueiyywrgz.supabase.co/functions/v1/submit-lead",
+            "method": "POST",
+            "destination": "Supabase Edge Function"
+          }
+        ],
+        "whatsapp": false,
+        "successMessage": true,
+        "clicks": [
+          "Quero participar do IS DAY"
+        ],
+        "fieldsFilled": 7,
+        "endpointProbes": [
+          {
+            "destination": "Supabase Edge Function",
+            "status": "Ativo",
+            "detail": "Edge Function respondeu 200 ao preflight"
+          }
+        ],
+        "backgroundRequests": [
+          "isdayatibaia.lovable.app/__l5e/trackevents"
+        ],
+        "successShown": true
+      },
+      "tracking": {
+        "tags": [
+          "Meta Pixel"
+        ],
+        "pixels": [
+          "Meta Pixel"
+        ],
+        "pageEvents": [
+          "Meta Pixel: PageView"
+        ],
+        "submitEvents": [
+          "Meta Pixel: Lead",
+          "Meta Pixel: PageView"
+        ],
+        "meta": {
+          "hits": [
+            {
+              "phase": "load",
+              "event": "PageView",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://isdayatibaia.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "Lead",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://isdayatibaia.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "PageView",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://isdayatibaia.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "Lead",
+              "pixelId": "328736425190714",
+              "hasEventId": true,
+              "dlPath": "https://isdayatibaia.lovable.app"
+            }
+          ],
+          "pixelIds": [
+            "328736425190714"
+          ],
+          "coreSetup": [
+            "328736425190714"
+          ]
+        },
+        "urlTrail": [
+          {
+            "phase": "load",
+            "url": "https://isdayatibaia.lovable.app"
+          },
+          {
+            "phase": "load",
+            "url": "https://isdayatibaia.lovable.app"
+          },
+          {
+            "phase": "submit",
+            "url": "https://isdayatibaia.lovable.app/obrigado"
+          }
+        ],
+        "consent": {
+          "bannerDetected": false,
+          "accepted": false,
+          "pixelBeforeConsent": false,
+          "label": null
+        },
+        "thankYouProbe": {
+          "url": "https://isdayatibaia.lovable.app/obrigado",
+          "leadOnDirectVisit": false,
+          "events": [
+            "PageView"
+          ],
+          "consentAccepted": false,
+          "error": null
+        },
+        "conformity": {
+          "status": "Não conforme (4)",
+          "policyVersion": "1.0",
+          "checks": [
+            {
+              "id": "pixel_presente",
+              "label": "Meta Pixel instalado",
+              "result": "ok",
+              "detail": "Pixel 328736425190714."
+            },
+            {
+              "id": "pixel_cadastro",
+              "label": "Pixel igual ao cadastro",
+              "result": "alerta",
+              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714. Registrar o Pixel esperado no Growth Ops."
+            },
+            {
+              "id": "pixel_compartilhado",
+              "label": "Pixel exclusivo",
+              "result": "falha",
+              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+            },
+            {
+              "id": "lead_padrao",
+              "label": "Lead padrão no envio",
+              "result": "ok",
+              "detail": "Lead dispara no envio."
+            },
+            {
+              "id": "lead_unico",
+              "label": "Um Lead por envio",
+              "result": "falha",
+              "detail": "2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\"."
+            },
+            {
+              "id": "lead_event_id",
+              "label": "Lead com eventID",
+              "result": "falha",
+              "detail": "Lead sem eventID (1/2): impede deduplicação com a Conversions API."
+            },
+            {
+              "id": "url_obrigado",
+              "label": "Evento na URL do obrigado",
+              "result": "alerta",
+              "detail": "Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
+            },
+            {
+              "id": "obrigado_acesso_direto",
+              "label": "Obrigado sem Lead em acesso direto",
+              "result": "ok",
+              "detail": "Acesso direto ao obrigado não dispara Lead."
+            },
+            {
+              "id": "consentimento",
+              "label": "Pixel só após consentimento",
+              "result": "falha",
+              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+            }
+          ]
+        },
+        "fbq": true,
+        "gtag": false
+      },
+      "conversion": {
+        "status": "Não monitorada",
+        "severity": "neutral",
+        "reason": "Destino do lead não usa n8n nem planilha documentada; configurar em data/conversion-sources.json."
+      },
+      "destinationDocumented": false,
+      "online": true,
+      "httpStatus": 200,
+      "formDetected": true,
+      "formProvider": "Formulário HTML/React",
+      "conversionTest": "Envia lead",
+      "technicalStatus": "Atenção",
+      "note": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\".",
+      "verdict": "Atenção",
+      "severity": "attention",
+      "score": 85,
+      "reasons": [
+        {
+          "severity": "ok",
+          "text": "Envio simulado chegou até: Supabase Edge Function."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\"."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+        },
+        {
+          "severity": "neutral",
+          "text": "Rastreamento: Lead sem eventID (1/2): impede deduplicação com a Conversions API."
+        },
+        {
+          "severity": "neutral",
+          "text": "Rastreamento: Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
+        }
+      ],
+      "previousVerdict": "Atenção",
+      "verdictSince": "2026-11-30T19:40:01.008Z"
+    },
+    {
+      "id": "lp-is-day-atibaia-vinhedo",
+      "ativo": "LP - IS Day Atibaia + Vinhedo",
+      "url": "https://is-day-atibaia-vinhedo.lovable.app",
+      "checkedAt": "2026-12-01T14:01:54.245Z",
+      "page": {
+        "online": true,
+        "httpStatus": 200,
+        "finalUrl": "https://is-day-atibaia-vinhedo.lovable.app/",
+        "rendered": true,
+        "title": "IS Day Atibaia + Vinhedo | Carreira no Mercado Financeiro",
+        "loadMs": 1411,
+        "lcpMs": null,
+        "jsErrors": [],
+        "failedResources": 0,
+        "textLength": 2757,
+        "looksLike404": false
+      },
+      "form": {
+        "detected": true,
+        "provider": "Formulário HTML/React"
+      },
+      "funnel": {
+        "status": "Envia lead",
+        "destinations": [
+          "Supabase Edge Function"
+        ],
+        "requests": [
+          {
+            "url": "https://wulcyuwvkdexzmvrwwxd.supabase.co/functions/v1/submit-lead",
+            "method": "POST",
+            "destination": "Supabase Edge Function"
+          }
+        ],
+        "whatsapp": false,
+        "successMessage": true,
+        "clicks": [
+          "Quero participar do IS DAY"
+        ],
+        "fieldsFilled": 7,
+        "endpointProbes": [
+          {
+            "destination": "Supabase Edge Function",
+            "status": "Ativo",
+            "detail": "Edge Function respondeu 200 ao preflight"
+          }
+        ],
+        "backgroundRequests": [
+          "is-day-atibaia-vinhedo.lovable.app/__l5e/trackevents"
+        ],
+        "successShown": true
+      },
+      "tracking": {
+        "tags": [
+          "Meta Pixel"
+        ],
+        "pixels": [
+          "Meta Pixel"
+        ],
+        "pageEvents": [
+          "Meta Pixel: PageView"
+        ],
+        "submitEvents": [
+          "Meta Pixel: Lead",
+          "Meta Pixel: PageView"
+        ],
+        "meta": {
+          "hits": [
+            {
+              "phase": "load",
+              "event": "PageView",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://is-day-atibaia-vinhedo.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "Lead",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://is-day-atibaia-vinhedo.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "PageView",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://is-day-atibaia-vinhedo.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "Lead",
+              "pixelId": "328736425190714",
+              "hasEventId": true,
+              "dlPath": "https://is-day-atibaia-vinhedo.lovable.app"
+            }
+          ],
+          "pixelIds": [
+            "328736425190714"
+          ],
+          "coreSetup": [
+            "328736425190714"
+          ]
+        },
+        "urlTrail": [
+          {
+            "phase": "load",
+            "url": "https://is-day-atibaia-vinhedo.lovable.app"
+          },
+          {
+            "phase": "load",
+            "url": "https://is-day-atibaia-vinhedo.lovable.app"
+          },
+          {
+            "phase": "submit",
+            "url": "https://is-day-atibaia-vinhedo.lovable.app/obrigado"
+          }
+        ],
+        "consent": {
+          "bannerDetected": false,
+          "accepted": false,
+          "pixelBeforeConsent": false,
+          "label": null
+        },
+        "thankYouProbe": {
+          "url": "https://is-day-atibaia-vinhedo.lovable.app/obrigado",
+          "leadOnDirectVisit": false,
+          "events": [
+            "PageView"
+          ],
+          "consentAccepted": false,
+          "error": null
+        },
+        "conformity": {
+          "status": "Não conforme (4)",
+          "policyVersion": "1.0",
+          "checks": [
+            {
+              "id": "pixel_presente",
+              "label": "Meta Pixel instalado",
+              "result": "ok",
+              "detail": "Pixel 328736425190714."
+            },
+            {
+              "id": "pixel_cadastro",
+              "label": "Pixel igual ao cadastro",
+              "result": "alerta",
+              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714. Registrar o Pixel esperado no Growth Ops."
+            },
+            {
+              "id": "pixel_compartilhado",
+              "label": "Pixel exclusivo",
+              "result": "falha",
+              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+            },
+            {
+              "id": "lead_padrao",
+              "label": "Lead padrão no envio",
+              "result": "ok",
+              "detail": "Lead dispara no envio."
+            },
+            {
+              "id": "lead_unico",
+              "label": "Um Lead por envio",
+              "result": "falha",
+              "detail": "2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\"."
+            },
+            {
+              "id": "lead_event_id",
+              "label": "Lead com eventID",
+              "result": "falha",
+              "detail": "Lead sem eventID (1/2): impede deduplicação com a Conversions API."
+            },
+            {
+              "id": "url_obrigado",
+              "label": "Evento na URL do obrigado",
+              "result": "alerta",
+              "detail": "Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
+            },
+            {
+              "id": "obrigado_acesso_direto",
+              "label": "Obrigado sem Lead em acesso direto",
+              "result": "ok",
+              "detail": "Acesso direto ao obrigado não dispara Lead."
+            },
+            {
+              "id": "consentimento",
+              "label": "Pixel só após consentimento",
+              "result": "falha",
+              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+            }
+          ]
+        },
+        "fbq": true,
+        "gtag": false
+      },
+      "conversion": {
+        "status": "Não monitorada",
+        "severity": "neutral",
+        "reason": "Destino do lead não usa n8n nem planilha documentada; configurar em data/conversion-sources.json."
+      },
+      "destinationDocumented": false,
+      "online": true,
+      "httpStatus": 200,
+      "formDetected": true,
+      "formProvider": "Formulário HTML/React",
+      "conversionTest": "Envia lead",
+      "technicalStatus": "Atenção",
+      "note": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\".",
+      "verdict": "Atenção",
+      "severity": "attention",
+      "score": 85,
+      "reasons": [
+        {
+          "severity": "ok",
+          "text": "Envio simulado chegou até: Supabase Edge Function."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\"."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+        },
+        {
+          "severity": "neutral",
+          "text": "Rastreamento: Lead sem eventID (1/2): impede deduplicação com a Conversions API."
+        },
+        {
+          "severity": "neutral",
+          "text": "Rastreamento: Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
+        }
+      ],
+      "previousVerdict": "Atenção",
+      "verdictSince": "2026-11-30T19:40:01.008Z"
+    },
+    {
+      "id": "lp-is-day-matriz-rj-1411",
+      "ativo": "LP - IS Day Matriz RJ - 14/11",
+      "url": "https://isday-matriz.lovable.app",
+      "checkedAt": "2026-12-01T14:02:03.332Z",
+      "page": {
+        "online": true,
+        "httpStatus": 200,
+        "finalUrl": "https://isday-matriz.lovable.app/",
+        "rendered": true,
+        "title": "IS Day Matriz RJ | Carreira no Mercado Financeiro | InvestSmart",
+        "loadMs": 2010,
+        "lcpMs": null,
+        "jsErrors": [],
+        "failedResources": 0,
+        "textLength": 2688,
+        "looksLike404": false
+      },
+      "form": {
+        "detected": true,
+        "provider": "Formulário HTML/React"
+      },
+      "funnel": {
+        "status": "Envia lead",
+        "destinations": [
+          "Supabase Edge Function"
+        ],
+        "requests": [
+          {
+            "url": "https://kjmygmrbwmozooqwjcph.supabase.co/functions/v1/submit-lead",
+            "method": "POST",
+            "destination": "Supabase Edge Function"
+          }
+        ],
+        "whatsapp": false,
+        "successMessage": true,
+        "clicks": [
+          "Quero participar do IS DAY"
+        ],
+        "fieldsFilled": 7,
+        "endpointProbes": [
+          {
+            "destination": "Supabase Edge Function",
+            "status": "Ativo",
+            "detail": "Edge Function respondeu 200 ao preflight"
+          }
+        ],
+        "backgroundRequests": [
+          "isday-matriz.lovable.app/__l5e/trackevents"
+        ],
+        "successShown": true
+      },
+      "tracking": {
+        "tags": [
+          "Meta Pixel"
+        ],
+        "pixels": [
+          "Meta Pixel"
+        ],
+        "pageEvents": [
+          "Meta Pixel: PageView"
+        ],
+        "submitEvents": [
+          "Meta Pixel: Lead",
+          "Meta Pixel: PageView"
+        ],
+        "meta": {
+          "hits": [
+            {
+              "phase": "load",
+              "event": "PageView",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://isday-matriz.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "Lead",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://isday-matriz.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "PageView",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://isday-matriz.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "Lead",
+              "pixelId": "328736425190714",
+              "hasEventId": true,
+              "dlPath": "https://isday-matriz.lovable.app"
+            }
+          ],
+          "pixelIds": [
+            "328736425190714"
+          ],
+          "coreSetup": [
+            "328736425190714"
+          ]
+        },
+        "urlTrail": [
+          {
+            "phase": "load",
+            "url": "https://isday-matriz.lovable.app"
+          },
+          {
+            "phase": "load",
+            "url": "https://isday-matriz.lovable.app"
+          },
+          {
+            "phase": "submit",
+            "url": "https://isday-matriz.lovable.app/obrigado"
+          }
+        ],
+        "consent": {
+          "bannerDetected": false,
+          "accepted": false,
+          "pixelBeforeConsent": false,
+          "label": null
+        },
+        "thankYouProbe": {
+          "url": "https://isday-matriz.lovable.app/obrigado",
+          "leadOnDirectVisit": false,
+          "events": [
+            "PageView"
+          ],
+          "consentAccepted": false,
+          "error": null
+        },
+        "conformity": {
+          "status": "Não conforme (4)",
+          "policyVersion": "1.0",
+          "checks": [
+            {
+              "id": "pixel_presente",
+              "label": "Meta Pixel instalado",
+              "result": "ok",
+              "detail": "Pixel 328736425190714."
+            },
+            {
+              "id": "pixel_cadastro",
+              "label": "Pixel igual ao cadastro",
+              "result": "alerta",
+              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714. Registrar o Pixel esperado no Growth Ops."
+            },
+            {
+              "id": "pixel_compartilhado",
+              "label": "Pixel exclusivo",
+              "result": "falha",
+              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+            },
+            {
+              "id": "lead_padrao",
+              "label": "Lead padrão no envio",
+              "result": "ok",
+              "detail": "Lead dispara no envio."
+            },
+            {
+              "id": "lead_unico",
+              "label": "Um Lead por envio",
+              "result": "falha",
+              "detail": "2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\"."
+            },
+            {
+              "id": "lead_event_id",
+              "label": "Lead com eventID",
+              "result": "falha",
+              "detail": "Lead sem eventID (1/2): impede deduplicação com a Conversions API."
+            },
+            {
+              "id": "url_obrigado",
+              "label": "Evento na URL do obrigado",
+              "result": "alerta",
+              "detail": "Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
+            },
+            {
+              "id": "obrigado_acesso_direto",
+              "label": "Obrigado sem Lead em acesso direto",
+              "result": "ok",
+              "detail": "Acesso direto ao obrigado não dispara Lead."
+            },
+            {
+              "id": "consentimento",
+              "label": "Pixel só após consentimento",
+              "result": "falha",
+              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+            }
+          ]
+        },
+        "fbq": true,
+        "gtag": false
+      },
+      "conversion": {
+        "status": "Não monitorada",
+        "severity": "neutral",
+        "reason": "Destino do lead não usa n8n nem planilha documentada; configurar em data/conversion-sources.json."
+      },
+      "destinationDocumented": false,
+      "online": true,
+      "httpStatus": 200,
+      "formDetected": true,
+      "formProvider": "Formulário HTML/React",
+      "conversionTest": "Envia lead",
+      "technicalStatus": "Atenção",
+      "note": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\".",
+      "verdict": "Atenção",
+      "severity": "attention",
+      "score": 85,
+      "reasons": [
+        {
+          "severity": "ok",
+          "text": "Envio simulado chegou até: Supabase Edge Function."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado. Um deles sai sem eventID: provável recurso \"eventos automáticos\" da Meta. Desligar em Events Manager → Configurações → \"Rastrear eventos automaticamente sem código\"."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+        },
+        {
+          "severity": "neutral",
+          "text": "Rastreamento: Lead sem eventID (1/2): impede deduplicação com a Conversions API."
+        },
+        {
+          "severity": "neutral",
+          "text": "Rastreamento: Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
+        }
+      ],
+      "previousVerdict": "Atenção",
+      "verdictSince": "2026-11-30T19:40:01.008Z"
     },
     {
       "id": "lp-calculadora-cdb-poupanca",
@@ -7611,210 +7434,6 @@
       ],
       "previousVerdict": "Atenção",
       "verdictSince": "2026-11-25T18:54:32.358Z"
-    },
-    {
-      "id": "lp-is-day-10-de-fevereiro",
-      "ativo": "LP - IS DAY - 10 de fevereiro",
-      "url": "https://smart-recruit-shine.lovable.app",
-      "checkedAt": "2026-12-01T13:33:49.625Z",
-      "page": {
-        "online": true,
-        "httpStatus": 200,
-        "finalUrl": "https://smart-recruit-shine.lovable.app/",
-        "rendered": true,
-        "title": "IS DAY - Seu Talento em alta no mercado financeiro",
-        "loadMs": 1392,
-        "lcpMs": null,
-        "jsErrors": [],
-        "failedResources": 0,
-        "textLength": 2359,
-        "looksLike404": false
-      },
-      "form": {
-        "detected": true,
-        "provider": "Formulário HTML/React"
-      },
-      "funnel": {
-        "status": "Envia lead",
-        "destinations": [
-          "Supabase Edge Function"
-        ],
-        "requests": [
-          {
-            "url": "https://tchbrpofdjdrrzykuoqu.supabase.co/functions/v1/submit-lead",
-            "method": "POST",
-            "destination": "Supabase Edge Function"
-          }
-        ],
-        "whatsapp": false,
-        "successMessage": false,
-        "clicks": [
-          "Quero participar do IS DAY"
-        ],
-        "fieldsFilled": 6,
-        "endpointProbes": [
-          {
-            "destination": "Supabase Edge Function",
-            "status": "Ativo",
-            "detail": "Edge Function respondeu 200 ao preflight"
-          }
-        ],
-        "backgroundRequests": [
-          "smart-recruit-shine.lovable.app/__l5e/trackevents"
-        ],
-        "successShown": false
-      },
-      "tracking": {
-        "tags": [
-          "Meta Pixel"
-        ],
-        "pixels": [
-          "Meta Pixel"
-        ],
-        "pageEvents": [
-          "Meta Pixel: PageView"
-        ],
-        "submitEvents": [
-          "Meta Pixel: Lead"
-        ],
-        "meta": {
-          "hits": [
-            {
-              "phase": "load",
-              "event": "PageView",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://smart-recruit-shine.lovable.app"
-            },
-            {
-              "phase": "submit",
-              "event": "Lead",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://smart-recruit-shine.lovable.app"
-            }
-          ],
-          "pixelIds": [
-            "328736425190714"
-          ],
-          "coreSetup": [
-            "328736425190714"
-          ]
-        },
-        "urlTrail": [
-          {
-            "phase": "load",
-            "url": "https://smart-recruit-shine.lovable.app"
-          },
-          {
-            "phase": "load",
-            "url": "https://smart-recruit-shine.lovable.app"
-          }
-        ],
-        "consent": {
-          "bannerDetected": false,
-          "accepted": false,
-          "pixelBeforeConsent": false,
-          "label": null
-        },
-        "thankYouProbe": null,
-        "conformity": {
-          "status": "Não conforme (3)",
-          "policyVersion": "1.0",
-          "checks": [
-            {
-              "id": "pixel_presente",
-              "label": "Meta Pixel instalado",
-              "result": "ok",
-              "detail": "Pixel 328736425190714."
-            },
-            {
-              "id": "pixel_cadastro",
-              "label": "Pixel igual ao cadastro",
-              "result": "alerta",
-              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714. Registrar o Pixel esperado no Growth Ops."
-            },
-            {
-              "id": "pixel_compartilhado",
-              "label": "Pixel exclusivo",
-              "result": "falha",
-              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-            },
-            {
-              "id": "lead_padrao",
-              "label": "Lead padrão no envio",
-              "result": "ok",
-              "detail": "Lead dispara no envio."
-            },
-            {
-              "id": "lead_unico",
-              "label": "Um Lead por envio",
-              "result": "ok",
-              "detail": "Um Lead por envio."
-            },
-            {
-              "id": "lead_event_id",
-              "label": "Lead com eventID",
-              "result": "falha",
-              "detail": "Lead sem eventID (1/1): impede deduplicação com a Conversions API."
-            },
-            {
-              "id": "url_obrigado",
-              "label": "Evento na URL do obrigado",
-              "result": "alerta",
-              "detail": "Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
-            },
-            {
-              "id": "consentimento",
-              "label": "Pixel só após consentimento",
-              "result": "falha",
-              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-            }
-          ]
-        },
-        "fbq": true,
-        "gtag": false
-      },
-      "conversion": {
-        "status": "Não monitorada",
-        "severity": "neutral",
-        "reason": "Destino do lead não usa n8n nem planilha documentada; configurar em data/conversion-sources.json."
-      },
-      "destinationDocumented": false,
-      "online": true,
-      "httpStatus": 200,
-      "formDetected": true,
-      "formProvider": "Formulário HTML/React",
-      "conversionTest": "Envia lead",
-      "technicalStatus": "Atenção",
-      "note": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição.",
-      "verdict": "Atenção",
-      "severity": "attention",
-      "score": 90,
-      "reasons": [
-        {
-          "severity": "ok",
-          "text": "Envio simulado chegou até: Supabase Edge Function."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-        },
-        {
-          "severity": "neutral",
-          "text": "Rastreamento: Lead sem eventID (1/1): impede deduplicação com a Conversions API."
-        },
-        {
-          "severity": "neutral",
-          "text": "Rastreamento: Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
-        }
-      ],
-      "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-30T19:40:01.008Z"
     },
     {
       "id": "lp-planeja-brasil-organico",
@@ -9420,6 +9039,464 @@
       ],
       "previousVerdict": "Atenção",
       "verdictSince": "2026-11-30T19:40:01.008Z"
+    },
+    {
+      "id": "lp-planeja-brasil-samyr",
+      "ativo": "LP - Planeja Brasil - Samyr",
+      "url": "https://seu-planejamento-financeiro.investsmart.com.br",
+      "checkedAt": "2026-12-01T14:02:07.642Z",
+      "page": {
+        "online": true,
+        "httpStatus": 200,
+        "finalUrl": "https://seu-planejamento-financeiro.investsmart.com.br/",
+        "rendered": true,
+        "title": "Planeja Brasil — Planejamento financeiro gratuito | InvestSmart XP",
+        "loadMs": 3296,
+        "lcpMs": null,
+        "jsErrors": [],
+        "failedResources": 0,
+        "textLength": 5482,
+        "looksLike404": false
+      },
+      "form": {
+        "detected": true,
+        "provider": "Formulário HTML/React"
+      },
+      "funnel": {
+        "status": "Envia lead",
+        "destinations": [
+          "n8n"
+        ],
+        "requests": [
+          {
+            "url": "https://n8n.investsmart.com.br/webhook/fce8c951-5761-4718-a4c3-433a9d4e224e",
+            "method": "POST",
+            "destination": "n8n"
+          }
+        ],
+        "whatsapp": false,
+        "successMessage": false,
+        "clicks": [
+          "Quero receber um planejamento gratuito"
+        ],
+        "fieldsFilled": 8,
+        "endpointProbes": [
+          {
+            "destination": "n8n",
+            "status": "Ativo",
+            "detail": "Webhook n8n registrado (aceita POST)"
+          }
+        ],
+        "backgroundRequests": [
+          "fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws/events",
+          "snofje0za8n8.cloud.run/events",
+          "seu-planejamento-financeiro.investsmart.com.br/cdn-cgi/rum",
+          "seu-planejamento-financeiro.investsmart.com.br/__l5e/trackevents",
+          "www.youtube.com/api/stats/qoe"
+        ],
+        "successShown": false
+      },
+      "tracking": {
+        "tags": [
+          "GTM",
+          "Meta Pixel",
+          "gtag"
+        ],
+        "pixels": [
+          "GA4",
+          "Meta Pixel"
+        ],
+        "pageEvents": [
+          "GA4: page_view",
+          "Meta Pixel: PageView"
+        ],
+        "submitEvents": [
+          "Meta Pixel: Lead",
+          "Meta Pixel: PageView",
+          "GA4: form_start"
+        ],
+        "meta": {
+          "hits": [
+            {
+              "phase": "load",
+              "event": "PageView",
+              "pixelId": "335022500542433",
+              "hasEventId": true,
+              "dlPath": "https://seu-planejamento-financeiro.investsmart.com.br"
+            },
+            {
+              "phase": "submit",
+              "event": "Lead",
+              "pixelId": "335022500542433",
+              "hasEventId": true,
+              "dlPath": "https://seu-planejamento-financeiro.investsmart.com.br"
+            },
+            {
+              "phase": "submit",
+              "event": "PageView",
+              "pixelId": "335022500542433",
+              "hasEventId": true,
+              "dlPath": "https://seu-planejamento-financeiro.investsmart.com.br"
+            }
+          ],
+          "pixelIds": [
+            "328736425190714",
+            "335022500542433"
+          ],
+          "coreSetup": [
+            "335022500542433"
+          ]
+        },
+        "urlTrail": [
+          {
+            "phase": "load",
+            "url": "https://seu-planejamento-financeiro.investsmart.com.br"
+          },
+          {
+            "phase": "load",
+            "url": "https://seu-planejamento-financeiro.investsmart.com.br"
+          },
+          {
+            "phase": "submit",
+            "url": "https://seu-planejamento-financeiro.investsmart.com.br/obrigado"
+          }
+        ],
+        "consent": {
+          "bannerDetected": false,
+          "accepted": false,
+          "pixelBeforeConsent": false,
+          "label": null
+        },
+        "thankYouProbe": {
+          "url": "https://seu-planejamento-financeiro.investsmart.com.br/obrigado",
+          "leadOnDirectVisit": false,
+          "events": [
+            "PageView",
+            "SubmitApplication"
+          ],
+          "consentAccepted": false,
+          "error": null
+        },
+        "conformity": {
+          "status": "Não conforme (2)",
+          "policyVersion": "1.0",
+          "checks": [
+            {
+              "id": "pixel_presente",
+              "label": "Meta Pixel instalado",
+              "result": "ok",
+              "detail": "Pixel 328736425190714, 335022500542433."
+            },
+            {
+              "id": "pixel_cadastro",
+              "label": "Pixel igual ao cadastro",
+              "result": "alerta",
+              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714, 335022500542433. Registrar o Pixel esperado no Growth Ops."
+            },
+            {
+              "id": "pixel_compartilhado",
+              "label": "Pixel exclusivo",
+              "result": "falha",
+              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…); 335022500542433 (+4 LP: lp-besmart-recruit-day, lp-planeja-brasil-12-dobras, lp-planeja-brasil-organico, lp-planeja-brasil-trafego-pago). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+            },
+            {
+              "id": "lead_padrao",
+              "label": "Lead padrão no envio",
+              "result": "ok",
+              "detail": "Lead dispara no envio."
+            },
+            {
+              "id": "lead_unico",
+              "label": "Um Lead por envio",
+              "result": "ok",
+              "detail": "Um Lead por envio."
+            },
+            {
+              "id": "lead_event_id",
+              "label": "Lead com eventID",
+              "result": "ok",
+              "detail": "Lead com eventID."
+            },
+            {
+              "id": "url_obrigado",
+              "label": "Evento na URL do obrigado",
+              "result": "alerta",
+              "detail": "Dataset 335022500542433 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
+            },
+            {
+              "id": "obrigado_acesso_direto",
+              "label": "Obrigado sem Lead em acesso direto",
+              "result": "ok",
+              "detail": "Acesso direto ao obrigado não dispara Lead."
+            },
+            {
+              "id": "consentimento",
+              "label": "Pixel só após consentimento",
+              "result": "falha",
+              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+            }
+          ]
+        },
+        "fbq": true,
+        "gtag": true
+      },
+      "conversion": {
+        "source": "google-sheet",
+        "auto": true,
+        "status": "Não monitorada",
+        "severity": "neutral",
+        "reason": "GOOGLE_SERVICE_ACCOUNT_JSON não configurado"
+      },
+      "destinationDocumented": true,
+      "online": true,
+      "httpStatus": 200,
+      "formDetected": true,
+      "formProvider": "Formulário HTML/React",
+      "conversionTest": "Envia lead",
+      "technicalStatus": "Atenção",
+      "note": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…); 335022500542433 (+4 LP: lp-besmart-recruit-day, lp-planeja-brasil-12-dobras, lp-planeja-brasil-organico, lp-planeja-brasil-trafego-pago). Conversões de produtos diferentes se misturam na otimização e na atribuição.",
+      "verdict": "Atenção",
+      "severity": "attention",
+      "score": 90,
+      "reasons": [
+        {
+          "severity": "ok",
+          "text": "Envio simulado chegou até: n8n."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+28 LP: lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral, lp-copia-campanha-bike-eletrica…); 335022500542433 (+4 LP: lp-besmart-recruit-day, lp-planeja-brasil-12-dobras, lp-planeja-brasil-organico, lp-planeja-brasil-trafego-pago). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+        },
+        {
+          "severity": "neutral",
+          "text": "Rastreamento: Dataset 335022500542433 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
+        }
+      ],
+      "previousVerdict": "Atenção",
+      "verdictSince": "2026-11-30T19:40:01.008Z"
+    },
+    {
+      "id": "lp-smartsummit-miami",
+      "ativo": "LP - smartsummit-miami",
+      "url": "https://smartsummit-miami.lovable.app",
+      "checkedAt": "2026-12-01T14:02:09.216Z",
+      "page": {
+        "online": true,
+        "httpStatus": 200,
+        "finalUrl": "https://smartsummit-miami.lovable.app/",
+        "rendered": true,
+        "title": "Smart Summit Miami 2026 | Sponsorship Packages",
+        "loadMs": 2259,
+        "lcpMs": null,
+        "jsErrors": [],
+        "failedResources": 0,
+        "textLength": 3276,
+        "looksLike404": false
+      },
+      "form": {
+        "detected": true,
+        "provider": "Formulário HTML/React"
+      },
+      "funnel": {
+        "status": "Envia lead",
+        "destinations": [
+          "Função server da LP"
+        ],
+        "requests": [
+          {
+            "url": "https://smartsummit-miami.lovable.app/_serverFn/4003baf88497c130740c2cfbb11a9c2215a567dd6ffc892de9350e9ba2ee841b",
+            "method": "POST",
+            "destination": "Função server da LP"
+          }
+        ],
+        "whatsapp": false,
+        "successMessage": true,
+        "clicks": [
+          "Send me the sponsor kit ›"
+        ],
+        "fieldsFilled": 7,
+        "endpointProbes": [],
+        "backgroundRequests": [
+          "smartsummit-miami.lovable.app/__l5e/trackevents",
+          "p0-b38350eb7d034b0fb67b0b36c767d56f.ecs.us-east-1.on.aws/events",
+          "snofje0za8n8.cloud.run/events"
+        ],
+        "successShown": true
+      },
+      "tracking": {
+        "tags": [
+          "Meta Pixel"
+        ],
+        "pixels": [
+          "LinkedIn Insight",
+          "Meta Pixel"
+        ],
+        "pageEvents": [
+          "LinkedIn Insight: event",
+          "Meta Pixel: PageView"
+        ],
+        "submitEvents": [
+          "LinkedIn Insight: event",
+          "Meta Pixel: PageView",
+          "Meta Pixel: Lead"
+        ],
+        "meta": {
+          "hits": [
+            {
+              "phase": "load",
+              "event": "PageView",
+              "pixelId": "648474480088837",
+              "hasEventId": true,
+              "dlPath": "https://smartsummit-miami.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "PageView",
+              "pixelId": "648474480088837",
+              "hasEventId": true,
+              "dlPath": "https://smartsummit-miami.lovable.app/obrigado"
+            },
+            {
+              "phase": "submit",
+              "event": "Lead",
+              "pixelId": "648474480088837",
+              "hasEventId": true,
+              "dlPath": "https://smartsummit-miami.lovable.app/obrigado"
+            }
+          ],
+          "pixelIds": [
+            "648474480088837"
+          ],
+          "coreSetup": []
+        },
+        "urlTrail": [
+          {
+            "phase": "load",
+            "url": "https://smartsummit-miami.lovable.app"
+          },
+          {
+            "phase": "load",
+            "url": "https://smartsummit-miami.lovable.app"
+          },
+          {
+            "phase": "submit",
+            "url": "https://smartsummit-miami.lovable.app/obrigado"
+          }
+        ],
+        "consent": {
+          "bannerDetected": false,
+          "accepted": false,
+          "pixelBeforeConsent": false,
+          "label": null
+        },
+        "thankYouProbe": {
+          "url": "https://smartsummit-miami.lovable.app/obrigado",
+          "leadOnDirectVisit": false,
+          "events": [
+            "PageView"
+          ],
+          "consentAccepted": false,
+          "error": null
+        },
+        "conformity": {
+          "status": "Não conforme (2)",
+          "policyVersion": "1.0",
+          "checks": [
+            {
+              "id": "pixel_presente",
+              "label": "Meta Pixel instalado",
+              "result": "ok",
+              "detail": "Pixel 648474480088837."
+            },
+            {
+              "id": "pixel_cadastro",
+              "label": "Pixel igual ao cadastro",
+              "result": "alerta",
+              "detail": "Cadastro sem Pixel definido; no ar: 648474480088837. Registrar o Pixel esperado no Growth Ops."
+            },
+            {
+              "id": "pixel_compartilhado",
+              "label": "Pixel exclusivo",
+              "result": "falha",
+              "detail": "Pixel compartilhado com outras LPs: 648474480088837 (+2 LP: lp-besmart, lp-investsmart-xp). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+            },
+            {
+              "id": "lead_padrao",
+              "label": "Lead padrão no envio",
+              "result": "ok",
+              "detail": "Lead dispara no envio."
+            },
+            {
+              "id": "lead_unico",
+              "label": "Um Lead por envio",
+              "result": "ok",
+              "detail": "Um Lead por envio."
+            },
+            {
+              "id": "lead_event_id",
+              "label": "Lead com eventID",
+              "result": "ok",
+              "detail": "Lead com eventID."
+            },
+            {
+              "id": "url_obrigado",
+              "label": "Evento na URL do obrigado",
+              "result": "ok",
+              "detail": "Eventos registram a URL do obrigado."
+            },
+            {
+              "id": "obrigado_acesso_direto",
+              "label": "Obrigado sem Lead em acesso direto",
+              "result": "ok",
+              "detail": "Acesso direto ao obrigado não dispara Lead."
+            },
+            {
+              "id": "consentimento",
+              "label": "Pixel só após consentimento",
+              "result": "falha",
+              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+            }
+          ]
+        },
+        "fbq": true,
+        "gtag": false
+      },
+      "conversion": {
+        "status": "Não monitorada",
+        "severity": "neutral",
+        "reason": "Destino do lead não usa n8n nem planilha documentada; configurar em data/conversion-sources.json."
+      },
+      "destinationDocumented": false,
+      "online": true,
+      "httpStatus": 200,
+      "formDetected": true,
+      "formProvider": "Formulário HTML/React",
+      "conversionTest": "Envia lead",
+      "technicalStatus": "Atenção",
+      "note": "Rastreamento: Pixel compartilhado com outras LPs: 648474480088837 (+2 LP: lp-besmart, lp-investsmart-xp). Conversões de produtos diferentes se misturam na otimização e na atribuição.",
+      "verdict": "Atenção",
+      "severity": "attention",
+      "score": 90,
+      "reasons": [
+        {
+          "severity": "ok",
+          "text": "Envio simulado chegou até: Função server da LP."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Pixel compartilhado com outras LPs: 648474480088837 (+2 LP: lp-besmart, lp-investsmart-xp). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+        }
+      ],
+      "previousVerdict": "Atenção",
+      "verdictSince": "2026-11-25T19:30:14.499Z"
     },
     {
       "id": "lp-consorciobesmartgeral",

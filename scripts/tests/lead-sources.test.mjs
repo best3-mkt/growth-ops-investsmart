@@ -100,6 +100,14 @@ test('aba declarada em constante (SHEET_NAME) também é reconhecida', () => {
   assert.equal(toConversionConfig(found).range, "'Página1'");
 });
 
+test('aba de exemplo em comentário não vence a constante usada no código', () => {
+  const text = `const SPREADSHEET_ID = "${SHEET2}";\nconst SHEET_NAME = "Organico";\n/** Extrai a linha de um range como "Leads!A123:AH123". */\n// ex.: "Outra!A:B"\nconst url = \`\${GW}/spreadsheets/\${SPREADSHEET_ID}/values/\${SHEET_NAME}!A:AH:append\`;`;
+  const found = extractSources([{ path: 'src/lib/lead.server.ts', text }]);
+  assert.equal(found.spreadsheets[0].tab, 'Organico');
+  const url = extractSources([{ path: 'x.ts', text: `const u = "https://docs.google.com/spreadsheets/d/${SHEET2}/edit"; const r = "Leads!A2:Y";` }]);
+  assert.equal(url.spreadsheets[0].tab, 'Leads', 'URL com // não é tratada como comentário');
+});
+
 test('liga pelo subdomínio publicado: nome exato primeiro, sem hífen só quando não há ambiguidade', () => {
   const map = recordsBySlug([
     { id: 'lp-is-day-atibaia', url: 'https://is-day-atibaia.lovable.app' },

@@ -4,6 +4,7 @@
 
 - Achado: num remix a Lovable copia o README do projeto original, com o ID do original. Repositórios como `isday-matriz`, `isdayatibaia` e `is-day-atibaia-vinhedo` traziam o ID do IS Day Atibaia e disputavam a mesma LP (o último lido vencia). O repositório do Growth Ops também era lido como LP (Dolarização).
 - Descoberta de fontes: ordem cadastro → subdomínio exato → README (vence o repositório mais antigo) → subdomínio sem hífen. Growth Ops fora da leitura. Entradas antigas saem quando o repositório foi reavaliado e não aponta mais para a LP.
+- Aba da planilha: exemplos em comentários ("Leads!A123:AH123") não contam; vale a constante usada no código (`${SHEET_NAME}!`). Corrige o "Sheets 400" do remix do quiz Meu Novo Lar (aba real: Organico).
 - Cadastro automático: repositório novo com README de projeto já cadastrado aparece no resumo como "possível remix" (antes sumia como "projeto já cadastrado"). Não cadastra sozinho: o ID real precisa vir da Lovable.
 
 ## 2026-12-01 — Mais LPs com "dias sem conversão": ligação pelo endereço publicado e data na planilha do Glow

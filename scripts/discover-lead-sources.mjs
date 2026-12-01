@@ -57,8 +57,12 @@ export function extractSources(files) {
     if (!text) continue;
     const ids = new Set();
     for (const re of SHEET_PATTERNS) for (const m of text.matchAll(re)) ids.add(m[1]);
-    let tabs = [...new Set([...text.matchAll(RANGE_PATTERN)].map(m => m[1].trim()))];
-    if (!tabs.length) tabs = [...new Set([...text.matchAll(TAB_CONST_PATTERN)].map(m => m[1].trim()))];
+    // Comentários costumam trazer exemplos ("Leads!A123:AH123") que não são a aba real.
+    const code = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:\\])\/\/.*$/gm, '$1');
+    const rangeTabs = [...new Set([...code.matchAll(RANGE_PATTERN)].map(m => m[1].trim()))];
+    const constTabs = [...new Set([...code.matchAll(TAB_CONST_PATTERN)].map(m => m[1].trim()))];
+    const usesConst = /\$\{\s*(?:SHEET_NAME|SHEET_TAB|TAB_NAME|sheetName|sheetTab|tabName)\s*\}!/.test(code);
+    const tabs = usesConst && constTabs.length ? constTabs : rangeTabs.length ? rangeTabs : constTabs;
     for (const id of ids) {
       const entry = sheets.get(id) || { spreadsheetId: id, tab: null, files: [] };
       if (!entry.tab && tabs.length === 1) entry.tab = tabs[0];

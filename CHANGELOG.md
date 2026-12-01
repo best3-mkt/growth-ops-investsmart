@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 — "Dias sem conversão" automático para todas as LPs
+
+- Motivo: o painel mostrava "Não demonstrável" para as 64 LPs: 46 sem fonte de leads documentada, 15 com planilha mas sem credencial Google e 3 dependentes de `N8N_API_KEY`.
+- Novo `scripts/discover-lead-sources.mjs` (rodada de sync): lê o código de cada LP no GitHub e identifica a planilha Google (com a aba) ou o webhook n8n para onde o lead vai; grava `data/lead-sources.auto.json` (sem tokens e sem dados de leads). Só relê repositórios com push novo.
+- Health Check: usa essa fonte quando a LP não tem `conversion-sources.json` nem planilha no cadastro; prefere a planilha quando não há `N8N_API_KEY`. `conversion-sources.json` continua com prioridade.
+- Painel: para cada LP não monitorada, mostra o que falta (conta de serviço Google, compartilhar planilha, `N8N_API_KEY` ou fonte manual).
+- Requer o segredo `GOOGLE_SERVICE_ACCOUNT_JSON` e compartilhar as planilhas como Leitor com a conta de serviço (passo a passo em `docs/health-check.md`).
+
 ## 2026-12-01 — Conta do GitHub renomeada para best3-mkt
 
 - A conta dona dos repositórios passou de `gestaobankrio-code` para `best3-mkt`.

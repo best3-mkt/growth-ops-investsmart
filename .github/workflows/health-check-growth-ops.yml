@@ -59,6 +59,9 @@ jobs:
       - name: Testar regras de conformidade de rastreamento
         run: node --test scripts/tests/tracking-conformity.test.cjs
 
+      - name: Testar leitura da fonte de leads
+        run: node --test scripts/tests/lead-sources.test.mjs
+
       - name: Executar Health Check
         id: check
         env:

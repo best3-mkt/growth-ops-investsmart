@@ -1,5 +1,584 @@
 {
   "$comment": "Gerado por scripts/discover-lead-sources.mjs a partir do código das LPs no GitHub. Não editar à mão: para corrigir uma LP, use data/conversion-sources.json (tem prioridade). Sem tokens nem dados de leads.",
-  "generatedAt": null,
-  "sources": {}
+  "generatedAt": "2026-12-01T17:46:13.942Z",
+  "sources": {
+    "app-investsmart-intelligence": {
+      "recordId": "app-investsmart-intelligence",
+      "repo": "best3-mkt/investsmart-intelligence",
+      "pushedAt": "2026-11-30T14:24:53Z",
+      "scannedAt": "2026-12-01T17:45:03.686Z",
+      "spreadsheets": [],
+      "n8nWebhooks": [],
+      "config": null
+    },
+    "lp-abertura-de-filial": {
+      "recordId": "lp-abertura-de-filial",
+      "repo": "best3-mkt/aberturadefilial02",
+      "pushedAt": "2026-08-26T19:33:35Z",
+      "scannedAt": "2026-12-01T17:45:55.458Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1vMstBYc2SiYzBMzBVsUsGo2A-DKrEA265McyUraZdLQ",
+          "tab": "Leads",
+          "files": [
+            "src/lib/leads.server.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1vMstBYc2SiYzBMzBVsUsGo2A-DKrEA265McyUraZdLQ",
+        "range": "'Leads'",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-besmart": {
+      "recordId": "lp-besmart",
+      "repo": "best3-mkt/lp-besmart",
+      "pushedAt": "2026-11-25T14:56:46Z",
+      "scannedAt": "2026-12-01T17:44:39.108Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1RlAFMYn2FFoPJEE8Xw9ifu2VHw6-KFvOyQNBV5cRVds",
+          "tab": null,
+          "files": [
+            "src/lib/leads.functions.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1RlAFMYn2FFoPJEE8Xw9ifu2VHw6-KFvOyQNBV5cRVds",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-besmart-mag-connect": {
+      "recordId": "lp-besmart-mag-connect",
+      "repo": "best3-mkt/carreiraelemdamedicina",
+      "pushedAt": "2026-11-25T17:39:18Z",
+      "scannedAt": "2026-12-01T17:44:04.698Z",
+      "spreadsheets": [],
+      "n8nWebhooks": [],
+      "config": null
+    },
+    "lp-best-franquias": {
+      "recordId": "lp-best-franquias",
+      "repo": "best3-mkt/bestfranquia",
+      "pushedAt": "2026-08-25T19:21:14Z",
+      "scannedAt": "2026-12-01T17:45:46.526Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1r719ZwMvR0e8i85lcqf0ZL1I3djelvaCyAyjCaj9_-4",
+          "tab": "Leads",
+          "files": [
+            "src/lib/sheets.server.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [
+        "https://n8n.investsmart.com.br/webhook/lp-best-franquias"
+      ],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1r719ZwMvR0e8i85lcqf0ZL1I3djelvaCyAyjCaj9_-4",
+        "range": "'Leads'",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-betratus-corretores-seguro-vida": {
+      "recordId": "lp-betratus-corretores-seguro-vida",
+      "repo": "best3-mkt/betratus",
+      "pushedAt": "2026-11-30T19:13:48Z",
+      "scannedAt": "2026-12-01T17:44:50.928Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1o6_LfJB1b5xVYkCBBO2y9PDREWSnAG-_HP3fGaeCGe8",
+          "tab": "Leads",
+          "files": [
+            "src/lib/leads.functions.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1o6_LfJB1b5xVYkCBBO2y9PDREWSnAG-_HP3fGaeCGe8",
+        "range": "'Leads'",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-bikeletrica-is": {
+      "recordId": "lp-bikeletrica-is",
+      "repo": "best3-mkt/bikeletrica-is",
+      "pushedAt": "2026-11-25T14:58:02Z",
+      "scannedAt": "2026-12-01T17:44:32.084Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1sPalQI0NwcsDbeShnXXecAX_zy1p_G38iqKPcR6XRy0",
+          "tab": null,
+          "files": [
+            "src/lib/leads.functions.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1sPalQI0NwcsDbeShnXXecAX_zy1p_G38iqKPcR6XRy0",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-calculadora-cdb-poupanca": {
+      "recordId": "lp-calculadora-cdb-poupanca",
+      "repo": "best3-mkt/calculadoracdbxpoupana",
+      "pushedAt": "2026-11-30T14:45:02Z",
+      "scannedAt": "2026-12-01T17:45:19.886Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1q9U6cSV7UazAQobZ_v4df9211ovKXpB_-mrGKlR5ZCQ",
+          "tab": null,
+          "files": [
+            "src/lib/sheets.functions.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [
+        "https://n8n.oticasaurelio.com.br/webhook/investsmart-lp-leads"
+      ],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1q9U6cSV7UazAQobZ_v4df9211ovKXpB_-mrGKlR5ZCQ",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-consorciobesmartgeral": {
+      "recordId": "lp-consorciobesmartgeral",
+      "repo": "best3-mkt/consorciobesmartgeral",
+      "pushedAt": "2026-11-16T14:48:54Z",
+      "scannedAt": "2026-12-01T17:44:59.904Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "17cJI_hmUDEKN3k29cdiT3RJhpMpWe9_gS2Cs1AL6GNU",
+          "tab": null,
+          "files": [
+            "src/lib/lead-sheet.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [
+        "https://n8n.investsmart.com.br/webhook/lp-leads"
+      ],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "17cJI_hmUDEKN3k29cdiT3RJhpMpWe9_gS2Cs1AL6GNU",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-dolarizacao-patrimonial": {
+      "recordId": "lp-dolarizacao-patrimonial",
+      "repo": "best3-mkt/growth-ops-investsmart",
+      "pushedAt": "2026-12-01T15:50:22Z",
+      "scannedAt": "2026-12-01T17:45:48.805Z",
+      "spreadsheets": [],
+      "n8nWebhooks": [],
+      "config": null
+    },
+    "lp-indique-ganhe-5mil": {
+      "recordId": "lp-indique-ganhe-5mil",
+      "repo": "best3-mkt/indiqueeganhe5mil",
+      "pushedAt": "2026-08-25T18:48:12Z",
+      "scannedAt": "2026-12-01T17:45:48.480Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1UKsv-C_UiSbQXjb-RzDmLAqyVohzU-PPd8MEohjmeco",
+          "tab": "Leads",
+          "files": [
+            "src/lib/leads.server.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1UKsv-C_UiSbQXjb-RzDmLAqyVohzU-PPd8MEohjmeco",
+        "range": "'Leads'",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-investsmart-xp": {
+      "recordId": "lp-investsmart-xp",
+      "repo": "best3-mkt/investsmart-xp",
+      "pushedAt": "2026-11-25T15:00:48Z",
+      "scannedAt": "2026-12-01T17:44:25.234Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "16XZNLr4dQsLn4UtBLH4OXgSPZ6oPjjgMpQ164pK0HuA",
+          "tab": null,
+          "files": [
+            "src/lib/leads.functions.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "16XZNLr4dQsLn4UtBLH4OXgSPZ6oPjjgMpQ164pK0HuA",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-is-day-atibaia": {
+      "recordId": "lp-is-day-atibaia",
+      "repo": "best3-mkt/is-day-atibaia",
+      "pushedAt": "2026-12-01T13:52:06Z",
+      "scannedAt": "2026-12-01T17:45:30.747Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1lcioxCcgPt7ZIAAld4lPM09aWNjyftXqW0XAdHCoXjw",
+          "tab": "Leads",
+          "files": [
+            "supabase/functions/submit-lead/index.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1lcioxCcgPt7ZIAAld4lPM09aWNjyftXqW0XAdHCoXjw",
+        "range": "'Leads'",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-is-day-les-gars": {
+      "recordId": "lp-is-day-les-gars",
+      "repo": "best3-mkt/isday-lesgars",
+      "pushedAt": "2026-11-30T21:44:35Z",
+      "scannedAt": "2026-12-01T17:43:46.971Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1XhHD1Y0GqLA4i5hgBr2c5O8AL7JjXPH0l-17gSfjOyQ",
+          "tab": "Leads",
+          "files": [
+            "supabase/functions/submit-lead/index.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1XhHD1Y0GqLA4i5hgBr2c5O8AL7JjXPH0l-17gSfjOyQ",
+        "range": "'Leads'",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-isday-matrizrj": {
+      "recordId": "lp-isday-matrizrj",
+      "repo": "best3-mkt/isday-matrizrj",
+      "pushedAt": "2026-11-25T14:56:07Z",
+      "scannedAt": "2026-12-01T17:44:42.557Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1Y9uJPdBSh2_gjQY1-4EdOhSRy3b_vT-7HkcmeLSsdiI",
+          "tab": "Inscricoes",
+          "files": [
+            "src/lib/inscricao.server.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1Y9uJPdBSh2_gjQY1-4EdOhSRy3b_vT-7HkcmeLSsdiI",
+        "range": "'Inscricoes'",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-live-ao-vivo-melhor-profissao": {
+      "recordId": "lp-live-ao-vivo-melhor-profissao",
+      "repo": "best3-mkt/melhorprofissao",
+      "pushedAt": "2026-08-25T19:04:11Z",
+      "scannedAt": "2026-12-01T17:45:42.031Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1EEq_8jSVmuW9rke0-_Q6sepvPavraoAf-UOGfku9n_w",
+          "tab": null,
+          "files": [
+            "src/lib/leads.functions.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1EEq_8jSVmuW9rke0-_Q6sepvPavraoAf-UOGfku9n_w",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-maracana-flamengo-samyr": {
+      "recordId": "lp-maracana-flamengo-samyr",
+      "repo": "best3-mkt/maracana-flamengo",
+      "pushedAt": "2026-09-02T15:37:35Z",
+      "scannedAt": "2026-12-01T17:45:39.895Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1wlC7Q2tshmv63R4JkqPt9_AgEFbiGv2g2-JK7lP7O2A",
+          "tab": "Leads",
+          "files": [
+            "supabase/functions/submit-lead/index.ts",
+            "supabase/functions/submit-lead-bitrix/index.ts"
+          ]
+        },
+        {
+          "spreadsheetId": "18RT3H-tnXDqdL6Wrg3YN4mB7lyJn3Z1LWKFKnHovm2I",
+          "tab": null,
+          "files": [
+            "supabase/functions/submit-to-sheets/index.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": null
+    },
+    "lp-maracana-fluminense-samyr": {
+      "recordId": "lp-maracana-fluminense-samyr",
+      "repo": "best3-mkt/maracana-flumiense",
+      "pushedAt": "2026-09-03T15:43:26Z",
+      "scannedAt": "2026-12-01T17:45:35.367Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1TmWHBaYudaiC3wqaHC3aLuhDP82dmzg-yMr-EHcA0AE",
+          "tab": "Leads",
+          "files": [
+            "src/lib/leads.functions.ts",
+            "src/lib/bitrix-leads.functions.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1TmWHBaYudaiC3wqaHC3aLuhDP82dmzg-yMr-EHcA0AE",
+        "range": "'Leads'",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-maracana-glow-experience": {
+      "recordId": "lp-maracana-glow-experience",
+      "repo": "best3-mkt/maracana-glow-experience",
+      "pushedAt": "2026-11-25T17:38:35Z",
+      "scannedAt": "2026-12-01T17:44:08.551Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "18RT3H-tnXDqdL6Wrg3YN4mB7lyJn3Z1LWKFKnHovm2I",
+          "tab": null,
+          "files": [
+            "supabase/functions/submit-to-sheets/index.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "18RT3H-tnXDqdL6Wrg3YN4mB7lyJn3Z1LWKFKnHovm2I",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-planeja-brasil-organico": {
+      "recordId": "lp-planeja-brasil-organico",
+      "repo": "best3-mkt/planejamento-financeiro-patrimonial",
+      "pushedAt": "2026-08-25T20:06:57Z",
+      "scannedAt": "2026-12-01T17:46:03.443Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1-3qBh7C07Rd_UeUV21IgQMLE9IX4Oga5hoqo6LwGnqg",
+          "tab": "Leads",
+          "files": [
+            "src/lib/leadsSheet.server.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [
+        "https://n8n.investsmart.com.br/webhook/fce8c951-5761-4718-a4c3-433a9d4e224e"
+      ],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1-3qBh7C07Rd_UeUV21IgQMLE9IX4Oga5hoqo6LwGnqg",
+        "range": "'Leads'",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-planeja-brasil-trafego-pago": {
+      "recordId": "lp-planeja-brasil-trafego-pago",
+      "repo": "best3-mkt/planeja-brasil-04",
+      "pushedAt": "2026-08-28T20:59:40Z",
+      "scannedAt": "2026-12-01T17:46:08.700Z",
+      "spreadsheets": [],
+      "n8nWebhooks": [
+        "https://n8n.investsmart.com.br/webhook/fce8c951-5761-4718-a4c3-433a9d4e224e"
+      ],
+      "config": {
+        "type": "n8n",
+        "webhookUrl": "https://n8n.investsmart.com.br/webhook/fce8c951-5761-4718-a4c3-433a9d4e224e",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-profissao-de-elite-2": {
+      "recordId": "lp-profissao-de-elite-2",
+      "repo": "best3-mkt/profissaodeelite2",
+      "pushedAt": "2026-11-25T17:41:42Z",
+      "scannedAt": "2026-12-01T17:43:55.195Z",
+      "spreadsheets": [],
+      "n8nWebhooks": [],
+      "config": null
+    },
+    "lp-raio-x-diagnostico-patrimonial": {
+      "recordId": "lp-raio-x-diagnostico-patrimonial",
+      "repo": "best3-mkt/diagnosticopatrimonial-investsmart",
+      "pushedAt": "2026-11-25T14:57:35Z",
+      "scannedAt": "2026-12-01T17:44:35.375Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1t4vsl1ET7viJLkTg2ncG-BmGRz4PDPSCL9JXJQYgw_w",
+          "tab": "Leads",
+          "files": [
+            "src/lib/leads.functions.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [
+        "https://n8n.oticasaurelio.com.br/webhook/investsmart-lp-leads"
+      ],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1t4vsl1ET7viJLkTg2ncG-BmGRz4PDPSCL9JXJQYgw_w",
+        "range": "'Leads'",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-recruta-day-betratus": {
+      "recordId": "lp-recruta-day-betratus",
+      "repo": "best3-mkt/recrutadaybestratus",
+      "pushedAt": "2026-11-25T17:37:38Z",
+      "scannedAt": "2026-12-01T17:44:12.891Z",
+      "spreadsheets": [],
+      "n8nWebhooks": [],
+      "config": null
+    },
+    "lp-remix-of-profissao-de-elite-3": {
+      "recordId": "lp-remix-of-profissao-de-elite-3",
+      "repo": "best3-mkt/profission-elite-hub",
+      "pushedAt": "2026-11-25T17:41:09Z",
+      "scannedAt": "2026-12-01T17:43:57.665Z",
+      "spreadsheets": [],
+      "n8nWebhooks": [],
+      "config": null
+    },
+    "lp-render-facil-simulador": {
+      "recordId": "lp-render-facil-simulador",
+      "repo": "best3-mkt/render-facil-simulador",
+      "pushedAt": "2026-11-25T17:52:00Z",
+      "scannedAt": "2026-12-01T17:43:52.601Z",
+      "spreadsheets": [],
+      "n8nWebhooks": [],
+      "config": null
+    },
+    "lp-seguro-de-vida-patrimonial": {
+      "recordId": "lp-seguro-de-vida-patrimonial",
+      "repo": "best3-mkt/segurodevidapatrimonial",
+      "pushedAt": "2026-10-02T19:29:44Z",
+      "scannedAt": "2026-12-01T17:45:22.048Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "1Tdwj1gSEZB6OzOfGhYgtpyLH2iejOHIEkNcfbbJu1dY",
+          "tab": null,
+          "files": [
+            "src/lib/leads.functions.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "1Tdwj1gSEZB6OzOfGhYgtpyLH2iejOHIEkNcfbbJu1dY",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-simulador-consorcio-20262-trafego-pago": {
+      "recordId": "lp-simulador-consorcio-20262-trafego-pago",
+      "repo": "best3-mkt/pixel-perfect-render-321",
+      "pushedAt": "2026-08-03T20:40:58Z",
+      "scannedAt": "2026-12-01T17:45:52.106Z",
+      "spreadsheets": [],
+      "n8nWebhooks": [
+        "https://n8n.investsmart.com.br/webhook/lp-consorcio"
+      ],
+      "config": {
+        "type": "n8n",
+        "webhookUrl": "https://n8n.investsmart.com.br/webhook/lp-consorcio",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    },
+    "lp-smart-campus-investsmart-xp": {
+      "recordId": "lp-smart-campus-investsmart-xp",
+      "repo": "best3-mkt/smartcampus-is",
+      "pushedAt": "2026-11-05T18:10:12Z",
+      "scannedAt": "2026-12-01T17:45:06.550Z",
+      "spreadsheets": [],
+      "n8nWebhooks": [],
+      "config": null
+    },
+    "lp-smart-summit-miami-2026": {
+      "recordId": "lp-smart-summit-miami-2026",
+      "repo": "best3-mkt/ss-miami",
+      "pushedAt": "2026-11-25T14:49:54Z",
+      "scannedAt": "2026-12-01T17:44:52.906Z",
+      "spreadsheets": [],
+      "n8nWebhooks": [],
+      "config": null
+    },
+    "lp-smartsummit-miami": {
+      "recordId": "lp-smartsummit-miami",
+      "repo": "best3-mkt/smartsummit-miami",
+      "pushedAt": "2026-12-01T13:52:03Z",
+      "scannedAt": "2026-12-01T17:45:15.905Z",
+      "spreadsheets": [
+        {
+          "spreadsheetId": "103P8zzmAxRe-SIDVHlsDc6IAmBCz3TmPBB1LfWm9A5E",
+          "tab": "Leads",
+          "files": [
+            "src/lib/sponsor.functions.ts"
+          ]
+        }
+      ],
+      "n8nWebhooks": [],
+      "config": {
+        "type": "google-sheet",
+        "spreadsheetId": "103P8zzmAxRe-SIDVHlsDc6IAmBCz3TmPBB1LfWm9A5E",
+        "range": "'Leads'",
+        "auto": true,
+        "origin": "codigo-da-lp"
+      }
+    }
+  }
 }

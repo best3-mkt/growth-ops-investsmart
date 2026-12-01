@@ -25,6 +25,9 @@ import { DEFAULT_ORG, listOwnerRepos, parseLovableReadme, parseLovableFile } fro
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultRoot = path.resolve(__dirname, '..');
 export const OUTPUT = 'data/lead-sources.auto.json';
+// Versão da extração: ao mudar as regras de leitura (ex.: aba), sobe o número e as entradas em cache são relidas
+// mesmo sem push novo na LP.
+export const EXTRACTOR_VERSION = 2;
 const MAX_FILES = 45;
 const MAX_FILE_BYTES = 200_000;
 
@@ -129,13 +132,20 @@ async function gh(token, url, accept = 'application/vnd.github+json') {
     headers: { authorization: `Bearer ${token}`, accept, 'x-github-api-version': '2022-11-28', 'user-agent': 'growth-ops-lead-sources' },
   });
 }
+// 404 = arquivo realmente ausente (null). Qualquer outra falha (limite de uso, erro 5xx) lança erro, para o
+// repositório entrar em report.errors e a última leitura boa ser preservada.
+async function textOrNull(res, what) {
+  if (res.ok) return res.text();
+  if (res.status === 404) return null;
+  throw new Error(`GitHub ${res.status} ao ler ${what}`);
+}
 async function raw(token, fullName, file) {
   const res = await gh(token, `/repos/${fullName}/contents/${file.split('/').map(encodeURIComponent).join('/')}`, 'application/vnd.github.raw+json');
-  return res.ok ? res.text() : null;
+  return textOrNull(res, file);
 }
 async function readme(token, fullName) {
   const res = await gh(token, `/repos/${fullName}/readme`, 'application/vnd.github.raw+json');
-  return res.ok ? res.text() : null;
+  return textOrNull(res, 'README');
 }
 async function tree(token, fullName, branch) {
   const res = await gh(token, `/repos/${fullName}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
@@ -227,7 +237,8 @@ export async function discoverLeadSources({ token, owner = DEFAULT_ORG, rootDir 
     if (!recordId) continue;
     try {
       const cached = Object.values(prevSources).find(s => s.repo && repoName(s.repo) === repoName(repo.full_name));
-      if (cached && cached.recordId === recordId && cached.pushedAt && cached.pushedAt === repo.pushed_at) {
+      if (cached && cached.recordId === recordId && cached.pushedAt && cached.pushedAt === repo.pushed_at
+        && cached.extractor === EXTRACTOR_VERSION) {
         const { matchedBy: _m, lovableProjectId: _p, ...rest } = cached;
         sources[recordId] = {
           ...rest,
@@ -251,6 +262,7 @@ export async function discoverLeadSources({ token, owner = DEFAULT_ORG, rootDir 
         ...(matchedBy.has(repo.full_name) ? { matchedBy: matchedBy.get(repo.full_name) } : {}),
         ...(projectByRepo.has(repo.full_name) ? { lovableProjectId: projectByRepo.get(repo.full_name) } : {}),
         pushedAt: repo.pushed_at || null,
+        extractor: EXTRACTOR_VERSION,
         scannedAt: new Date().toISOString(),
         spreadsheets: found.spreadsheets,
         n8nWebhooks: found.n8nWebhooks,

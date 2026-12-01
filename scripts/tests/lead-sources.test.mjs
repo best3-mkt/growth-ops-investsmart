@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { pickFiles, extractSources, toConversionConfig, discoverLeadSources, recordsBySlug, OUTPUT } from '../discover-lead-sources.mjs';
+import { pickFiles, extractSources, toConversionConfig, discoverLeadSources, recordsBySlug, OUTPUT, EXTRACTOR_VERSION } from '../discover-lead-sources.mjs';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -223,6 +223,43 @@ test('entrada antiga sai quando o repositório foi reavaliado e não aponta mais
   assert.ok(!saved['lp-dolarizacao'], 'Growth Ops não é fonte de LP');
   assert.ok(!saved['lp-trocada'], 'repositório reavaliado sem ligação: entrada removida');
   assert.ok(saved['lp-fora-da-lista'], 'repositório não listado nesta rodada: mantém a última leitura');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('falha do GitHub (ex.: 500/limite) preserva a última fonte boa', async () => {
+  const dir = sandbox();
+  const good = { recordId: 'lp-simulador', repo: 'best3-mkt/simulador', pushedAt: 'old', extractor: EXTRACTOR_VERSION, spreadsheets: [], n8nWebhooks: ['https://n8n.investsmart.com.br/webhook/x'], config: { type: 'n8n', webhookUrl: 'https://n8n.investsmart.com.br/webhook/x', auto: true } };
+  fs.writeFileSync(path.join(dir, OUTPUT), JSON.stringify({ sources: { 'lp-simulador': good } }));
+  const api = {
+    listRepos: async () => [{ name: 'simulador', full_name: 'best3-mkt/simulador', default_branch: 'main', pushed_at: 'new' }],
+    readme: async () => { throw new Error('GitHub 500 ao ler README'); },
+    tree: async () => [],
+    raw: async () => { throw new Error('GitHub 500'); },
+  };
+  const report = await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api });
+  assert.equal(report.errors.length, 1);
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, OUTPUT), 'utf8')).sources;
+  assert.deepEqual(saved['lp-simulador'].config, good.config);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('mudança na regra de extração relê entradas em cache mesmo sem push novo', async () => {
+  const dir = sandbox();
+  fs.writeFileSync(path.join(dir, OUTPUT), JSON.stringify({ sources: { 'lp-is-day-les-gars': {
+    recordId: 'lp-is-day-les-gars', repo: 'best3-mkt/isday-lesgars', pushedAt: 'same', spreadsheets: [{ spreadsheetId: SHEET, tab: 'Errada', files: [] }], n8nWebhooks: [],
+    config: { type: 'google-sheet', spreadsheetId: SHEET, range: "'Errada'", auto: true },
+  } } }));
+  const api = {
+    listRepos: async () => [{ name: 'isday-lesgars', full_name: 'best3-mkt/isday-lesgars', default_branch: 'main', pushed_at: 'same' }],
+    readme: async () => '# x',
+    tree: async () => [{ type: 'blob', path: 'supabase/functions/submit-lead/index.ts', size: 500 }],
+    raw: async (_t, _f, file) => (file === '.lovable' ? null : EDGE),
+  };
+  const report = await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api });
+  assert.equal(report.scanned, 1);
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, OUTPUT), 'utf8')).sources;
+  assert.equal(saved['lp-is-day-les-gars'].config.range, "'Leads'");
+  assert.equal(saved['lp-is-day-les-gars'].extractor, EXTRACTOR_VERSION);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

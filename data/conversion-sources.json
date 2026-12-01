@@ -32,5 +32,12 @@
       "tokenSecret": "N8N_HEALTHCHECK_TOKEN",
       "$resposta": "{ \"lastLeadAt\": \"ISO\", \"leads24h\": 3, \"leads7d\": 30, \"leadsPrev7d\": 28, \"leads28d\": 110 } ou { \"leads\": [{ \"createdAt\": \"ISO\" }] }"
     }
+  },
+  "lp-consorciobesmartgeral": {
+    "type": "google-sheet",
+    "spreadsheetId": "17cJI_hmUDEKN3k29cdiT3RJhpMpWe9_gS2Cs1AL6GNU",
+    "range": "'Backup n8n'!A:Z",
+    "timestampColumn": "data_recebimento",
+    "$motivo": "Leads pagos caem na aba 'Backup n8n' (PAID_CAMPAIGNS vazio); a aba 'Tráfego Pago' está parada desde 10/11/2026. Definido em 01/12/2026."
   }
 }

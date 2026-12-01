@@ -143,6 +143,27 @@ test('repositório sem ID Lovable é ligado pela URL publicada, sem tomar LP já
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test('nome exato vence forma sem hífen mesmo quando o repositório parecido vem antes na lista', async () => {
+  const dir = sandbox();
+  fs.writeFileSync(path.join(dir, 'data/registros.json'), JSON.stringify([
+    { id: 'lp-vinhedo', url: 'https://is-day-atibaia-vinhedo.lovable.app' },
+  ]));
+  const repos = [
+    { name: 'isdayatibaiavinhedo', full_name: 'best3-mkt/isdayatibaiavinhedo', default_branch: 'main', pushed_at: '2026-12-02T10:00:00Z' },
+    { name: 'is-day-atibaia-vinhedo', full_name: 'best3-mkt/is-day-atibaia-vinhedo', default_branch: 'main', pushed_at: '2026-12-01T10:00:00Z' },
+  ];
+  const api = {
+    listRepos: async () => repos,
+    readme: async () => '# sem id',
+    tree: async () => [{ type: 'blob', path: 'supabase/functions/submit-lead/index.ts', size: 500 }],
+    raw: async (_t, _full, file) => (file === '.lovable' ? null : EDGE),
+  };
+  const report = await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api });
+  assert.deepEqual(report.matchedByUrl, ['best3-mkt/is-day-atibaia-vinhedo → lp-vinhedo']);
+  assert.deepEqual(report.unmatched, ['best3-mkt/isdayatibaiavinhedo']);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test('sem token não faz nada', async () => {
   const report = await discoverLeadSources({ token: '', api: { listRepos: () => { throw new Error('não deveria listar'); } } });
   assert.equal(report.enabled, false);

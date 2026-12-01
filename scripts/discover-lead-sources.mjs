@@ -114,10 +114,9 @@ export function recordsBySlug(records) {
   for (const k of dupExact) exact.delete(k);
   for (const k of dupLoose) loose.delete(k);
   return {
-    get(repoName) {
-      const name = String(repoName || '').toLowerCase();
-      return exact.get(name) || loose.get(normalizeSlug(name)) || null;
-    },
+    exact: repoName => exact.get(String(repoName || '').toLowerCase()) || null,
+    loose: repoName => loose.get(normalizeSlug(repoName)) || null,
+    get(repoName) { return this.exact(repoName) || this.loose(repoName); },
   };
 }
 
@@ -200,16 +199,20 @@ export async function discoverLeadSources({ token, owner = DEFAULT_ORG, rootDir 
   const taken = new Set(strong.values());
   const bySlug = recordsBySlug(records);
   const matchedBy = new Map();
-  for (const repo of pending) {
-    const recordId = bySlug.get(repoName(repo.full_name));
-    if (recordId && !taken.has(recordId)) {
-      strong.set(repo.full_name, recordId);
-      taken.add(recordId);
-      matchedBy.set(repo.full_name, 'url-publicada');
-    } else {
-      report.unmatched.push(repo.full_name);
+  // Nomes exatos de todos os repositórios primeiro; só depois a forma sem hífen, para que um repositório de nome
+  // parecido (mais novo na lista) não tome a LP do repositório de nome exato.
+  for (const pass of ['exact', 'loose']) {
+    for (const repo of pending) {
+      if (strong.has(repo.full_name)) continue;
+      const recordId = bySlug[pass](repoName(repo.full_name));
+      if (recordId && !taken.has(recordId)) {
+        strong.set(repo.full_name, recordId);
+        taken.add(recordId);
+        matchedBy.set(repo.full_name, 'url-publicada');
+      }
     }
   }
+  for (const repo of pending) if (!strong.has(repo.full_name)) report.unmatched.push(repo.full_name);
   report.matchedByUrl = [...matchedBy.keys()].map(full => `${full} → ${strong.get(full)}`);
 
   for (const repo of repos) {

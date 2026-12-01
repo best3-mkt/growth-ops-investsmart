@@ -122,7 +122,7 @@ test('repositório sem ID Lovable é ligado pela URL publicada, sem tomar LP já
   const dir = sandbox();
   fs.writeFileSync(path.join(dir, 'data/registros.json'), JSON.stringify([
     { id: 'lp-vinhedo', url: 'https://is-day-atibaia-vinhedo.lovable.app' },
-    { id: 'lp-simulador', url: 'https://simulador.lovable.app' },
+    { id: 'lp-simulador', url: 'https://simulador-com-outro-nome.lovable.app' },
   ]));
   const repos = [
     { name: 'is-day-atibaia-vinhedo', full_name: 'best3-mkt/is-day-atibaia-vinhedo', default_branch: 'main', pushed_at: '2026-12-01T10:00:00Z' },
@@ -161,6 +161,60 @@ test('nome exato vence forma sem hífen mesmo quando o repositório parecido vem
   const report = await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api });
   assert.deepEqual(report.matchedByUrl, ['best3-mkt/is-day-atibaia-vinhedo → lp-vinhedo']);
   assert.deepEqual(report.unmatched, ['best3-mkt/isdayatibaiavinhedo']);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('remix com README copiado: vence o repositório mais antigo; o remix vai para a própria LP pela URL', async () => {
+  const dir = sandbox();
+  const ORIG = '9d3287a5-2d04-4e65-af6c-6a15372e3b86';
+  fs.writeFileSync(path.join(dir, 'data/lovable-projects.json'), JSON.stringify([
+    { lovableProjectId: ORIG, growthOpsRecordId: 'lp-atibaia', githubRepository: '' },
+  ]));
+  fs.writeFileSync(path.join(dir, 'data/registros.json'), JSON.stringify([
+    { id: 'lp-atibaia', url: 'https://atibaia-site.lovable.app' },
+    { id: 'lp-matriz', url: 'https://isday-matriz.lovable.app' },
+  ]));
+  const repos = [
+    // listagem vem do mais novo para o mais antigo
+    { name: 'remix-sem-lp', full_name: 'best3-mkt/remix-sem-lp', default_branch: 'main', created_at: '2026-11-20T00:00:00Z', pushed_at: '2026-11-20T00:00:00Z' },
+    { name: 'isday-matriz', full_name: 'best3-mkt/isday-matriz', default_branch: 'main', created_at: '2026-11-10T00:00:00Z', pushed_at: '2026-11-10T00:00:00Z' },
+    { name: 'is-day-atibaia', full_name: 'best3-mkt/is-day-atibaia', default_branch: 'main', created_at: '2026-10-01T00:00:00Z', pushed_at: '2026-10-01T00:00:00Z' },
+    { name: 'growth-ops-investsmart', full_name: 'best3-mkt/growth-ops-investsmart', default_branch: 'main', created_at: '2026-08-01T00:00:00Z', pushed_at: '2026-12-01T00:00:00Z' },
+  ];
+  const seen = [];
+  const api = {
+    listRepos: async () => repos,
+    readme: async (_t, full) => { seen.push(full); return `https://lovable.dev/projects/${ORIG}`; },
+    tree: async () => [{ type: 'blob', path: 'supabase/functions/submit-lead/index.ts', size: 500 }],
+    raw: async (_t, _full, file) => (file === '.lovable' ? null : EDGE),
+  };
+  const report = await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api });
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, OUTPUT), 'utf8')).sources;
+  assert.equal(saved['lp-atibaia'].repo, 'best3-mkt/is-day-atibaia', 'o original (mais antigo) fica com a LP do ID');
+  assert.equal(saved['lp-matriz'].repo, 'best3-mkt/isday-matriz', 'o remix é ligado à própria LP pelo endereço');
+  assert.deepEqual(report.unmatched, ['best3-mkt/remix-sem-lp']);
+  assert.ok(!seen.includes('best3-mkt/growth-ops-investsmart'), 'o repositório do Growth Ops não é lido como LP');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('entrada antiga sai quando o repositório foi reavaliado e não aponta mais para a LP', async () => {
+  const dir = sandbox();
+  fs.writeFileSync(path.join(dir, OUTPUT), JSON.stringify({ sources: {
+    'lp-dolarizacao': { recordId: 'lp-dolarizacao', repo: 'best3-mkt/growth-ops-investsmart', pushedAt: 'x', spreadsheets: [], n8nWebhooks: [], config: null },
+    'lp-fora-da-lista': { recordId: 'lp-fora-da-lista', repo: 'best3-mkt/repo-apagado', pushedAt: 'x', spreadsheets: [], n8nWebhooks: [], config: null },
+    'lp-trocada': { recordId: 'lp-trocada', repo: 'best3-mkt/site', pushedAt: 'x', spreadsheets: [], n8nWebhooks: [], config: null },
+  } }));
+  const api = {
+    listRepos: async () => [{ name: 'site', full_name: 'best3-mkt/site', default_branch: 'main', pushed_at: 'y' }],
+    readme: async () => '# sem id',
+    tree: async () => [],
+    raw: async () => null,
+  };
+  await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api });
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, OUTPUT), 'utf8')).sources;
+  assert.ok(!saved['lp-dolarizacao'], 'Growth Ops não é fonte de LP');
+  assert.ok(!saved['lp-trocada'], 'repositório reavaliado sem ligação: entrada removida');
+  assert.ok(saved['lp-fora-da-lista'], 'repositório não listado nesta rodada: mantém a última leitura');
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

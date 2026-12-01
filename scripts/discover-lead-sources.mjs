@@ -166,53 +166,56 @@ export async function discoverLeadSources({ token, owner = DEFAULT_ORG, rootDir 
   }
 
   const sources = {};
-  const repos = (await listRepos(token, owner)).filter(repo => repo && !repo.archived && !repo.disabled && !repo.fork);
+  // O próprio repositório do Growth Ops cita IDs de projetos Lovable na documentação: não é LP.
+  const selfName = repoName(process.env.GITHUB_REPOSITORY || 'growth-ops-investsmart');
+  const repos = (await listRepos(token, owner))
+    .filter(repo => repo && !repo.archived && !repo.disabled && !repo.fork && repoName(repo.full_name) !== selfName);
 
-  // 1ª passada: ligação forte (cadastro/manifesto ou ID do projeto Lovable no README/.lovable).
+  // Ligação repositório → LP, da evidência mais forte para a mais fraca:
+  //   1. repositório anotado no cadastro/manifesto;
+  //   2. nome do repositório = subdomínio publicado da LP (exato);
+  //   3. ID do projeto no README/.lovable — num remix a Lovable copia o README do projeto original, então
+  //      vários repositórios podem apontar o mesmo ID; vence o mais antigo (o original) e os demais seguem;
+  //   4. nome sem hífens/pontos = subdomínio, só sem ambiguidade.
   const strong = new Map(); // repo.full_name → recordId
-  const pending = [];
+  const matchedBy = new Map();
+  const taken = new Set();
+  const claim = (repo, recordId, how) => {
+    if (!recordId || taken.has(recordId) || strong.has(repo.full_name)) return false;
+    strong.set(repo.full_name, recordId);
+    taken.add(recordId);
+    if (how) matchedBy.set(repo.full_name, how);
+    return true;
+  };
+
+  for (const repo of repos) claim(repo, recordByRepo.get(repoName(repo.full_name)), null);
+
+  const bySlug = recordsBySlug(records);
+  for (const repo of repos) claim(repo, bySlug.exact(repoName(repo.full_name)), 'url-publicada');
+
+  const readmeClaims = [];
   for (const repo of repos) {
+    if (strong.has(repo.full_name)) continue;
     try {
       const cached = Object.values(prevSources).find(s => s.repo && repoName(s.repo) === repoName(repo.full_name));
-      if (cached && cached.pushedAt && cached.pushedAt === repo.pushed_at && cached.matchedBy !== 'url-publicada') {
-        strong.set(repo.full_name, cached.recordId);
-        continue;
+      let projectId = cached && cached.pushedAt === repo.pushed_at ? cached.lovableProjectId || null : null;
+      if (!projectId) {
+        const info = parseLovableReadme(await readReadme(token, repo.full_name));
+        projectId = info ? info.lovableProjectId : parseLovableFile(await readRaw(token, repo.full_name, '.lovable'));
       }
-      let recordId = recordByRepo.get(repoName(repo.full_name)) || null;
-      if (!recordId) {
-        let info = parseLovableReadme(await readReadme(token, repo.full_name));
-        if (!info) {
-          const id = parseLovableFile(await readRaw(token, repo.full_name, '.lovable'));
-          if (id) info = { lovableProjectId: id };
-        }
-        if (info) recordId = recordByProject.get(info.lovableProjectId) || null;
-      }
-      if (recordId) strong.set(repo.full_name, recordId);
-      else pending.push(repo);
+      const recordId = projectId ? recordByProject.get(String(projectId).toLowerCase()) : null;
+      if (recordId) readmeClaims.push({ repo, recordId, projectId });
     } catch (error) {
       report.errors.push({ repo: repo.full_name, erro: String(error.message || error).slice(0, 200) });
     }
   }
+  const age = repo => Date.parse(repo.created_at || '') || Number.MAX_SAFE_INTEGER;
+  readmeClaims.sort((a, b) => age(a.repo) - age(b.repo));
+  const projectByRepo = new Map(readmeClaims.map(c => [c.repo.full_name, c.projectId]));
+  for (const c of readmeClaims) claim(c.repo, c.recordId, null);
 
-  // 2ª passada: repositório com o mesmo nome do subdomínio publicado da LP (ex.: repo is-day-atibaia-vinhedo ↔
-  // is-day-atibaia-vinhedo.lovable.app). Só para LPs que nenhum repositório reivindicou na 1ª passada.
-  const taken = new Set(strong.values());
-  const bySlug = recordsBySlug(records);
-  const matchedBy = new Map();
-  // Nomes exatos de todos os repositórios primeiro; só depois a forma sem hífen, para que um repositório de nome
-  // parecido (mais novo na lista) não tome a LP do repositório de nome exato.
-  for (const pass of ['exact', 'loose']) {
-    for (const repo of pending) {
-      if (strong.has(repo.full_name)) continue;
-      const recordId = bySlug[pass](repoName(repo.full_name));
-      if (recordId && !taken.has(recordId)) {
-        strong.set(repo.full_name, recordId);
-        taken.add(recordId);
-        matchedBy.set(repo.full_name, 'url-publicada');
-      }
-    }
-  }
-  for (const repo of pending) if (!strong.has(repo.full_name)) report.unmatched.push(repo.full_name);
+  for (const repo of repos) claim(repo, bySlug.loose(repoName(repo.full_name)), 'url-publicada');
+  for (const repo of repos) if (!strong.has(repo.full_name)) report.unmatched.push(repo.full_name);
   report.matchedByUrl = [...matchedBy.keys()].map(full => `${full} → ${strong.get(full)}`);
 
   for (const repo of repos) {
@@ -221,7 +224,13 @@ export async function discoverLeadSources({ token, owner = DEFAULT_ORG, rootDir 
     try {
       const cached = Object.values(prevSources).find(s => s.repo && repoName(s.repo) === repoName(repo.full_name));
       if (cached && cached.recordId === recordId && cached.pushedAt && cached.pushedAt === repo.pushed_at) {
-        sources[recordId] = { ...cached, repo: repo.full_name };
+        const { matchedBy: _m, lovableProjectId: _p, ...rest } = cached;
+        sources[recordId] = {
+          ...rest,
+          repo: repo.full_name,
+          ...(matchedBy.has(repo.full_name) ? { matchedBy: matchedBy.get(repo.full_name) } : {}),
+          ...(projectByRepo.has(repo.full_name) ? { lovableProjectId: projectByRepo.get(repo.full_name) } : {}),
+        };
         report.reused += 1;
         continue;
       }
@@ -235,7 +244,8 @@ export async function discoverLeadSources({ token, owner = DEFAULT_ORG, rootDir 
       sources[recordId] = {
         recordId,
         repo: repo.full_name,
-        ...(matchedBy.has(repo.full_name) ? { matchedBy: 'url-publicada' } : {}),
+        ...(matchedBy.has(repo.full_name) ? { matchedBy: matchedBy.get(repo.full_name) } : {}),
+        ...(projectByRepo.has(repo.full_name) ? { lovableProjectId: projectByRepo.get(repo.full_name) } : {}),
         pushedAt: repo.pushed_at || null,
         scannedAt: new Date().toISOString(),
         spreadsheets: found.spreadsheets,
@@ -246,8 +256,12 @@ export async function discoverLeadSources({ token, owner = DEFAULT_ORG, rootDir 
       report.errors.push({ repo: repo.full_name, erro: String(error.message || error).slice(0, 200) });
     }
   }
-  // Mantém o que não foi relido nesta rodada (ex.: erro pontual), sem apagar histórico.
-  for (const [id, entry] of Object.entries(prevSources)) if (!sources[id]) sources[id] = entry;
+  // Mantém o que não foi relido nesta rodada só quando o repositório não pôde ser avaliado (erro pontual ou fora
+  // da listagem). Se o repositório foi avaliado e ligado a outra LP (ou a nenhuma), a entrada antiga sai.
+  const evaluated = new Set(repos.filter(r => !report.errors.some(e => e.repo === r.full_name)).map(r => repoName(r.full_name)));
+  for (const [id, entry] of Object.entries(prevSources)) {
+    if (!sources[id] && entry.repo && !evaluated.has(repoName(entry.repo)) && repoName(entry.repo) !== selfName) sources[id] = entry;
+  }
 
   report.mapped = Object.values(sources).filter(s => s.config).length;
   const ordered = Object.fromEntries(Object.entries(sources).sort(([a], [b]) => a.localeCompare(b)));

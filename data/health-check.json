@@ -1,12 +1,13 @@
 {
   "schema": "growth-ops-health-check-v2.0",
-  "generatedAt": "2026-12-02T17:29:55.954Z",
+  "generatedAt": "2026-12-03T18:13:23.148Z",
   "mode": "dry-run-funnel",
   "run": {
-    "type": "completa"
+    "type": "parcial",
+    "checked": []
   },
-  "runUrl": "https://github.com/best3-mkt/growth-ops-investsmart/actions/runs/46932983375",
-  "googleServiceAccount": "growth-ops-leitura@growth-ops-monitor.iam.gserviceaccount.com",
+  "runUrl": "https://github.com/best3-mkt/growth-ops-investsmart/actions/runs/47171212182",
+  "googleServiceAccount": null,
   "totals": {
     "total": 64,
     "ok": 5,
@@ -80,8 +81,10 @@
         "lp-smart-carreiras",
         "lp-vasco-gigante-maracana-20-10"
       ],
-      "1949159712442429": [
-        "lp-abertura-de-filial"
+      "648474480088837": [
+        "lp-besmart",
+        "lp-investsmart-xp",
+        "lp-smartsummit-miami"
       ],
       "335022500542433": [
         "lp-besmart-recruit-day",
@@ -90,13 +93,11 @@
         "lp-planeja-brasil-samyr",
         "lp-planeja-brasil-trafego-pago"
       ],
+      "1949159712442429": [
+        "lp-abertura-de-filial"
+      ],
       "712363303725160": [
         "lp-betratus-corretores-seguro-vida"
-      ],
-      "648474480088837": [
-        "lp-besmart",
-        "lp-investsmart-xp",
-        "lp-smartsummit-miami"
       ]
     },
     "conforming": 10,

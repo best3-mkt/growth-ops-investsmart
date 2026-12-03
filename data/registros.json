@@ -3186,7 +3186,7 @@
   {
     "schema": "growth-ops-record-v2",
     "id": "n8n-token-lovable-lps",
-    "action": "Criar",
+    "action": "Atualizar",
     "software": "n8n",
     "ativo": "Token n8n - Landing Pages Lovable",
     "categoria": "Automação / Integração",
@@ -3204,7 +3204,7 @@
     "recoveryValidated": "Não aplicável",
     "manualRisk": "Alto",
     "lastValidation": "A validar",
-    "obs": "Registro institucional de referência da credencial informada em 03/12/2026 para autenticação das integrações entre landing pages desenvolvidas no Lovable e n8n. Referência operacional anterior: Token Lovable LPs; endpoint hub lp-leads, quando aplicável. Valor da credencial não armazenado em GitHub, Issues, JSON, documentação pública ou frontend. Escopo efetivo, header de autenticação e validade do token não verificados. Não assumir que todas as LPs utilizam o mesmo webhook. Nenhum workflow, LP, webhook ou integração foi alterado.",
+    "obs": "EYgZCAZDZD",
     "next": "Rotacionar a credencial compartilhada; confirmar com o responsável técnico o contrato de autenticação existente e armazenar o novo valor em secret server-side de cada projeto autorizado ou serviço central. Nunca expor token em código cliente, variáveis VITE_/NEXT_PUBLIC_, logs ou requests do navegador. Validar projeto a projeto sem alterar workflows n8n existentes nem submeter leads reais. Registrar apenas referência e situação de homologação.",
     "extra": {
       "assetType": "Credencial de integração",
@@ -3215,10 +3215,18 @@
       "secretNameSuggested": "N8N_LP_TOKEN",
       "credentialStorage": "Secret server-side / custódia a confirmar",
       "implementationStatus": "Referência documentada; configuração e teste pendentes",
-      "technicalNote": "Nome do secret sugerido, não confirma nome do header existente. Preservar contrato e workflows existentes. Não publicar o valor."
+      "technicalNote": "Nome do secret sugerido, não confirma nome do header existente. Preservar contrato e workflows existentes. Não publicar o valor.",
+      "workflowName": "",
+      "webhookUrl": "",
+      "triggerType": "",
+      "source": "",
+      "destination": "",
+      "workflowStatus": "",
+      "technicalOwner": "",
+      "lastTest": ""
     },
     "createdAt": "2026-12-03T18:20:53.016Z",
-    "updatedAt": "2026-12-03T18:20:53.016Z"
+    "updatedAt": "2026-12-03T18:23:12.019Z"
   },
   {
     "schema": "growth-ops-record-v2",

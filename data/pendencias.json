@@ -441,6 +441,15 @@
     "proximaAcao": "Validar 2FA, método de recuperação, segundo administrador, responsável técnico definitivo e inventário dos workflows ativos."
   },
   {
+    "id": "n8n-token-lovable-lps-risco-alto",
+    "recordId": "n8n-token-lovable-lps",
+    "ativo": "Token n8n - Landing Pages Lovable",
+    "software": "n8n",
+    "risco": "Alto",
+    "pendencia": "Risco Alto",
+    "proximaAcao": "Rotacionar a credencial compartilhada; confirmar com o responsável técnico o contrato de autenticação existente e armazenar o novo valor em secret server-side de cada projeto autorizado ou serviço central. Nunca expor token em código cliente, variáveis VITE_/NEXT_PUBLIC_, logs ou requests do navegador. Validar projeto a projeto sem alterar workflows n8n existentes nem submeter leads reais. Registrar apenas referência e situação de homologação."
+  },
+  {
     "id": "webhook-n8n-planeja-brasil-organico-risco-alto",
     "recordId": "webhook-n8n-planeja-brasil-organico",
     "ativo": "Webhook n8n - Planeja Brasil - Orgânico",

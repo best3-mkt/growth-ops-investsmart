@@ -1,15 +1,15 @@
 # Documentação Growth Ops InvestSmart
 
-Atualização gerada automaticamente em 03/12/2026, 18:12:44.
+Atualização gerada automaticamente em 03/12/2026, 18:20:53.
 
 ## Resumo executivo
 
 | Indicador | Total |
 |---|---:|
-| Registros ativos | 88 |
+| Registros ativos | 89 |
 | Validados | 31 |
-| A validar | 14 |
-| Risco alto/crítico | 41 |
+| A validar | 15 |
+| Risco alto/crítico | 42 |
 | Sem 2FA | 0 |
 
 ## Inventário
@@ -93,6 +93,7 @@ Atualização gerada automaticamente em 03/12/2026, 18:12:44.
 | Meta Pixel - Smart Carreiras | Meta Pixel | Tracking / Mensuração | Marketing | Validado | Baixo |
 | Pixel Padrão para Landing Pages | Meta Pixel | Tracking / Meta Pixel | Marketing | A validar | Médio |
 | n8n InvestSmart | n8n | Automação / Integração | Eduardo Amaral | A validar | Crítico |
+| Token n8n - Landing Pages Lovable | n8n | Automação / Integração | Marketing / responsável técnico n8n a confirmar | A validar | Alto |
 | Webhook n8n - Planeja Brasil - Orgânico | n8n | Webhook / Integração de Leads | Marketing | Validado | Alto |
 | Webhook n8n - Planeja Brasil - Samyr | n8n | Webhook / Integração de Leads | Marketing | Validado | Médio |
 | Webhook n8n - Planeja Brasil - Tráfego Pago | n8n | Webhook / Integração de Leads | Marketing | Validado | Alto |
@@ -158,6 +159,7 @@ Atualização gerada automaticamente em 03/12/2026, 18:12:44.
 | n8n InvestSmart | n8n | Risco Crítico | Validar 2FA, método de recuperação, segundo administrador, responsável técnico definitivo e inventário dos workflows ativos. |
 | n8n InvestSmart | n8n | Quem recebe o código a validar | Validar 2FA, método de recuperação, segundo administrador, responsável técnico definitivo e inventário dos workflows ativos. |
 | n8n InvestSmart | n8n | Recuperação de acesso não validada | Validar 2FA, método de recuperação, segundo administrador, responsável técnico definitivo e inventário dos workflows ativos. |
+| Token n8n - Landing Pages Lovable | n8n | Risco Alto | Rotacionar a credencial compartilhada; confirmar com o responsável técnico o contrato de autenticação existente e armazenar o novo valor em secret server-side de cada projeto autorizado ou serviço central. Nunca expor token em código cliente, variáveis VITE_/NEXT_PUBLIC_, logs ou requests do navegador. Validar projeto a projeto sem alterar workflows n8n existentes nem submeter leads reais. Registrar apenas referência e situação de homologação. |
 | Webhook n8n - Planeja Brasil - Orgânico | n8n | Risco Alto | Validar no n8n se os leads com source UC_QZ91TG estão chegando corretamente e confirmar o destino final do fluxo. Avaliar fallback, retry e proteção anti-spam. |
 | Webhook n8n - Planeja Brasil - Tráfego Pago | n8n | Risco Alto | Validar no n8n o destino final dos leads com source 201 e avaliar proteção contra spam, retry, fallback e persistência em caso de falha. |
 | Claude | Outro | Risco Alto | Remover a autenticação por SMS vinculada ao telefone de Eduardo Alves.  Transferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.  Validar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração. |

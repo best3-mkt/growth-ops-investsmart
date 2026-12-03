@@ -1,5 +1,18 @@
 [
   {
+    "id": "audit-1796322053016-91ac5a19c834a",
+    "date": "2026-12-03T18:20:53.016Z",
+    "issueNumber": 121,
+    "action": "Criar",
+    "recordId": "n8n-token-lovable-lps",
+    "software": "n8n",
+    "ativo": "Token n8n - Landing Pages Lovable",
+    "statusBefore": null,
+    "statusAfter": "A validar",
+    "actor": "best3-mkt",
+    "source": "github-issue"
+  },
+  {
     "id": "audit-1796321564024-29d184833057f",
     "date": "2026-12-03T18:12:44.024Z",
     "issueNumber": 120,

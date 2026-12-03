@@ -1,6 +1,6 @@
 # Pendências — Growth Ops InvestSmart
 
-Atualizado automaticamente em 03/12/2026, 18:12:44.
+Atualizado automaticamente em 03/12/2026, 18:20:53.
 
 | Ativo | Software | Risco | Pendência | Próxima ação |
 |---|---|---|---|---|
@@ -53,6 +53,7 @@ Atualizado automaticamente em 03/12/2026, 18:12:44.
 | n8n InvestSmart | n8n | Crítico | Risco Crítico | Validar 2FA, método de recuperação, segundo administrador, responsável técnico definitivo e inventário dos workflows ativos. |
 | n8n InvestSmart | n8n | Crítico | Quem recebe o código a validar | Validar 2FA, método de recuperação, segundo administrador, responsável técnico definitivo e inventário dos workflows ativos. |
 | n8n InvestSmart | n8n | Médio | Recuperação de acesso não validada | Validar 2FA, método de recuperação, segundo administrador, responsável técnico definitivo e inventário dos workflows ativos. |
+| Token n8n - Landing Pages Lovable | n8n | Alto | Risco Alto | Rotacionar a credencial compartilhada; confirmar com o responsável técnico o contrato de autenticação existente e armazenar o novo valor em secret server-side de cada projeto autorizado ou serviço central. Nunca expor token em código cliente, variáveis VITE_/NEXT_PUBLIC_, logs ou requests do navegador. Validar projeto a projeto sem alterar workflows n8n existentes nem submeter leads reais. Registrar apenas referência e situação de homologação. |
 | Webhook n8n - Planeja Brasil - Orgânico | n8n | Alto | Risco Alto | Validar no n8n se os leads com source UC_QZ91TG estão chegando corretamente e confirmar o destino final do fluxo. Avaliar fallback, retry e proteção anti-spam. |
 | Webhook n8n - Planeja Brasil - Tráfego Pago | n8n | Alto | Risco Alto | Validar no n8n o destino final dos leads com source 201 e avaliar proteção contra spam, retry, fallback e persistência em caso de falha. |
 | Claude | Outro | Alto | Risco Alto | Remover a autenticação por SMS vinculada ao telefone de Eduardo Alves.  Transferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.  Validar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração. |

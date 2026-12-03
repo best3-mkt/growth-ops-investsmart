@@ -1,12 +1,12 @@
 {
   "schema": "growth-ops-health-check-v2.0",
-  "generatedAt": "2026-12-03T18:13:23.148Z",
+  "generatedAt": "2026-12-03T18:22:34.513Z",
   "mode": "dry-run-funnel",
   "run": {
     "type": "parcial",
     "checked": []
   },
-  "runUrl": "https://github.com/best3-mkt/growth-ops-investsmart/actions/runs/47171212182",
+  "runUrl": "https://github.com/best3-mkt/growth-ops-investsmart/actions/runs/47172788410",
   "googleServiceAccount": null,
   "totals": {
     "total": 64,

@@ -1,5 +1,18 @@
 [
   {
+    "id": "audit-1796321564024-29d184833057f",
+    "date": "2026-12-03T18:12:44.024Z",
+    "issueNumber": 120,
+    "action": "Criar",
+    "recordId": "hostinger-melhor-investimento",
+    "software": "Hostinger",
+    "ativo": "Hostinger - Melhor Investimento",
+    "statusBefore": null,
+    "statusAfter": "A validar",
+    "actor": "best3-mkt",
+    "source": "github-issue"
+  },
+  {
     "id": "audit-1795808037124-358c1542e595a",
     "date": "2026-11-27T19:33:57.124Z",
     "issueNumber": 110,

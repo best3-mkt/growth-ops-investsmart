@@ -1,5 +1,10 @@
 ﻿"ativo";"software";"risco";"pendencia";"proxima_acao"
 "Gmail - Gestão BankRio";"Gmail";"Crítico";"Risco Crítico";"Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial."
+"Gmail - Gestão BankRio";"Gmail";"Crítico";"Quem recebe o código a validar";"Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial."
+"Gmail - Gestão BankRio";"Gmail";"Médio";"Recuperação de acesso não validada";"Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial."
+"Hostinger - Melhor Investimento";"Hostinger";"Alto";"Risco Alto";"Validar acesso, plano, 2FA, recuperação, responsáveis e custódia segura da credencial. Rotacionar a senha compartilhada e armazená-la em cofre corporativo com acesso restrito."
+"Hostinger - Melhor Investimento";"Hostinger";"Crítico";"Quem recebe o código a validar";"Validar acesso, plano, 2FA, recuperação, responsáveis e custódia segura da credencial. Rotacionar a senha compartilhada e armazená-la em cofre corporativo com acesso restrito."
+"Hostinger - Melhor Investimento";"Hostinger";"Médio";"Recuperação de acesso não validada";"Validar acesso, plano, 2FA, recuperação, responsáveis e custódia segura da credencial. Rotacionar a senha compartilhada e armazená-la em cofre corporativo com acesso restrito."
 "LP - Abra sua Filial";"Landing Page";"Alto";"Risco Alto";"Realizar teste real de lead na LP Abra sua Filial e confirmar se o cadastro aparece na planilha Google Sheets informada.
 
 Validar qual camada faz o envio para a planilha: formulário direto, Google Apps Script, webhook, n8n, worker, backend, conector externo ou outro fluxo.
@@ -186,7 +191,25 @@ Pendências operacionais: validar dono da planilha, destino final do lead, respo
 "LP - Smart Campus - InvestSmart XP";"Landing Page";"Alto";"Risco Alto";"Condicionar mensagem de sucesso à resposta HTTP 200 real; tratar erros visualmente; capturar e persistir UTMs, gclid, fbclid e pageUrl; instalar GTM, GA4 e Meta Pixel com conversão pós-sucesso; criar fallback de persistência; adicionar honeypot e rate limiting; restringir CORS; inserir Política de Privacidade e Compliance oficiais; definir domínio customizado/publicação e realizar teste real de ponta a ponta antes de liberar tráfego pago."
 "LP - Smart Conecta: Renda Extra Fácil";"Landing Page";"Crítico";"Risco Crítico";"A VALIDAR: validar código/preview e operação em produção sem submeter dados reais."
 "Linktree - InvestSmart";"Linktree";"Alto";"Risco Alto";"Rotacionar a senha compartilhada, salvar a nova credencial em gerenciador corporativo de senhas, registrar somente referência segura à custódia, validar acesso e habilitar 2FA se disponível; confirmar responsáveis e recuperação."
+"Linktree - InvestSmart";"Linktree";"Crítico";"Quem recebe o código a validar";"Rotacionar a senha compartilhada, salvar a nova credencial em gerenciador corporativo de senhas, registrar somente referência segura à custódia, validar acesso e habilitar 2FA se disponível; confirmar responsáveis e recuperação."
+"Linktree - InvestSmart";"Linktree";"Médio";"Recuperação de acesso não validada";"Rotacionar a senha compartilhada, salvar a nova credencial em gerenciador corporativo de senhas, registrar somente referência segura à custódia, validar acesso e habilitar 2FA se disponível; confirmar responsáveis e recuperação."
+"Lovable";"Lovable";"Crítico";"Risco Crítico";"A validar"
+"Lovable";"Lovable";"Crítico";"Quem recebe o código a validar";"A validar"
+"Make";"Make";"Crítico";"Risco Crítico";"A validar"
+"Make";"Make";"Crítico";"Quem recebe o código a validar";"A validar"
+"Make";"Make";"Alto";"Sem segundo administrador";"A validar"
+"Meta Pixel - Smart Carreiras";"Meta Pixel";"Crítico";"Quem recebe o código a validar";"Adicionar o disparo do evento Meta Lead ou CompleteRegistration após o envio bem-sucedido do formulário, antes do redirecionamento para WhatsApp.
+
+Validar no Meta Pixel Helper e no Gerenciador de Eventos da Meta se o Pixel 328736425190714 carrega corretamente no domínio https://smartcarreiras.com.br/.
+
+Confirmar se o evento PageView está ativo e testar o disparo do evento Lead após submissão do formulário.
+
+Avaliar implementação futura via GTM e GA4 para melhorar governança de tracking.
+
+Após validação do evento de conversão, atualizar o status do registro para Validado."
 "n8n InvestSmart";"n8n";"Crítico";"Risco Crítico";"Validar 2FA, método de recuperação, segundo administrador, responsável técnico definitivo e inventário dos workflows ativos."
+"n8n InvestSmart";"n8n";"Crítico";"Quem recebe o código a validar";"Validar 2FA, método de recuperação, segundo administrador, responsável técnico definitivo e inventário dos workflows ativos."
+"n8n InvestSmart";"n8n";"Médio";"Recuperação de acesso não validada";"Validar 2FA, método de recuperação, segundo administrador, responsável técnico definitivo e inventário dos workflows ativos."
 "Webhook n8n - Planeja Brasil - Orgânico";"n8n";"Alto";"Risco Alto";"Validar no n8n se os leads com source UC_QZ91TG estão chegando corretamente e confirmar o destino final do fluxo. Avaliar fallback, retry e proteção anti-spam."
 "Webhook n8n - Planeja Brasil - Tráfego Pago";"n8n";"Alto";"Risco Alto";"Validar no n8n o destino final dos leads com source 201 e avaliar proteção contra spam, retry, fallback e persistência em caso de falha."
 "Claude";"Outro";"Alto";"Risco Alto";"Remover a autenticação por SMS vinculada ao telefone de Eduardo Alves.
@@ -194,4 +217,12 @@ Pendências operacionais: validar dono da planilha, destino final do lead, respo
 Transferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.
 
 Validar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração."
+"Claude";"Outro";"Médio";"Recuperação de acesso não validada";"Remover a autenticação por SMS vinculada ao telefone de Eduardo Alves.
+
+Transferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.
+
+Validar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração."
 "Senhas";"Outro";"Crítico";"Risco Crítico";"A validar"
+"Senhas";"Outro";"Crítico";"Quem recebe o código a validar";"A validar"
+"Senhas";"Outro";"Médio";"Recuperação de acesso não validada";"A validar"
+"Página de obrigado universal investSmart";"RD STATION";"Crítico";"Quem recebe o código a validar";"A validar"

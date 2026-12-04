@@ -741,5 +741,16 @@
     "lastSeenCommit": "f05ef99e48f62cd28acf274efd03d0c21483c924",
     "lastSync": "2026-11-30T20:08:07.674Z",
     "active": true
+  },
+  {
+    "lovableProjectId": "b57b63dd-f2c0-407e-b935-0f0b77097b8a",
+    "nome": "Felipe Marcatti",
+    "githubRepository": "best3-mkt/felipe-marcatti",
+    "growthOpsRecordId": "lp-felipe-marcatti",
+    "publicUrl": "https://felipe-marcatti.lovable.app",
+    "status": "A validar",
+    "lastSeenCommit": null,
+    "lastSync": "2026-12-04T17:04:20.750Z",
+    "active": true
   }
 ]

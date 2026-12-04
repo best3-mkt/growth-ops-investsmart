@@ -1,6 +1,6 @@
 # Landing Pages e Identificadores — Growth Ops InvestSmart
 
-Atualizado automaticamente em 03/12/2026, 18:23:12.
+Atualizado automaticamente em 04/12/2026, 17:04:20.
 
 | Ativo | Identificador | Domínio público | URL Lovable/Deploy | Webhook | Destino do lead | Status |
 |---|---|---|---|---|---|---|
@@ -20,6 +20,7 @@ Atualizado automaticamente em 03/12/2026, 18:23:12.
 | LP - consorcio-inteligente-simulador-85 |  | https://consorcio-inteligente-simulador-85.lovable.app |  |  |  | Ativo (Supabase + RD) |
 | LP - Consorciobesmartgeral |  | https://consorciobesmartgeral.lovable.app |  |  |  | Validado |
 | LP - Elite Path Finder |  |  |  |  |  | Mock confirmado / Perda de leads |
+| LP - Felipe Marcatti |  | https://felipe-marcatti.lovable.app |  |  |  | A validar |
 | LP - Fla Nação - Maracanã 22-10 | lp-fla-nacao-maracana-22-10 | https://fla-nacao-maracana.lovable.app | https://id-preview--f0a8ed60-bf21-4d18-babe-b72b5c97f864.lovable.app | NÃO LOCALIZADO | Bitrix24 CRM (inline/1321/tvz37x) | Ativa com pendência de tracking |
 | LP - Flamengo - Samyr |  | https://maracana-flamengo.lovable.app | https://maracana-flamengo.lovable.app |  | Bitrix24 + Google Sheets | Validado |
 | LP - Flu Guerreiro - Maracanã 14-10 | 1323/3yyn9o | https://flu-guerreiro-maracana.lovable.app | https://id-preview--bb21878b-cfd3-4d42-a6ce-550e274e4038.lovable.app | /api/public/bitrix-lead | Bitrix24 CRM | Ativa com pendência de tracking |
@@ -68,4 +69,3 @@ Atualizado automaticamente em 03/12/2026, 18:23:12.
 | LP - smartcarreiras-samyr |  | https://convite.smartcarreiras.com.br/ | https://smart-carreiras-samyr.lovable.app | Endpoint HubSpot Forms API v3: https://api.hsforms.com/submissions/v3/integration/submit/21347715/b713217b-****-****-****-************ |  | Ativo (HubSpot API) |
 | LP - smartsummit-miami |  | https://smartsummit-miami.lovable.app |  |  |  | Ativo (DB + Sheets) |
 | LP - Vasco Gigante - Maracanã 20-10 |  | https://maracana-vasco.lovable.app |  |  |  | Ativo (Bitrix + Sheets) |
-| Página de obrigado universal investSmart |  | https://materiais.investsmartxp.com.br/obrigado-is |  |  |  | Validado |

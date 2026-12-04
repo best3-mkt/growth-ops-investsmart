@@ -1,31 +1,34 @@
 {
   "schema": "growth-ops-health-check-v2.0",
-  "generatedAt": "2026-12-04T11:07:11.534Z",
+  "generatedAt": "2026-12-04T17:06:42.614Z",
   "mode": "dry-run-funnel",
   "run": {
-    "type": "completa"
+    "type": "parcial",
+    "checked": [
+      "lp-felipe-marcatti"
+    ]
   },
-  "runUrl": "https://github.com/best3-mkt/growth-ops-investsmart/actions/runs/47320944720",
-  "googleServiceAccount": "growth-ops-leitura@growth-ops-monitor.iam.gserviceaccount.com",
+  "runUrl": "https://github.com/best3-mkt/growth-ops-investsmart/actions/runs/47383153971",
+  "googleServiceAccount": null,
   "totals": {
-    "total": 64,
+    "total": 65,
     "ok": 5,
-    "attention": 30,
+    "attention": 31,
     "critical": 27,
     "notTestable": 2,
-    "online": 62,
+    "online": 63,
     "sendingLeads": 33,
     "notSendingLeads": 6,
     "conversionMonitored": 28,
     "converting": 7,
     "conversionStopped": 0,
     "noConversion": 21,
-    "conversionNotDemonstrable": 34,
+    "conversionNotDemonstrable": 35,
     "leads24h": 182,
     "leads7d": 1262
   },
   "summary": {
-    "rules": "5 OK, 30 em atenção, 27 críticas e 2 não testáveis.\n• Flamengo - Samyr: Zero conversões entre 01/12/2026, 08:01 e 04/12/2026, 08:01 (data atual). Último lead: 02/09/2026, 12:02, há 92 dia(s). Fonte: Planilha Google de leads.\n• Fluminense - Samyr: Zero conversões entre 01/12/2026, 08:01 e 04/12/2026, 08:01 (data atual). Último lead: 02/09/2026, 12:48, há 92 dia(s). Fonte: Planilha Google de leads.\n• Maracanã Glow Experience: Zero conversões entre 01/12/2026, 08:02 e 04/12/2026, 08:02 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.\n• Maracanã Magic Landing: Zero conversões entre 01/12/2026, 08:02 e 04/12/2026, 08:02 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.\n• Remix of Profissao de Elite - 3: Formulário falso: mostra confirmação ao visitante, mas os dados não saem da página (só telemetria: profission-elite-hub.lovable.app/__l5e/trackevents, www.youtube.com/youtubei/v1/player). Leads estão sendo perdidos.",
+    "rules": "5 OK, 31 em atenção, 27 críticas e 2 não testáveis.\n• Flamengo - Samyr: Zero conversões entre 01/12/2026, 08:01 e 04/12/2026, 08:01 (data atual). Último lead: 02/09/2026, 12:02, há 92 dia(s). Fonte: Planilha Google de leads.\n• Fluminense - Samyr: Zero conversões entre 01/12/2026, 08:01 e 04/12/2026, 08:01 (data atual). Último lead: 02/09/2026, 12:48, há 92 dia(s). Fonte: Planilha Google de leads.\n• Maracanã Glow Experience: Zero conversões entre 01/12/2026, 08:02 e 04/12/2026, 08:02 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.\n• Maracanã Magic Landing: Zero conversões entre 01/12/2026, 08:02 e 04/12/2026, 08:02 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.\n• Remix of Profissao de Elite - 3: Formulário falso: mostra confirmação ao visitante, mas os dados não saem da página (só telemetria: profission-elite-hub.lovable.app/__l5e/trackevents, www.youtube.com/youtubei/v1/player). Leads estão sendo perdidos.",
     "ai": null
   },
   "classificationPolicy": {
@@ -80,6 +83,11 @@
         "lp-smart-carreiras",
         "lp-vasco-gigante-maracana-20-10"
       ],
+      "648474480088837": [
+        "lp-besmart",
+        "lp-investsmart-xp",
+        "lp-smartsummit-miami"
+      ],
       "1949159712442429": [
         "lp-abertura-de-filial"
       ],
@@ -92,15 +100,10 @@
       ],
       "712363303725160": [
         "lp-betratus-corretores-seguro-vida"
-      ],
-      "648474480088837": [
-        "lp-besmart",
-        "lp-investsmart-xp",
-        "lp-smartsummit-miami"
       ]
     },
     "conforming": 9,
-    "nonConforming": 53
+    "nonConforming": 54
   },
   "items": [
     {
@@ -10063,6 +10066,128 @@
       ],
       "previousVerdict": "Atenção",
       "verdictSince": "2026-11-25T19:30:14.499Z"
+    },
+    {
+      "id": "lp-felipe-marcatti",
+      "ativo": "LP - Felipe Marcatti",
+      "url": "https://felipe-marcatti.lovable.app",
+      "checkedAt": "2026-12-04T17:06:26.643Z",
+      "page": {
+        "online": true,
+        "httpStatus": 200,
+        "finalUrl": "https://felipe-marcatti.lovable.app/",
+        "rendered": true,
+        "title": "Fale com Felipe Marcatti | Assessoria de Investimentos InvestSmart",
+        "loadMs": 2385,
+        "lcpMs": null,
+        "jsErrors": [],
+        "failedResources": 0,
+        "textLength": 1499,
+        "looksLike404": false
+      },
+      "form": {
+        "detected": true,
+        "provider": "Formulário HTML/React"
+      },
+      "funnel": {
+        "status": "Inconclusivo (envio não concluído)",
+        "destinations": [],
+        "requests": [],
+        "whatsapp": false,
+        "successMessage": false,
+        "clicks": [
+          "CONTINUAR",
+          "QUERO FALAR COM O FELIPE"
+        ],
+        "fieldsFilled": 10,
+        "endpointProbes": [],
+        "backgroundRequests": [
+          "felipe-marcatti.lovable.app/__l5e/trackevents"
+        ],
+        "successShown": false
+      },
+      "tracking": {
+        "tags": [],
+        "pixels": [],
+        "pageEvents": [],
+        "submitEvents": [],
+        "meta": {
+          "hits": [],
+          "pixelIds": [],
+          "coreSetup": []
+        },
+        "urlTrail": [
+          {
+            "phase": "load",
+            "url": "https://felipe-marcatti.lovable.app"
+          },
+          {
+            "phase": "load",
+            "url": "https://felipe-marcatti.lovable.app"
+          }
+        ],
+        "consent": {
+          "bannerDetected": false,
+          "accepted": false,
+          "pixelBeforeConsent": false,
+          "label": null
+        },
+        "thankYouProbe": null,
+        "conformity": {
+          "status": "Não conforme (1)",
+          "policyVersion": "1.0",
+          "checks": [
+            {
+              "id": "pixel_presente",
+              "label": "Meta Pixel instalado",
+              "result": "falha",
+              "detail": "Nenhum Meta Pixel carregou (nem após aceitar cookies). Se a LP recebe anúncios Meta, ela não pontua."
+            },
+            {
+              "id": "pixel_cadastro",
+              "label": "Pixel igual ao cadastro",
+              "result": "n/a",
+              "detail": "Sem Pixel para comparar."
+            },
+            {
+              "id": "lead_padrao",
+              "label": "Lead padrão no envio",
+              "result": "n/a",
+              "detail": "Envio simulado não concluído; validar manualmente."
+            }
+          ]
+        },
+        "fbq": false,
+        "gtag": false
+      },
+      "conversion": {
+        "status": "Não monitorada",
+        "severity": "neutral",
+        "reason": "O código da LP não grava em planilha Google nem em webhook n8n (ex.: banco, CRM ou e-mail); configurar a fonte em data/conversion-sources.json."
+      },
+      "destinationDocumented": false,
+      "online": true,
+      "httpStatus": 200,
+      "formDetected": true,
+      "formProvider": "Formulário HTML/React",
+      "conversionTest": "Inconclusivo (envio não concluído)",
+      "technicalStatus": "Atenção",
+      "note": "O robô não conseguiu concluir o envio (envio não concluído); nenhum dado saiu da página nem houve confirmação. Validar manualmente.",
+      "verdict": "Atenção",
+      "severity": "attention",
+      "score": 85,
+      "reasons": [
+        {
+          "severity": "attention",
+          "text": "O robô não conseguiu concluir o envio (envio não concluído); nenhum dado saiu da página nem houve confirmação. Validar manualmente."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Nenhum Meta Pixel carregou (nem após aceitar cookies). Se a LP recebe anúncios Meta, ela não pontua."
+        }
+      ],
+      "previousVerdict": null,
+      "verdictSince": "2026-12-04T17:06:42.614Z"
     },
     {
       "id": "lp-calculadora-cdb-poupanca",

@@ -159,7 +159,22 @@ export async function discover({ token, org = DEFAULT_ORG, since = DEFAULT_SINCE
         if (id) info = { lovableProjectId: id, nome: null, publicUrl: null };
       }
       if (!info) { report.skipped.push({ repo: repo.full_name, motivo: 'não é projeto Lovable' }); continue; }
-      if (knownIds.has(info.lovableProjectId)) { report.skipped.push({ repo: repo.full_name, motivo: 'projeto já cadastrado' }); continue; }
+      if (knownIds.has(info.lovableProjectId)) {
+        // Num remix a Lovable copia o README do projeto original: o ID "já cadastrado" é do original, não deste
+        // repositório. Não dá para cadastrar sem o ID real, mas o caso precisa aparecer no resumo.
+        const owner = (manifest || []).find(m => String(m.lovableProjectId || '').toLowerCase() === info.lovableProjectId) || {};
+        const name = String(repo.name || '').toLowerCase();
+        const ownerRepo = String(owner.githubRepository || '').toLowerCase().split('/').pop();
+        const ownerSub = (String(owner.publicUrl || '').toLowerCase().match(/^https?:\/\/([a-z0-9-]+)\./) || [])[1] || '';
+        const remix = (ownerRepo && ownerRepo !== name) || (ownerSub && ownerSub !== name);
+        report.skipped.push({
+          repo: repo.full_name,
+          motivo: remix ? 'possível remix: README copiado de outro projeto' : 'projeto já cadastrado',
+          lovableProjectId: info.lovableProjectId,
+          ...(remix ? { original: owner.growthOpsRecordId || null } : {}),
+        });
+        continue;
+      }
 
       const payload = {
         lovableProjectId: info.lovableProjectId,
@@ -185,6 +200,11 @@ function summary(report) {
   const lines = ['### Descoberta de LPs Lovable', `- Cadastradas agora: ${report.created.length}`];
   for (const c of report.created) lines.push(`  - ${c.recordId} ← ${c.repo}`);
   lines.push(`- Ignoradas: ${report.skipped.length}`);
+  const remixes = report.skipped.filter(sk => /remix/.test(sk.motivo));
+  if (remixes.length) {
+    lines.push(`- **Possíveis remixes sem cadastro (README com o ID de outro projeto — cadastrar com o ID real da Lovable):** ${remixes.length}`);
+    for (const r of remixes) lines.push(`  - ${r.repo} · README aponta ${r.original || r.lovableProjectId}`);
+  }
   if (report.errors.length) { lines.push(`- Erros: ${report.errors.length}`); for (const e of report.errors) lines.push(`  - ${e.repo}: ${e.erro}`); }
   if (report.older.length) {
     const since = process.env.DISCOVERY_SINCE || DEFAULT_SINCE;

@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { pickFiles, extractSources, toConversionConfig, discoverLeadSources, recordsBySlug, OUTPUT } from '../discover-lead-sources.mjs';
+import { pickFiles, extractSources, toConversionConfig, discoverLeadSources, recordsBySlug, OUTPUT, EXTRACTOR_VERSION } from '../discover-lead-sources.mjs';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -100,6 +100,14 @@ test('aba declarada em constante (SHEET_NAME) também é reconhecida', () => {
   assert.equal(toConversionConfig(found).range, "'Página1'");
 });
 
+test('aba de exemplo em comentário não vence a constante usada no código', () => {
+  const text = `const SPREADSHEET_ID = "${SHEET2}";\nconst SHEET_NAME = "Organico";\n/** Extrai a linha de um range como "Leads!A123:AH123". */\n// ex.: "Outra!A:B"\nconst url = \`\${GW}/spreadsheets/\${SPREADSHEET_ID}/values/\${SHEET_NAME}!A:AH:append\`;`;
+  const found = extractSources([{ path: 'src/lib/lead.server.ts', text }]);
+  assert.equal(found.spreadsheets[0].tab, 'Organico');
+  const url = extractSources([{ path: 'x.ts', text: `const u = "https://docs.google.com/spreadsheets/d/${SHEET2}/edit"; const r = "Leads!A2:Y";` }]);
+  assert.equal(url.spreadsheets[0].tab, 'Leads', 'URL com // não é tratada como comentário');
+});
+
 test('liga pelo subdomínio publicado: nome exato primeiro, sem hífen só quando não há ambiguidade', () => {
   const map = recordsBySlug([
     { id: 'lp-is-day-atibaia', url: 'https://is-day-atibaia.lovable.app' },
@@ -122,7 +130,7 @@ test('repositório sem ID Lovable é ligado pela URL publicada, sem tomar LP já
   const dir = sandbox();
   fs.writeFileSync(path.join(dir, 'data/registros.json'), JSON.stringify([
     { id: 'lp-vinhedo', url: 'https://is-day-atibaia-vinhedo.lovable.app' },
-    { id: 'lp-simulador', url: 'https://simulador.lovable.app' },
+    { id: 'lp-simulador', url: 'https://simulador-com-outro-nome.lovable.app' },
   ]));
   const repos = [
     { name: 'is-day-atibaia-vinhedo', full_name: 'best3-mkt/is-day-atibaia-vinhedo', default_branch: 'main', pushed_at: '2026-12-01T10:00:00Z' },
@@ -161,6 +169,97 @@ test('nome exato vence forma sem hífen mesmo quando o repositório parecido vem
   const report = await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api });
   assert.deepEqual(report.matchedByUrl, ['best3-mkt/is-day-atibaia-vinhedo → lp-vinhedo']);
   assert.deepEqual(report.unmatched, ['best3-mkt/isdayatibaiavinhedo']);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('remix com README copiado: vence o repositório mais antigo; o remix vai para a própria LP pela URL', async () => {
+  const dir = sandbox();
+  const ORIG = '9d3287a5-2d04-4e65-af6c-6a15372e3b86';
+  fs.writeFileSync(path.join(dir, 'data/lovable-projects.json'), JSON.stringify([
+    { lovableProjectId: ORIG, growthOpsRecordId: 'lp-atibaia', githubRepository: '' },
+  ]));
+  fs.writeFileSync(path.join(dir, 'data/registros.json'), JSON.stringify([
+    { id: 'lp-atibaia', url: 'https://atibaia-site.lovable.app' },
+    { id: 'lp-matriz', url: 'https://isday-matriz.lovable.app' },
+  ]));
+  const repos = [
+    // listagem vem do mais novo para o mais antigo
+    { name: 'remix-sem-lp', full_name: 'best3-mkt/remix-sem-lp', default_branch: 'main', created_at: '2026-11-20T00:00:00Z', pushed_at: '2026-11-20T00:00:00Z' },
+    { name: 'isday-matriz', full_name: 'best3-mkt/isday-matriz', default_branch: 'main', created_at: '2026-11-10T00:00:00Z', pushed_at: '2026-11-10T00:00:00Z' },
+    { name: 'is-day-atibaia', full_name: 'best3-mkt/is-day-atibaia', default_branch: 'main', created_at: '2026-10-01T00:00:00Z', pushed_at: '2026-10-01T00:00:00Z' },
+    { name: 'growth-ops-investsmart', full_name: 'best3-mkt/growth-ops-investsmart', default_branch: 'main', created_at: '2026-08-01T00:00:00Z', pushed_at: '2026-12-01T00:00:00Z' },
+  ];
+  const seen = [];
+  const api = {
+    listRepos: async () => repos,
+    readme: async (_t, full) => { seen.push(full); return `https://lovable.dev/projects/${ORIG}`; },
+    tree: async () => [{ type: 'blob', path: 'supabase/functions/submit-lead/index.ts', size: 500 }],
+    raw: async (_t, _full, file) => (file === '.lovable' ? null : EDGE),
+  };
+  const report = await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api });
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, OUTPUT), 'utf8')).sources;
+  assert.equal(saved['lp-atibaia'].repo, 'best3-mkt/is-day-atibaia', 'o original (mais antigo) fica com a LP do ID');
+  assert.equal(saved['lp-matriz'].repo, 'best3-mkt/isday-matriz', 'o remix é ligado à própria LP pelo endereço');
+  assert.deepEqual(report.unmatched, ['best3-mkt/remix-sem-lp']);
+  assert.ok(!seen.includes('best3-mkt/growth-ops-investsmart'), 'o repositório do Growth Ops não é lido como LP');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('entrada antiga sai quando o repositório foi reavaliado e não aponta mais para a LP', async () => {
+  const dir = sandbox();
+  fs.writeFileSync(path.join(dir, OUTPUT), JSON.stringify({ sources: {
+    'lp-dolarizacao': { recordId: 'lp-dolarizacao', repo: 'best3-mkt/growth-ops-investsmart', pushedAt: 'x', spreadsheets: [], n8nWebhooks: [], config: null },
+    'lp-fora-da-lista': { recordId: 'lp-fora-da-lista', repo: 'best3-mkt/repo-apagado', pushedAt: 'x', spreadsheets: [], n8nWebhooks: [], config: null },
+    'lp-trocada': { recordId: 'lp-trocada', repo: 'best3-mkt/site', pushedAt: 'x', spreadsheets: [], n8nWebhooks: [], config: null },
+  } }));
+  const api = {
+    listRepos: async () => [{ name: 'site', full_name: 'best3-mkt/site', default_branch: 'main', pushed_at: 'y' }],
+    readme: async () => '# sem id',
+    tree: async () => [],
+    raw: async () => null,
+  };
+  await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api });
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, OUTPUT), 'utf8')).sources;
+  assert.ok(!saved['lp-dolarizacao'], 'Growth Ops não é fonte de LP');
+  assert.ok(!saved['lp-trocada'], 'repositório reavaliado sem ligação: entrada removida');
+  assert.ok(saved['lp-fora-da-lista'], 'repositório não listado nesta rodada: mantém a última leitura');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('falha do GitHub (ex.: 500/limite) preserva a última fonte boa', async () => {
+  const dir = sandbox();
+  const good = { recordId: 'lp-simulador', repo: 'best3-mkt/simulador', pushedAt: 'old', extractor: EXTRACTOR_VERSION, spreadsheets: [], n8nWebhooks: ['https://n8n.investsmart.com.br/webhook/x'], config: { type: 'n8n', webhookUrl: 'https://n8n.investsmart.com.br/webhook/x', auto: true } };
+  fs.writeFileSync(path.join(dir, OUTPUT), JSON.stringify({ sources: { 'lp-simulador': good } }));
+  const api = {
+    listRepos: async () => [{ name: 'simulador', full_name: 'best3-mkt/simulador', default_branch: 'main', pushed_at: 'new' }],
+    readme: async () => { throw new Error('GitHub 500 ao ler README'); },
+    tree: async () => [],
+    raw: async () => { throw new Error('GitHub 500'); },
+  };
+  const report = await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api });
+  assert.equal(report.errors.length, 1);
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, OUTPUT), 'utf8')).sources;
+  assert.deepEqual(saved['lp-simulador'].config, good.config);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('mudança na regra de extração relê entradas em cache mesmo sem push novo', async () => {
+  const dir = sandbox();
+  fs.writeFileSync(path.join(dir, OUTPUT), JSON.stringify({ sources: { 'lp-is-day-les-gars': {
+    recordId: 'lp-is-day-les-gars', repo: 'best3-mkt/isday-lesgars', pushedAt: 'same', spreadsheets: [{ spreadsheetId: SHEET, tab: 'Errada', files: [] }], n8nWebhooks: [],
+    config: { type: 'google-sheet', spreadsheetId: SHEET, range: "'Errada'", auto: true },
+  } } }));
+  const api = {
+    listRepos: async () => [{ name: 'isday-lesgars', full_name: 'best3-mkt/isday-lesgars', default_branch: 'main', pushed_at: 'same' }],
+    readme: async () => '# x',
+    tree: async () => [{ type: 'blob', path: 'supabase/functions/submit-lead/index.ts', size: 500 }],
+    raw: async (_t, _f, file) => (file === '.lovable' ? null : EDGE),
+  };
+  const report = await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api });
+  assert.equal(report.scanned, 1);
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, OUTPUT), 'utf8')).sources;
+  assert.equal(saved['lp-is-day-les-gars'].config.range, "'Leads'");
+  assert.equal(saved['lp-is-day-les-gars'].extractor, EXTRACTOR_VERSION);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

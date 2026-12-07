@@ -511,7 +511,13 @@ function filtered() {
       extraText
     ].join(' '));
 
-    const matchesSearch = !query || searchable.includes(query);
+    const terms = query.split(/\s+/).filter(Boolean).filter(term =>
+      !['qual', 'quais', 'o', 'a', 'os', 'as', 'um', 'uma', 'de', 'do', 'da', 'dos', 'das',
+        'para', 'por', 'em', 'no', 'na', 'foi', 'foram', 'utilizado', 'utilizada',
+        'usado', 'usada', 'que', 'como', 'me', 'mostre', 'sobre'].includes(term)
+    );
+    const matchesSearch = !query || searchable.includes(query) ||
+      (terms.length > 0 && terms.every(term => searchable.includes(term)));
     const archived = isArchived(item);
 
     if (!matchesSearch) return false;

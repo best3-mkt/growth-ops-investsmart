@@ -1,12 +1,12 @@
 {
   "$comment": "Gerado por scripts/discover-lead-sources.mjs a partir do código das LPs no GitHub. Não editar à mão: para corrigir uma LP, use data/conversion-sources.json (tem prioridade). Sem tokens nem dados de leads.",
-  "generatedAt": "2026-12-07T08:25:12.570Z",
+  "generatedAt": "2026-12-07T22:58:28.069Z",
   "sources": {
     "app-investsmart-intelligence": {
       "recordId": "app-investsmart-intelligence",
       "repo": "best3-mkt/investsmart-intelligence",
-      "pushedAt": "2026-12-03T20:32:25Z",
-      "scannedAt": "2026-12-04T07:21:14.992Z",
+      "pushedAt": "2026-12-07T18:07:35Z",
+      "scannedAt": "2026-12-07T22:58:19.468Z",
       "spreadsheets": [],
       "n8nWebhooks": [],
       "config": null
@@ -289,8 +289,8 @@
     "lp-dolarizacao-patrimonial": {
       "recordId": "lp-dolarizacao-patrimonial",
       "repo": "best3-mkt/growth-ops-investsmart",
-      "pushedAt": "2026-12-06T23:27:09Z",
-      "scannedAt": "2026-12-07T08:25:12.565Z",
+      "pushedAt": "2026-12-07T14:24:54Z",
+      "scannedAt": "2026-12-07T22:58:28.062Z",
       "spreadsheets": [],
       "n8nWebhooks": [],
       "config": null

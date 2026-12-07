@@ -70,7 +70,7 @@ A tabela reproduz o estado e a coluna Execuções exibidos na lista. “Publicad
 
 - Os gatilhos de comentários de **Fla**, **Flu**, **ISDAY**, **Assessor**, **Revisão**, **China**, **Consórcio**, **Planeja**, **Investir**, **Carreira** e outros aparecem publicados, mesmo quando remetem a campanhas antigas. “Publicado” não prova tráfego recente; a coluna não fornece janela temporal.
 - O fluxo **Onde Investir** está parado e seu gatilho aparece desligado. O rascunho de resposta a comentário também está desligado.
-- Três fluxos publicados exibem zero execuções: Patrimônio, Leads Instagram e dois Autoenviar links (Niteroi e Independência), ou seja, **quatro** fluxos com zero; isso não determina se seus gatilhos estão corretamente configurados.
+- Quatro fluxos publicados exibem zero execuções: Patrimônio, Leads Instagram e dois Autoenviar links (Niteroi e Independência); isso não determina se seus gatilhos estão corretamente configurados.
 - **Quero ser Cliente**, **Contratação**, **Cliente** e **Dúvidas** apresentam ligações entre fluxos e entradas; a lista não detalha toda a árvore interna. As 4.284 execuções podem contar o mesmo contato em várias etapas.
 - Para fechar a quantidade de leads gerados, é preciso definir lead qualificado (por exemplo, tag, captura de e-mail/telefone ou envio à planilha/CRM), obter identificador único e período, e reconciliar Manychat com o destino de leads. Não foi realizada exportação nem alteração de integração.
 

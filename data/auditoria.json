@@ -1,5 +1,18 @@
 [
   {
+    "id": "audit-1797278284557-cb7b4ad1d133c",
+    "date": "2026-12-14T19:58:04.557Z",
+    "issueNumber": 124,
+    "action": "Criar",
+    "recordId": "findor-personagens-contatos",
+    "software": "Findor",
+    "ativo": "Findor - Personagens (contatos WhatsApp)",
+    "statusBefore": null,
+    "statusAfter": "Validado",
+    "actor": "best3-mkt",
+    "source": "github-issue"
+  },
+  {
     "id": "audit-1796322192019-c8871062a3894",
     "date": "2026-12-03T18:23:12.019Z",
     "issueNumber": 122,

@@ -1,6 +1,6 @@
 # Landing Pages e Identificadores — Growth Ops InvestSmart
 
-Atualizado automaticamente em 14/12/2026, 15:16:07.
+Atualizado automaticamente em 14/12/2026, 19:58:04.
 
 | Ativo | Identificador | Domínio público | URL Lovable/Deploy | Webhook | Destino do lead | Status |
 |---|---|---|---|---|---|---|
@@ -27,6 +27,7 @@ Atualizado automaticamente em 14/12/2026, 15:16:07.
 | LP - Fluminense - Samyr |  | https://maracana-fluminense.lovable.app | https://maracana-fluminense.lovable.app |  | Bitrix24 + Google Sheets | Validado |
 | LP - Indique e Ganhe até R$ 5 mil |  | https://indiqueeganhe5mil.lovable.app/ | https://indiqueeganhe5mil.lovable.app/ |  | https://docs.google.com/spreadsheets/d/1UKsv-C_UiSbQXjb-RzDmLAqyVohzU-PPd8MEohjmeco/edit | A validar |
 | LP - InvestSmart - Dolarização Patrimonial | lp-dolarizacao-patrimonial (ID canônico Growth Ops); is-dolarizacao-patrimonial (lp_id atual no payload; divergência pendente) | campanha-dolarizacao.lovable.app; nenhum domínio customizado localizado | https://lovable.dev/projects/b74fba2b-04ff-459b-a548-2f8d32e8ee2d | NÃO LOCALIZADO: N8N_LEADS_WEBHOOK_URL e N8N_LEADS_WEBHOOK_TOKEN não constam entre os secrets configurados; nenhum valor de credencial auditado ou registrado | Google Sheets é o destino efetivo; encaminhamento posterior ao n8n existe no código, mas está sem webhook configurado | A validar |
+| LP - InvestSmart - Onde Investir em 2027 | lp-onde-investir-2027 (ID canônico Growth Ops = campo origem do payload); onde-investir-2027 (lp_id no payload e na CAPI) | https://onde-investir-2027.lovable.app | https://lovable.dev/projects/f3112547-7350-420b-a5f6-b78cb70cefaf | https://n8n.investsmart.com.br/webhook/lp-leads (configurado no segredo GROWTHOPS_WEBHOOK_URL; valor do token não registrado) | Hub n8n InvestSmart: workflow "[Marketing] Hub de leads das LPs" → RD Station (conversão investsmart-onde-investir-2027) e Findor InvestSmart (campanha growth_onde_investir_2027) | A validar |
 | LP - InvestSmart Flow |  | https://abertura-filial.lovable.app |  |  |  | Mock confirmado / Perda de leads |
 | LP - InvestSmart Ride |  | https://ride-your-ideas.lovable.app |  |  |  | Mock confirmado / Perda de leads |
 | LP - Investsmart Xp |  | https://investsmart-xp.lovable.app |  |  |  | Ativo (DB + Sheets) |
@@ -44,7 +45,6 @@ Atualizado automaticamente em 14/12/2026, 15:16:07.
 | LP - Maracanã Magic Landing |  | https://maracana-purple-glow.lovable.app |  |  |  | Ativo (Bitrix + Sheets) |
 | LP - Meu Novo Lar - Quiz |  | https://meu-novo-lar-quiz-2.lovable.app |  |  |  | Ativo (Sheets + n8n) |
 | LP - Meu Novo Lar - Samyr |  | https://planejamentomeunovolar.besmart.com.br/ | https://meu-novo-lar-samyr.lovable.app | https://n8n.investsmart.com.br/webhook/531a0b6b-0d04-46fc-a022-5d2e80782b48 | https://docs.google.com/spreadsheets/d/10jQEdcXmfdP4HUXVEbbl7698qRXQJQwqnxlQNdtn21E/edit?usp=sharing | Validado |
-| LP - InvestSmart - Onde Investir em 2027 | lp-onde-investir-2027 (ID canônico Growth Ops = campo origem do payload); onde-investir-2027 (lp_id no payload e na CAPI) | https://onde-investir-2027.lovable.app | https://lovable.dev/projects/f3112547-7350-420b-a5f6-b78cb70cefaf | https://n8n.investsmart.com.br/webhook/lp-leads (configurado no segredo GROWTHOPS_WEBHOOK_URL; valor do token não registrado) | Hub n8n InvestSmart: workflow "[Marketing] Hub de leads das LPs" → RD Station (conversão investsmart-onde-investir-2027) e Findor InvestSmart (campanha growth_onde_investir_2027) | A validar |
 | LP - Patrocínio Smart Summit - Samyr |  | https://patrocinio-smart-summit-samyr.gestaobankrio.workers.dev | https://decisor-link-studio.lovable.app |  | https://docs.google.com/spreadsheets/d/1LYKufCayNdb0Zdj2heydx_Xuv_Tl3NcaZky37uuYQJw/edit?usp=sharing | Mock confirmado / Perda de leads |
 | LP - Planeja Brasil |  | https://investsmart-form-hero.lovable.app |  |  |  | Mock confirmado / Perda de leads |
 | LP - Planeja Brasil - 12 Dobras |  | https://planejamento-financeiro-personalizado.lovable.app |  |  |  | Ativo (n8n Webhook) |
@@ -70,3 +70,4 @@ Atualizado automaticamente em 14/12/2026, 15:16:07.
 | LP - smartcarreiras-samyr |  | https://convite.smartcarreiras.com.br/ | https://smart-carreiras-samyr.lovable.app | Endpoint HubSpot Forms API v3: https://api.hsforms.com/submissions/v3/integration/submit/21347715/b713217b-****-****-****-************ |  | Ativo (HubSpot API) |
 | LP - smartsummit-miami |  | https://smartsummit-miami.lovable.app |  |  |  | Ativo (DB + Sheets) |
 | LP - Vasco Gigante - Maracanã 20-10 |  | https://maracana-vasco.lovable.app |  |  |  | Ativo (Bitrix + Sheets) |
+| Página de obrigado universal investSmart |  | https://materiais.investsmartxp.com.br/obrigado-is |  |  |  | Validado |

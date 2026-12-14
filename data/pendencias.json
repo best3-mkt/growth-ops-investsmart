@@ -180,6 +180,15 @@
     "proximaAcao": "Implementar integração adicional para que os leads captados pelo Bitrix24 também sejam gravados no Google Sheets informado.\n\nValidar se a integração será feita via automação Bitrix, webhook, n8n, Google Apps Script, worker ou outro conector.\n\nApós implementação, realizar teste real de lead e confirmar se o cadastro aparece tanto no Bitrix24 quanto na planilha Google Sheets.\n\nConfirmar quais campos serão gravados na planilha: data/hora, nome, WhatsApp, e-mail, campanha, palavra-chave Torcedor, origem/source, pageUrl, UTMs, status no Bitrix, responsável e observações.\n\nConfirmar se Jorge e/ou Samyr possuem acesso ou recebem notificação dos leads no Bitrix24 e na planilha.\n\nConfigurar ou validar captura de UTMs e origem dentro do Bitrix24.\n\nImplementar ou validar evento Lead do Meta Pixel após confirmação real de envio do formulário Bitrix.\n\nCriar fallback visual caso o embed Bitrix24 não carregue.\n\nApós teste confirmado, atualizar o status da integração Google Sheets para Validado."
   },
   {
+    "id": "lp-onde-investir-2027-risco-alto",
+    "recordId": "lp-onde-investir-2027",
+    "ativo": "LP - InvestSmart - Onde Investir em 2027",
+    "software": "Landing Page",
+    "risco": "Alto",
+    "pendencia": "Risco Alto",
+    "proximaAcao": "Antes de ativar anúncios: configurar GROWTHOPS_WEBHOOK_URL (hub n8n) e testar um envio real; definir o Pixel do produto ou aprovar o compartilhamento; preencher VITE_GTM_ID, VITE_WHATSAPP, VITE_CNPJ, VITE_PRIVACY_URL e VITE_TERMS_URL; registrar o domínio público; incluir em lpsMidiaPaga; confirmar autorização da XP para distribuir o e-book; renomear o repositório GitHub."
+  },
+  {
     "id": "lp-patrocinio-smart-summit-samyr-risco-critico",
     "recordId": "lp-patrocinio-smart-summit-samyr",
     "ativo": "LP - Patrocínio Smart Summit - Samyr",

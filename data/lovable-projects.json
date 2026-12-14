@@ -752,5 +752,16 @@
     "lastSeenCommit": null,
     "lastSync": "2026-12-04T17:04:20.750Z",
     "active": true
+  },
+  {
+    "lovableProjectId": "f3112547-7350-420b-a5f6-b78cb70cefaf",
+    "nome": "InvestSmart - Onde Investir em 2027",
+    "githubRepository": "best3-mkt/screenshot-perfect-11",
+    "growthOpsRecordId": "lp-onde-investir-2027",
+    "publicUrl": "https://id-preview--f3112547-7350-420b-a5f6-b78cb70cefaf.lovable.app",
+    "status": "A validar",
+    "lastSeenCommit": "163dc19d9078768b03311361b501488d07b91766",
+    "lastSync": "2026-12-14T16:04:22.616Z",
+    "active": true
   }
 ]

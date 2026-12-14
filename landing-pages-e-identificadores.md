@@ -1,6 +1,6 @@
 # Landing Pages e Identificadores — Growth Ops InvestSmart
 
-Atualizado automaticamente em 04/12/2026, 17:04:20.
+Atualizado automaticamente em 14/12/2026, 13:05:41.
 
 | Ativo | Identificador | Domínio público | URL Lovable/Deploy | Webhook | Destino do lead | Status |
 |---|---|---|---|---|---|---|
@@ -44,6 +44,7 @@ Atualizado automaticamente em 04/12/2026, 17:04:20.
 | LP - Maracanã Magic Landing |  | https://maracana-purple-glow.lovable.app |  |  |  | Ativo (Bitrix + Sheets) |
 | LP - Meu Novo Lar - Quiz |  | https://meu-novo-lar-quiz-2.lovable.app |  |  |  | Ativo (Sheets + n8n) |
 | LP - Meu Novo Lar - Samyr |  | https://planejamentomeunovolar.besmart.com.br/ | https://meu-novo-lar-samyr.lovable.app | https://n8n.investsmart.com.br/webhook/531a0b6b-0d04-46fc-a022-5d2e80782b48 | https://docs.google.com/spreadsheets/d/10jQEdcXmfdP4HUXVEbbl7698qRXQJQwqnxlQNdtn21E/edit?usp=sharing | Validado |
+| LP - InvestSmart - Onde Investir em 2027 | lp-onde-investir-2027 (ID canônico Growth Ops = campo origem do payload); onde-investir-2027 (lp_id no payload e na CAPI) | A CONFIRMAR (projeto publicado na Lovable; URL pública não registrada) | https://lovable.dev/projects/f3112547-7350-420b-a5f6-b78cb70cefaf | NÃO CONFIGURADO (segredo GROWTHOPS_WEBHOOK_URL pendente) | Webhook GROWTHOPS_WEBHOOK_URL (segredo do servidor da LP) — NÃO CONFIGURADO | A validar |
 | LP - Patrocínio Smart Summit - Samyr |  | https://patrocinio-smart-summit-samyr.gestaobankrio.workers.dev | https://decisor-link-studio.lovable.app |  | https://docs.google.com/spreadsheets/d/1LYKufCayNdb0Zdj2heydx_Xuv_Tl3NcaZky37uuYQJw/edit?usp=sharing | Mock confirmado / Perda de leads |
 | LP - Planeja Brasil |  | https://investsmart-form-hero.lovable.app |  |  |  | Mock confirmado / Perda de leads |
 | LP - Planeja Brasil - 12 Dobras |  | https://planejamento-financeiro-personalizado.lovable.app |  |  |  | Ativo (n8n Webhook) |

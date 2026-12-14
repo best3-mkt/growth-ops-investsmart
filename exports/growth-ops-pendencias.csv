@@ -123,6 +123,7 @@ Implementar ou validar evento Lead do Meta Pixel após confirmação real de env
 Criar fallback visual caso o embed Bitrix24 não carregue.
 
 Após teste confirmado, atualizar o status da integração Google Sheets para Validado."
+"LP - InvestSmart - Onde Investir em 2027";"Landing Page";"Alto";"Risco Alto";"Antes de ativar anúncios: configurar GROWTHOPS_WEBHOOK_URL (hub n8n) e testar um envio real; definir o Pixel do produto ou aprovar o compartilhamento; preencher VITE_GTM_ID, VITE_WHATSAPP, VITE_CNPJ, VITE_PRIVACY_URL e VITE_TERMS_URL; registrar o domínio público; incluir em lpsMidiaPaga; confirmar autorização da XP para distribuir o e-book; renomear o repositório GitHub."
 "LP - Patrocínio Smart Summit - Samyr";"Landing Page";"Crítico";"Risco Crítico";"Realizar novo teste de lead na LP Patrocínio Smart Summit usando dados de auditoria.
 
 Confirmar se o lead chega na planilha Google Sheets informada.

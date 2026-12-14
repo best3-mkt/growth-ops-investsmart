@@ -1,6 +1,6 @@
 # Pendências — Growth Ops InvestSmart
 
-Atualizado automaticamente em 04/12/2026, 17:04:20.
+Atualizado automaticamente em 14/12/2026, 15:16:07.
 
 | Ativo | Software | Risco | Pendência | Próxima ação |
 |---|---|---|---|---|

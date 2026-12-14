@@ -1,15 +1,15 @@
 # Documentação Growth Ops InvestSmart
 
-Atualização gerada automaticamente em 04/12/2026, 17:04:20.
+Atualização gerada automaticamente em 14/12/2026, 15:16:07.
 
 ## Resumo executivo
 
 | Indicador | Total |
 |---|---:|
-| Registros ativos | 91 |
-| Landing Pages | 65 |
+| Registros ativos | 128 |
+| Landing Pages | 66 |
 | Validados | 31 |
-| A validar | 16 |
+| A validar | 19 |
 | Risco alto/crítico | 40 |
 
 ## Inventário
@@ -60,6 +60,7 @@ Atualização gerada automaticamente em 04/12/2026, 17:04:20.
 | LP - Maracanã Magic Landing | Landing Page | LP Campanha | A VALIDAR | Ativo (Bitrix + Sheets) | A VALIDAR |
 | LP - Meu Novo Lar - Quiz | Landing Page | LP Quiz | A VALIDAR | Ativo (Sheets + n8n) | A VALIDAR |
 | LP - Meu Novo Lar - Samyr | Landing Page | Landing Page / Meu Novo Lar | Marketing | Validado | Médio |
+| LP - InvestSmart - Onde Investir em 2027 | Landing Page | Landing Page / InvestSmart / Geração de Leads | Marketing | A validar | Médio |
 | LP - Patrocínio Smart Summit - Samyr | Landing Page | Landing Page / Smart Summit | Marketing | Mock confirmado / Perda de leads | Crítico |
 | LP - Planeja Brasil | Landing Page | LP Planejamento | A VALIDAR | Mock confirmado / Perda de leads | Crítico |
 | LP - Planeja Brasil - 12 Dobras | Landing Page | LP Planejamento | A VALIDAR | Ativo (n8n Webhook) | A VALIDAR |
@@ -89,6 +90,42 @@ Atualização gerada automaticamente em 04/12/2026, 17:04:20.
 | InvestSmart Intelligence | Lovable | Aplicação / Plataforma | Marketing | Validado | Baixo |
 | Lovable | Lovable | Licença / Plataforma de Desenvolvimento | Marketing | Validado | Baixo |
 | Make | Make | Automação / Integração | Marketing | Validado | Baixo |
+| Gatilho - Auto-DM - MAPA (Mapa) | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Auto-DM - MAPA (Plano) | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Auto-DM de links dos comentários (Maracanã) | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Autoenviar links (Assessor) | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Autoenviar links (Independência) | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Autoenviar links (Niterói) | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - AUTOMAÇÃO CARREIRA \| CARREIRA | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - AUTOMAÇÃO INVESTIR \| INVESTIR | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - AUTOMAÇÃO ONDE INVESTIR \| ONDE INVESTIR | ManyChat | Automação / Gatilho | Marketing | Inativo | A validar |
+| Gatilho - AUTOMAÇÃO Patrimônio | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - AUTOMAÇÃO PLANEJA BRASIL \| PLANEJA | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Campanha Consórcio | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Campanha Fla \| Comentário | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Campanha Flu \| Comentário | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - China | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Cliente | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Contratação | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Dúvidas | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Entrada | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Estudante | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - ISDAY | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Leads Instagram | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Quero ser Cliente | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Responda comentários via DM (Assessor) | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Responder comentário via DM automaticamente (Creators) | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Responder comentário via DM automaticamente (rascunho) | ManyChat | Automação / Gatilho | Marketing | Rascunho | A validar |
+| Gatilho - Revisão \| Comentário → DM \| Google Sheets | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Story Mention Reply | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - Turn story replies into leads (Maracanã) | ManyChat | Automação / Gatilho | Marketing | Ativo | A validar |
+| Gatilho - WhatsApp Default Reply | ManyChat | Automação / Gatilho | Marketing | Inativo | A validar |
+| Gatilho nativo - Cumprimente novos seguidores | ManyChat | Automação / Gatilho nativo | Marketing | Indisponível | A validar |
+| Gatilho nativo - Iniciadores de conversa | ManyChat | Automação / Gatilho nativo | Marketing | Ativo | A validar |
+| Gatilho nativo - Menu principal | ManyChat | Automação / Gatilho nativo | Marketing | Ativo | A validar |
+| Gatilho nativo - Resposta de menção no story | ManyChat | Automação / Gatilho nativo | Marketing | Ativo | A validar |
+| Gatilho nativo - Resposta padrão Instagram | ManyChat | Automação / Gatilho nativo | Marketing | A validar | A validar |
+| Leads gerados e base de contatos Manychat | ManyChat | Automação / Métricas | Marketing | A validar | A validar |
 | Meta Pixel - ISDay | Meta Pixel | Tracking / Meta Pixel / ISDay | Marketing | Validado | Médio |
 | Meta Pixel - Planeja Brasil | Meta Pixel | Tracking / Meta Pixel | Marketing | Validado | Médio |
 | Meta Pixel - Smart Carreiras | Meta Pixel | Tracking / Mensuração | Marketing | Validado | Baixo |

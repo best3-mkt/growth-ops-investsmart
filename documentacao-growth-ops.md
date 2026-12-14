@@ -1,6 +1,6 @@
 # Documentação Growth Ops InvestSmart
 
-Atualização gerada automaticamente em 14/12/2026, 14:26:57.
+Atualização gerada automaticamente em 14/12/2026, 15:16:07.
 
 ## Resumo executivo
 
@@ -10,7 +10,7 @@ Atualização gerada automaticamente em 14/12/2026, 14:26:57.
 | Landing Pages | 66 |
 | Validados | 31 |
 | A validar | 19 |
-| Risco alto/crítico | 41 |
+| Risco alto/crítico | 40 |
 
 ## Inventário
 
@@ -60,7 +60,7 @@ Atualização gerada automaticamente em 14/12/2026, 14:26:57.
 | LP - Maracanã Magic Landing | Landing Page | LP Campanha | A VALIDAR | Ativo (Bitrix + Sheets) | A VALIDAR |
 | LP - Meu Novo Lar - Quiz | Landing Page | LP Quiz | A VALIDAR | Ativo (Sheets + n8n) | A VALIDAR |
 | LP - Meu Novo Lar - Samyr | Landing Page | Landing Page / Meu Novo Lar | Marketing | Validado | Médio |
-| LP - InvestSmart - Onde Investir em 2027 | Landing Page | Landing Page / InvestSmart / Geração de Leads | Marketing | A validar | Alto |
+| LP - InvestSmart - Onde Investir em 2027 | Landing Page | Landing Page / InvestSmart / Geração de Leads | Marketing | A validar | Médio |
 | LP - Patrocínio Smart Summit - Samyr | Landing Page | Landing Page / Smart Summit | Marketing | Mock confirmado / Perda de leads | Crítico |
 | LP - Planeja Brasil | Landing Page | LP Planejamento | A VALIDAR | Mock confirmado / Perda de leads | Crítico |
 | LP - Planeja Brasil - 12 Dobras | Landing Page | LP Planejamento | A VALIDAR | Ativo (n8n Webhook) | A VALIDAR |

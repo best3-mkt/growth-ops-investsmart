@@ -5,7 +5,8 @@
 
 - **ID de documentação:** `lp-onde-investir-2027`
 - **Project ID Lovable:** `f3112547-7350-420b-a5f6-b78cb70cefaf`
-- **URL registrada:** https://id-preview--f3112547-7350-420b-a5f6-b78cb70cefaf.lovable.app (preview; domínio público A CONFIRMAR)
+- **URL pública:** https://onde-investir-2027.lovable.app (confirmada em 14/12/2026)
+- **URL de preview:** https://id-preview--f3112547-7350-420b-a5f6-b78cb70cefaf.lovable.app
 - **Status de publicação:** A validar
 - **Último commit visto:** `163dc19d9078768b03311361b501488d07b91766`
 - **Data de sincronização:** 14/12/2026, 13:10
@@ -98,7 +99,6 @@
 - **Classificação:** Alto enquanto o webhook não estiver configurado (perda total de leads se a LP receber tráfego).
 - Pixel compartilhado com 29 LPs (mistura de conversões na otimização).
 - Configurações públicas vazias (GTM, WhatsApp, CNPJ, links legais).
-- Domínio público não registrado no Growth Ops (Health Check usa a URL do cadastro).
 
 ## 12. O que não pode quebrar
 - Não alterar `lp-onde-investir-2027` / `onde-investir-2027` sem reconciliar no manifesto.
@@ -111,7 +111,6 @@
 1. Configurar o segredo `GROWTHOPS_WEBHOOK_URL` (e `GROWTHOPS_TOKEN`, se o hub exigir) na Lovable e testar um envio real até o destino.
 2. Definir o Pixel do produto (ou aprovar o compartilhamento em `data/tracking-policy.json`) e registrar em `extra.pixelId`.
 3. Preencher `VITE_GTM_ID`, `VITE_WHATSAPP`, `VITE_CNPJ`, `VITE_PRIVACY_URL` e `VITE_TERMS_URL`.
-4. Registrar o domínio público da LP publicada.
-5. Depois dos itens 1 e 2, incluir `lp-onde-investir-2027` em `lpsMidiaPaga` (`data/tracking-policy.json`) e rodar o Health Check.
-6. Confirmar a autorização da XP para distribuir o e-book e os números da InvestSmart exibidos (R$ 31 bi, NPS 94,4, G20).
-7. Opcional: renomear o repositório para `best3-mkt/onde-investir-2027` e adicionar ao README do projeto o link `lovable.dev/projects/<uuid>` e a linha `**Live app**:`, para a descoberta automática reconhecer o repositório.
+4. Depois dos itens 1 e 2, incluir `lp-onde-investir-2027` em `lpsMidiaPaga` (`data/tracking-policy.json`) e rodar o Health Check.
+5. Confirmar a autorização da XP para distribuir o e-book e os números da InvestSmart exibidos (R$ 31 bi, NPS 94,4, G20).
+6. Opcional: renomear o repositório para `best3-mkt/onde-investir-2027` e adicionar ao README do projeto o link `lovable.dev/projects/<uuid>` e a linha `**Live app**:`, para a descoberta automática reconhecer o repositório.

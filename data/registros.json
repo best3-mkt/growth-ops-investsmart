@@ -1869,7 +1869,7 @@
     "responsavel": "Marketing",
     "area": "Marketing / Growth",
     "status": "A validar",
-    "url": "https://id-preview--f3112547-7350-420b-a5f6-b78cb70cefaf.lovable.app",
+    "url": "https://onde-investir-2027.lovable.app",
     "twofa": "Não aplicável",
     "twofaMethod": "Não aplicável",
     "twofaOwner": "Não aplicável",
@@ -1880,8 +1880,8 @@
     "recoveryValidated": "Não aplicável",
     "manualRisk": "Alto",
     "lastValidation": "14/12/2026",
-    "obs": "LP de captação do e-book \"Onde Investir em 2027\" (Research XP) para tráfego pago (Meta e Google). Projeto Lovable f3112547-7350-420b-a5f6-b78cb70cefaf, repositório best3-mkt/screenshot-perfect-11, commit 163dc19 auditado em 14/12/2026. Rotas / e /obrigado. Lead enviado pelo servidor da LP ao segredo GROWTHOPS_WEBHOOK_URL, que ainda não está configurado: enquanto isso o formulário mostra erro e nenhum lead é gravado. Pixel 328736425190714 (compartilhado com 29 LPs), Lead único no /obrigado com eventID, consentimento com textos da Política IS nº 04, CAPI pronta via lp-capi-event/v1 e desligada (sem CAPI_GATEWAY_URL/SECRET). GTM sem ID. Nenhuma credencial ou dado de lead neste registro.",
-    "next": "Antes de ativar anúncios: configurar GROWTHOPS_WEBHOOK_URL (hub n8n) e testar um envio real; definir o Pixel do produto ou aprovar o compartilhamento; preencher VITE_GTM_ID, VITE_WHATSAPP, VITE_CNPJ, VITE_PRIVACY_URL e VITE_TERMS_URL; registrar o domínio público; incluir em lpsMidiaPaga; confirmar autorização da XP para distribuir o e-book; renomear o repositório GitHub.",
+    "obs": "LP de captação do e-book \"Onde Investir em 2027\" (Research XP) para tráfego pago (Meta e Google). Projeto Lovable f3112547-7350-420b-a5f6-b78cb70cefaf, repositório best3-mkt/screenshot-perfect-11, commit 163dc19 auditado em 14/12/2026. Publicada em https://onde-investir-2027.lovable.app (rotas / e /obrigado). Lead enviado pelo servidor da LP ao segredo GROWTHOPS_WEBHOOK_URL, que ainda não está configurado: enquanto isso o formulário mostra erro e nenhum lead é gravado. Pixel 328736425190714 (compartilhado com 29 LPs), Lead único no /obrigado com eventID, consentimento com textos da Política IS nº 04, CAPI pronta via lp-capi-event/v1 e desligada (sem CAPI_GATEWAY_URL/SECRET). GTM sem ID. Nenhuma credencial ou dado de lead neste registro.",
+    "next": "Antes de ativar anúncios: configurar GROWTHOPS_WEBHOOK_URL (hub n8n) e testar um envio real; definir o Pixel do produto ou aprovar o compartilhamento; preencher VITE_GTM_ID, VITE_WHATSAPP, VITE_CNPJ, VITE_PRIVACY_URL e VITE_TERMS_URL; incluir em lpsMidiaPaga; confirmar autorização da XP para distribuir o e-book; renomear o repositório GitHub.",
     "extra": {
       "lovableProjectId": "f3112547-7350-420b-a5f6-b78cb70cefaf",
       "documentationPath": "docs/landing-pages/lp-onde-investir-2027.md",
@@ -1895,7 +1895,7 @@
       "identifier": "lp-onde-investir-2027 (ID canônico Growth Ops = campo origem do payload); onde-investir-2027 (lp_id no payload e na CAPI)",
       "lovableUrl": "https://lovable.dev/projects/f3112547-7350-420b-a5f6-b78cb70cefaf",
       "previewUrl": "https://id-preview--f3112547-7350-420b-a5f6-b78cb70cefaf.lovable.app",
-      "publicDomain": "A CONFIRMAR (projeto publicado na Lovable; URL pública não registrada)",
+      "publicDomain": "https://onde-investir-2027.lovable.app",
       "lastSeenCommit": "163dc19d9078768b03311361b501488d07b91766",
       "stack": "TanStack Start + React + TypeScript + Tailwind (Lovable)",
       "formStatus": "Implementado; envio bloqueado até configurar GROWTHOPS_WEBHOOK_URL",
@@ -1908,7 +1908,7 @@
       "webhookUrl": "NÃO CONFIGURADO (segredo GROWTHOPS_WEBHOOK_URL pendente)"
     },
     "createdAt": "2026-12-14T16:04:22.614Z",
-    "updatedAt": "2026-12-14T16:10:00.000Z"
+    "updatedAt": "2026-12-14T17:30:00.000Z"
   },
   {
     "schema": "growth-ops-record-v2",

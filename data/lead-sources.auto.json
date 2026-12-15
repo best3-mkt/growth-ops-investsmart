@@ -1,6 +1,6 @@
 {
   "$comment": "Gerado por scripts/discover-lead-sources.mjs a partir do código das LPs no GitHub. Não editar à mão: para corrigir uma LP, use data/conversion-sources.json (tem prioridade). Sem tokens nem dados de leads.",
-  "generatedAt": "2026-12-14T08:01:06.494Z",
+  "generatedAt": "2026-12-15T05:17:33.736Z",
   "sources": {
     "app-investsmart-intelligence": {
       "recordId": "app-investsmart-intelligence",
@@ -289,8 +289,8 @@
     "lp-dolarizacao-patrimonial": {
       "recordId": "lp-dolarizacao-patrimonial",
       "repo": "best3-mkt/growth-ops-investsmart",
-      "pushedAt": "2026-12-14T07:48:38Z",
-      "scannedAt": "2026-12-14T08:01:06.486Z",
+      "pushedAt": "2026-12-14T19:58:47Z",
+      "scannedAt": "2026-12-15T05:17:33.731Z",
       "spreadsheets": [],
       "n8nWebhooks": [],
       "config": null
@@ -606,6 +606,15 @@
         "auto": true,
         "origin": "codigo-da-lp"
       }
+    },
+    "lp-onde-investir-2027": {
+      "recordId": "lp-onde-investir-2027",
+      "repo": "best3-mkt/screenshot-perfect-11",
+      "pushedAt": "2026-12-14T20:21:07Z",
+      "scannedAt": "2026-12-15T05:16:55.743Z",
+      "spreadsheets": [],
+      "n8nWebhooks": [],
+      "config": null
     },
     "lp-patrocinio-smart-summit-samyr": {
       "recordId": "lp-patrocinio-smart-summit-samyr",

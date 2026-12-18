@@ -78,6 +78,23 @@ test('cadastra projeto Lovable novo uma única vez e ignora não-Lovable e já c
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test('remix novo com README copiado não some: aparece como possível remix, sem cadastro', async () => {
+  const dir = sandbox();
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'data/lovable-projects.json'), 'utf8'));
+  const original = manifest.find(m => m.lovableProjectId && m.publicUrl && /lovable\.app/.test(m.publicUrl));
+  const sub = original.publicUrl.match(/^https?:\/\/([a-z0-9-]+)\./)[1];
+  const readme = `# Remix\n\n**Live app**: ${original.publicUrl}\n\nhttps://lovable.dev/projects/${original.lovableProjectId}\n`;
+  const repos = [repo(`${sub}-remix-novo`), repo(sub)];
+  const before = fs.readFileSync(path.join(dir, 'data/registros.json'), 'utf8');
+  const report = await discover({ token: 'x', rootDir: dir, since: '2026-11-30', listRepos: async () => repos, read: async (_t, _f, file) => (file === 'README' ? readme : null), sync: syncProject });
+  assert.equal(report.created.length, 0);
+  const remix = report.skipped.find(sk => sk.repo.endsWith('-remix-novo'));
+  assert.match(remix.motivo, /possível remix/);
+  assert.equal(remix.original, original.growthOpsRecordId);
+  assert.equal(fs.readFileSync(path.join(dir, 'data/registros.json'), 'utf8'), before, 'nada cadastrado');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test('erro em um repositório não interrompe os demais', async () => {
   const report = await discover({
     token: 'x', rootDir: root, since: '2026-11-30', dryRun: true,

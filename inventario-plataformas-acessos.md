@@ -1,6 +1,6 @@
 # Inventário de Plataformas e Acessos — Growth Ops InvestSmart
 
-Atualizado automaticamente em 14/12/2026, 19:58:04.
+Atualizado automaticamente em 21/12/2026, 15:48:08.
 
 | Ativo | Software | Categoria | Responsável | Área | Status | 2FA | Quem recebe o código | Risco | Próxima ação |
 |---|---|---|---|---|---|---|---|---|---|
@@ -8,6 +8,7 @@ Atualizado automaticamente em 14/12/2026, 19:58:04.
 | Findor - Personagens (contatos WhatsApp) | Findor | Atendimento / WhatsApp / Findor | Marketing | Marketing / Growth | Validado | Não aplicável | Não aplicável | Baixo | Manter atualizado se algum personagem trocar de número ou se novos personagens forem criados na Findor. |
 | Gmail - Gestão BankRio | Gmail | Acesso / E-mail / Google | Marketing | Marketing / Growth | Validado | Sim | A validar | Crítico | Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial. |
 | GTM - Planeja Brasil | Google Tag Manager | Tracking / Google Tag Manager | Marketing | Marketing / Growth | Validado | Não aplicável | Não aplicável | Médio | Validar dentro do container GTM se GA4, Google Ads e eventos de conversão estão configurados corretamente para as páginas do Planeja Brasil. |
+| GTM Padrão para Landing Pages | Google Tag Manager | Tracking / Google Tag Manager | Marketing | Marketing / Growth | A validar | Não aplicável | Não aplicável | Médio | Validar no container GTM-KXR298D: nome, workspace, quem tem permissão de publicar, tags ativas (GA4, Google Ads, Meta) e configuração de consentimento. Testar no Tag Assistant uma LP com o código recomendado (gtm.js no carregamento, page view nas trocas de rota, lead_conversion após envio confirmado). Definir com o Marketing quais LPs migram e como fica a convivência com GTM-TSMQ7JH no Planeja Brasil. |
 | Hostinger - Melhor Investimento | Hostinger | Hospedagem / Infraestrutura | A validar | Marketing / Growth | A validar | A validar | A validar | Alto | Validar acesso, plano, 2FA, recuperação, responsáveis e custódia segura da credencial. Rotacionar a senha compartilhada e armazená-la em cofre corporativo com acesso restrito. |
 | LP - [Compartilhado] Meu Novo Lar - Quiz | Landing Page | LP Quiz | A VALIDAR | Growth Ops | Ativo (Sheets + n8n) | Não aplicável | Não aplicável | A VALIDAR | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |
 | LP - [Cópia] - Campanha Bike Eletrica | Landing Page | LP Sorteio | A VALIDAR | Growth Ops | Ativo (Edge + Sheets) | Não aplicável | Não aplicável | A VALIDAR | A VALIDAR: validar código/preview e operação em produção sem submeter dados reais. |

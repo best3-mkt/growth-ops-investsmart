@@ -1,5 +1,18 @@
 [
   {
+    "id": "audit-1797878888479-3b178df68f981",
+    "date": "2026-12-21T18:48:08.479Z",
+    "issueNumber": null,
+    "action": "Criar",
+    "recordId": "gtm-padrao-landing-pages",
+    "software": "Google Tag Manager",
+    "ativo": "GTM Padrão para Landing Pages",
+    "statusBefore": null,
+    "statusAfter": "A validar",
+    "actor": "claude (a pedido do Marketing)",
+    "source": "commit-direto"
+  },
+  {
     "id": "audit-1797278284557-cb7b4ad1d133c",
     "date": "2026-12-14T19:58:04.557Z",
     "issueNumber": 124,

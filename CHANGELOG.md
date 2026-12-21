@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21 — GTM padrão para todas as landing pages
+
+- Definido `GTM-KXR298D` como Google Tag Manager padrão de todas as LPs (InvestSmart, be.smart, BeTratus). Planeja Brasil mantém `GTM-TSMQ7JH` até decisão de migração.
+- Novo registro **GTM Padrão para Landing Pages** (`gtm-padrao-landing-pages`), status "A validar", com o código base recebido e o código recomendado.
+- `docs/tracking/padrao-rastreamento-lps.md`: nova seção "Google Tag Manager padrão" com regras G1–G7 (instalação única, Consent Mode negado por padrão, Pixel em um lugar só, page view em SPA, `lead_conversion` com `event_id`).
+- Código base recebido não envia o evento `gtm.js` nem tem `noscript`; o código recomendado corrige isso. Nenhuma LP foi alterada.
+
 ## 2026-12-01 — Mais LPs com "dias sem conversão": ligação pelo endereço publicado e data na planilha do Glow
 
 - Descoberta de fontes: repositório sem ID Lovable passa a ser ligado à LP pelo endereço publicado (nome do repositório = subdomínio `*.lovable.app`/`*.workers.dev`), nome exato primeiro e forma sem hífen só sem ambiguidade. Não cria nem funde cadastros; marcado como `matchedBy: "url-publicada"`. Cobre ~26 LPs que estavam "não monitoradas" (Atibaia orgânico, Vinhedo, Matriz 14/11, Maracanã, Meu Novo Lar, Bancários, Recruit Day etc.).

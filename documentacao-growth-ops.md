@@ -1,14 +1,14 @@
 # Documentação Growth Ops InvestSmart
 
-Atualização gerada automaticamente em 14/12/2026, 19:58:04.
+Atualização gerada automaticamente em 21/12/2026, 15:48:08.
 
 ## Resumo executivo
 
 | Indicador | Total |
 |---|---:|
-| Registros ativos | 128 |
+| Registros ativos | 129 |
 | Validados | 32 |
-| A validar | 19 |
+| A validar | 20 |
 | Risco alto/crítico | 42 |
 | Sem 2FA | 0 |
 
@@ -20,6 +20,7 @@ Atualização gerada automaticamente em 14/12/2026, 19:58:04.
 | Findor - Personagens (contatos WhatsApp) | Findor | Atendimento / WhatsApp / Findor | Marketing | Validado | Baixo |
 | Gmail - Gestão BankRio | Gmail | Acesso / E-mail / Google | Marketing | Validado | Crítico |
 | GTM - Planeja Brasil | Google Tag Manager | Tracking / Google Tag Manager | Marketing | Validado | Médio |
+| GTM Padrão para Landing Pages | Google Tag Manager | Tracking / Google Tag Manager | Marketing | A validar | Médio |
 | Hostinger - Melhor Investimento | Hostinger | Hospedagem / Infraestrutura | A validar | A validar | Alto |
 | LP - [Compartilhado] Meu Novo Lar - Quiz | Landing Page | LP Quiz | A VALIDAR | Ativo (Sheets + n8n) | A VALIDAR |
 | LP - [Cópia] - Campanha Bike Eletrica | Landing Page | LP Sorteio | A VALIDAR | Ativo (Edge + Sheets) | A VALIDAR |

@@ -1,6 +1,6 @@
 # Padrão de rastreamento das Landing Pages (v1.0)
 
-Padrão único para Meta Pixel em todas as LPs da InvestSmart, be.smart e BeTratus feitas na Lovable.
+Padrão único para Meta Pixel e Google Tag Manager em todas as LPs da InvestSmart, be.smart e BeTratus feitas na Lovable.
 Existe por um motivo prático: em 30/11/2026, uma auditoria encontrou LPs sem Pixel, Lead duplicado,
 Lead disparado em qualquer visita ao obrigado, eventos com a URL errada e o mesmo Pixel em 9 LPs de
 produtos diferentes. Tudo isso passava como "OK" no Health Check anterior.
@@ -45,6 +45,65 @@ Exceções e severidades ficam em [`data/tracking-policy.json`](../../data/track
 - **Teste sem publicar:** *Actions → Growth Ops - Health Check LPs → Run workflow*, com `publicar = não`. O resultado sai só como artefato.
 
 Segurança: o Health Check intercepta todos os eventos do Pixel e todos os envios. Nada chega à Meta nem aos destinos de lead. São guardados apenas o nome do evento, o Pixel, se havia `eventID` e o caminho da URL, nunca a query string ou dados pessoais.
+
+## Google Tag Manager padrão (desde 21/12/2026)
+
+Todas as LPs da InvestSmart, be.smart e BeTratus usam o container **`GTM-KXR298D`** como GTM padrão. Registro no painel: **GTM Padrão para Landing Pages** (`gtm-padrao-landing-pages` em `data/registros.json`). Exceção já existente: as LPs do Planeja Brasil usam `GTM-TSMQ7JH` (registro *GTM - Planeja Brasil*) até o Marketing decidir a migração.
+
+### Código base recebido (referência, não instalar como está)
+
+```html
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXR298D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+```
+
+Três ajustes antes de instalar:
+
+- **Falta o evento `gtm.js`.** O código carrega o container, mas não envia `{'gtm.start': ..., event: 'gtm.js'}` ao `dataLayer`. Sem ele, acionadores de *Inicialização* e *Todas as páginas* podem não disparar, e as tags que dependem deles ficam mudas.
+- **`gtag('js', new Date())` é do gtag.js (GA4 direto), não do GTM.** Não atrapalha, mas não faz nada aqui.
+- **Falta o `noscript`** logo após a abertura do `<body>`.
+
+### Código recomendado
+
+No `<head>` (em LP Lovable: `index.html`, ou a rota raiz, **uma única vez**):
+
+```html
+<!-- Google Tag Manager (padrão LPs) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'denied', wait_for_update: 500
+  });
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KXR298D');
+</script>
+<!-- End Google Tag Manager -->
+```
+
+Logo após `<body>`:
+
+```html
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KXR298D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+```
+
+### Regras do GTM
+
+| # | Regra | Por que importa |
+|---|---|---|
+| G1 | **Um GTM por página**, `GTM-KXR298D`, instalado uma vez (head + noscript). Nunca por rota. | Container duplicado duplica page views e conversões. |
+| G2 | **Consent Mode v2 negado por padrão.** O banner de cookies chama `gtag('consent','update',{...:'granted'})` no aceite e volta para `denied` na revogação. Tags de publicidade dentro do container respeitam o consentimento. | Mesma regra 9 do Pixel: LGPD e medição consistente. Se a LP ainda não tem banner, vale a mesma ressalva da Lovable: não condicionar a um aceite impossível; registrar a pendência. |
+| G3 | **Meta Pixel em um lugar só**: no código (`src/lib/meta-pixel.ts`, padrão acima) **ou** no GTM, nunca nos dois. | Pixel em dobro gera `PageView` e `Lead` duplicados (regra 5). |
+| G4 | **Page view em SPA** pelo acionador *Alteração no histórico* do GTM, não reinjetando o container. | LPs Lovable trocam de rota sem recarregar. |
+| G5 | **Conversão:** `dataLayer.push({ event: 'lead_conversion', event_id })` **uma vez**, só depois de o servidor confirmar o envio, com o mesmo `event_id` do `Lead` do Pixel. | Mantém GA4/Google Ads alinhados com a Meta e permite deduplicar. |
+| G6 | **Nada pessoal no `dataLayer`**: sem nome, e-mail, telefone, respostas financeiras ou URL com query string. | Mesma regra 7 do Pixel. |
+| G7 | **Registrar no Growth Ops** o GTM de cada LP na ficha (`GTM ID`). LP com outro container = exceção documentada. | Hoje a maioria das fichas está com GTM "A VALIDAR". |
+
+O Health Check ainda **não** verifica as regras G1–G7 automaticamente; ele só intercepta as requisições de GA4/Google Ads. Incluir essa checagem é uma pendência.
 
 ## Skill da Lovable: `lp-pronta-para-capi`
 

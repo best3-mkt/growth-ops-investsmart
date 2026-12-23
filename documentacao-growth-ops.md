@@ -1,6 +1,6 @@
 # Documentação Growth Ops InvestSmart
 
-Atualização gerada automaticamente em 21/12/2026, 15:48:08.
+Atualização gerada automaticamente em 23/12/2026, 13:03:21.
 
 ## Resumo executivo
 
@@ -150,9 +150,9 @@ Atualização gerada automaticamente em 21/12/2026, 15:48:08.
 
 | Ativo | Software | Pendência | Próxima ação |
 |---|---|---|---|
-| Gmail - Gestão BankRio | Gmail | Risco Crítico | Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial. |
-| Gmail - Gestão BankRio | Gmail | Quem recebe o código a validar | Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial. |
-| Gmail - Gestão BankRio | Gmail | Recuperação de acesso não validada | Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial. |
+| Gmail - Gestão BankRio | Gmail | Risco Crítico | Trocar a senha exposta e guardar a nova em gerenciador corporativo de senhas.  Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial. |
+| Gmail - Gestão BankRio | Gmail | Quem recebe o código a validar | Trocar a senha exposta e guardar a nova em gerenciador corporativo de senhas.  Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial. |
+| Gmail - Gestão BankRio | Gmail | Recuperação de acesso não validada | Trocar a senha exposta e guardar a nova em gerenciador corporativo de senhas.  Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial. |
 | Hostinger - Melhor Investimento | Hostinger | Risco Alto | Validar acesso, plano, 2FA, recuperação, responsáveis e custódia segura da credencial. Rotacionar a senha compartilhada e armazená-la em cofre corporativo com acesso restrito. |
 | Hostinger - Melhor Investimento | Hostinger | Quem recebe o código a validar | Validar acesso, plano, 2FA, recuperação, responsáveis e custódia segura da credencial. Rotacionar a senha compartilhada e armazená-la em cofre corporativo com acesso restrito. |
 | Hostinger - Melhor Investimento | Hostinger | Recuperação de acesso não validada | Validar acesso, plano, 2FA, recuperação, responsáveis e custódia segura da credencial. Rotacionar a senha compartilhada e armazená-la em cofre corporativo com acesso restrito. |
@@ -202,8 +202,8 @@ Atualização gerada automaticamente em 21/12/2026, 15:48:08.
 | Token n8n - Landing Pages Lovable | n8n | Risco Alto | Rotacionar a credencial compartilhada; confirmar com o responsável técnico o contrato de autenticação existente e armazenar o novo valor em secret server-side de cada projeto autorizado ou serviço central. Nunca expor token em código cliente, variáveis VITE_/NEXT_PUBLIC_, logs ou requests do navegador. Validar projeto a projeto sem alterar workflows n8n existentes nem submeter leads reais. Registrar apenas referência e situação de homologação. |
 | Webhook n8n - Planeja Brasil - Orgânico | n8n | Risco Alto | Validar no n8n se os leads com source UC_QZ91TG estão chegando corretamente e confirmar o destino final do fluxo. Avaliar fallback, retry e proteção anti-spam. |
 | Webhook n8n - Planeja Brasil - Tráfego Pago | n8n | Risco Alto | Validar no n8n o destino final dos leads com source 201 e avaliar proteção contra spam, retry, fallback e persistência em caso de falha. |
-| Claude | Outro | Risco Alto | Remover a autenticação por SMS vinculada ao telefone de Eduardo Alves.  Transferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.  Validar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração. |
-| Claude | Outro | Recuperação de acesso não validada | Remover a autenticação por SMS vinculada ao telefone de Eduardo Alves.  Transferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.  Validar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração. |
+| Claude | Outro | Risco Alto | Trocar a senha compartilhada e guardar a nova em gerenciador corporativo de senhas.  Confirmar se o 2FA por SMS vinculado a Eduardo Alves vale para a conta investsmartmkt@gmail.com.  Remover a autenticação por SMS vinculada ao telefone de Eduardo Alves.  Transferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.  Validar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração. |
+| Claude | Outro | Recuperação de acesso não validada | Trocar a senha compartilhada e guardar a nova em gerenciador corporativo de senhas.  Confirmar se o 2FA por SMS vinculado a Eduardo Alves vale para a conta investsmartmkt@gmail.com.  Remover a autenticação por SMS vinculada ao telefone de Eduardo Alves.  Transferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.  Validar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração. |
 | Senhas | Outro | Risco Crítico | A validar |
 | Senhas | Outro | Quem recebe o código a validar | A validar |
 | Senhas | Outro | Recuperação de acesso não validada | A validar |

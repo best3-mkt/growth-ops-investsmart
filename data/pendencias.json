@@ -6,7 +6,7 @@
     "software": "Gmail",
     "risco": "Crítico",
     "pendencia": "Risco Crítico",
-    "proximaAcao": "Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial."
+    "proximaAcao": "Trocar a senha exposta e guardar a nova em gerenciador corporativo de senhas.\n\nValidar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial."
   },
   {
     "id": "gmail-gestaobankrio-quem-recebe-o-codigo-a-validar",
@@ -15,7 +15,7 @@
     "software": "Gmail",
     "risco": "Crítico",
     "pendencia": "Quem recebe o código a validar",
-    "proximaAcao": "Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial."
+    "proximaAcao": "Trocar a senha exposta e guardar a nova em gerenciador corporativo de senhas.\n\nValidar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial."
   },
   {
     "id": "gmail-gestaobankrio-recuperacao-de-acesso-nao-validada",
@@ -24,7 +24,7 @@
     "software": "Gmail",
     "risco": "Médio",
     "pendencia": "Recuperação de acesso não validada",
-    "proximaAcao": "Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial."
+    "proximaAcao": "Trocar a senha exposta e guardar a nova em gerenciador corporativo de senhas.\n\nValidar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial."
   },
   {
     "id": "hostinger-melhor-investimento-risco-alto",
@@ -474,7 +474,7 @@
     "software": "Outro",
     "risco": "Alto",
     "pendencia": "Risco Alto",
-    "proximaAcao": "Remover a autenticação por SMS vinculada ao telefone de Eduardo Alves.\n\nTransferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.\n\nValidar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração."
+    "proximaAcao": "Trocar a senha compartilhada e guardar a nova em gerenciador corporativo de senhas.\n\nConfirmar se o 2FA por SMS vinculado a Eduardo Alves vale para a conta investsmartmkt@gmail.com.\n\nRemover a autenticação por SMS vinculada ao telefone de Eduardo Alves.\n\nTransferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.\n\nValidar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração."
   },
   {
     "id": "a1660299-a05e-4049-bdb8-9855897234d1-recuperacao-de-acesso-nao-validada",
@@ -483,7 +483,7 @@
     "software": "Outro",
     "risco": "Médio",
     "pendencia": "Recuperação de acesso não validada",
-    "proximaAcao": "Remover a autenticação por SMS vinculada ao telefone de Eduardo Alves.\n\nTransferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.\n\nValidar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração."
+    "proximaAcao": "Trocar a senha compartilhada e guardar a nova em gerenciador corporativo de senhas.\n\nConfirmar se o 2FA por SMS vinculado a Eduardo Alves vale para a conta investsmartmkt@gmail.com.\n\nRemover a autenticação por SMS vinculada ao telefone de Eduardo Alves.\n\nTransferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.\n\nValidar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração."
   },
   {
     "id": "senha-marketing-redes-sociais-icloud-risco-critico",

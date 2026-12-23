@@ -92,12 +92,12 @@
     "recoveryValidated": "A validar",
     "manualRisk": "Automático",
     "lastValidation": "16/11/2026",
-    "obs": "Email: gestaobankrio@gmail.com\nPass: B@nkri02018\n\nDupla verificação: Google Authenticator.\nIdentificador mascarado do autenticador: (**)*****-5850.",
-    "next": "Validar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial.",
+    "obs": "Email: gestaobankrio@gmail.com\nPass: removida deste registro em 23/12/2026 por estar exposta em repositório público; considerar comprometida até a troca\n\nDupla verificação: Google Authenticator.\nIdentificador mascarado do autenticador: (**)*****-5850.",
+    "next": "Trocar a senha exposta e guardar a nova em gerenciador corporativo de senhas.\n\nValidar responsável da conta, 2FA, métodos de recuperação, segundo administrador, plataformas vinculadas e local seguro de armazenamento da credencial.",
     "extra": {
       "accountEmail": "gestaobankrio@gmail.com",
       "loginUser": "",
-      "loginPassword": "B@nkri02018",
+      "loginPassword": "",
       "recoveryEmail": "A validar",
       "recoveryPhone": "(**)*****-5850",
       "accountPurpose": "Conta operacional Growth / Marketing",
@@ -114,7 +114,7 @@
       "technicalNote": "",
       "twoFactorApp": "Google Authenticator"
     },
-    "updatedAt": "2026-11-19T17:54:58.029Z"
+    "updatedAt": "2026-12-23T16:03:21.165Z"
   },
   {
     "schema": "growth-ops-record-v2",
@@ -3037,7 +3037,7 @@
     "recoveryValidated": "A validar",
     "manualRisk": "Alto",
     "lastValidation": "A validar",
-    "obs": "User:\nmarketing@investsmart.com.br\t\n\nPass:\nInvest@2026",
+    "obs": "Login: marketing@investsmart.com.br.\n\nSenha removida deste registro em 23/12/2026 por estar exposta em repositório público. Considerar a credencial comprometida até a troca.",
     "next": "Rotacionar a senha compartilhada, salvar a nova credencial em gerenciador corporativo de senhas, registrar somente referência segura à custódia, validar acesso e habilitar 2FA se disponível; confirmar responsáveis e recuperação.",
     "extra": {
       "assetType": "Plataforma de links",
@@ -3052,7 +3052,7 @@
       "dependencies": ""
     },
     "createdAt": "2026-11-27T19:30:05.224Z",
-    "updatedAt": "2026-11-27T19:33:57.123Z"
+    "updatedAt": "2026-12-23T16:03:21.165Z"
   },
   {
     "schema": "growth-ops-record-v2",
@@ -4655,7 +4655,7 @@
   {
     "schema": "growth-ops-record-v2",
     "id": "a1660299-a05e-4049-bdb8-9855897234d1",
-    "action": "Validar",
+    "action": "Atualizar",
     "software": "Outro",
     "ativo": "Claude",
     "categoria": "IA",
@@ -4673,8 +4673,8 @@
     "recoveryValidated": "A validar",
     "manualRisk": "Alto",
     "lastValidation": "20/08/2026",
-    "obs": "Acesso do Claude com autenticação por SMS vinculada ao telefone de Eduardo Alves, da área de Audiovisual.\n\nO código de verificação é recebido por Eduardo no fluxo de autenticação relacionado ao YouTube.\n\nPonto de atenção: a custódia do 2FA está fora da gestão direta de Growth/Marketing, gerando dependência operacional de uma pessoa específica para acesso, recuperação e continuidade da conta.\n\nNão registrar código de autenticação, número completo de telefone, senha ou qualquer credencial sensível neste painel.",
-    "next": "Remover a autenticação por SMS vinculada ao telefone de Eduardo Alves.\n\nTransferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.\n\nValidar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração.",
+    "obs": "Login informado pelo Marketing em 23/12/2026: investsmartmkt@gmail.com. Senha não registrada neste repositório público.\n\nAcesso do Claude com autenticação por SMS vinculada ao telefone de Eduardo Alves, da área de Audiovisual.\n\nO código de verificação é recebido por Eduardo no fluxo de autenticação relacionado ao YouTube.\n\nPonto de atenção: a custódia do 2FA está fora da gestão direta de Growth/Marketing, gerando dependência operacional de uma pessoa específica para acesso, recuperação e continuidade da conta.\n\nNão registrar código de autenticação, número completo de telefone, senha ou qualquer credencial sensível neste painel.",
+    "next": "Trocar a senha compartilhada e guardar a nova em gerenciador corporativo de senhas.\n\nConfirmar se o 2FA por SMS vinculado a Eduardo Alves vale para a conta investsmartmkt@gmail.com.\n\nRemover a autenticação por SMS vinculada ao telefone de Eduardo Alves.\n\nTransferir a custódia do 2FA para um responsável oficial da área gestora ou para um método corporativo controlado pela InvestSmart.\n\nValidar segundo administrador, método de recuperação da conta e registrar nova custódia após a alteração.",
     "extra": {
       "assetType": "",
       "purpose": "",
@@ -4683,10 +4683,12 @@
       "sourceSystem": "",
       "destinationSystem": "",
       "dependencies": "",
-      "technicalNote": ""
+      "technicalNote": "",
+      "login": "investsmartmkt@gmail.com",
+      "credentialStorage": "Gerenciador corporativo de senhas / a confirmar"
     },
     "createdAt": "2026-08-20T17:54:30.432Z",
-    "updatedAt": "2026-08-20T17:54:30.432Z"
+    "updatedAt": "2026-12-23T16:03:21.160Z"
   },
   {
     "schema": "growth-ops-record-v2",

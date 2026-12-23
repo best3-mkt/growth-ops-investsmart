@@ -1,5 +1,44 @@
 [
   {
+    "id": "audit-1798041801165-8df0258dde9be",
+    "date": "2026-12-23T16:03:21.165Z",
+    "issueNumber": null,
+    "action": "Atualizar",
+    "recordId": "gmail-gestaobankrio",
+    "software": "Gmail",
+    "ativo": "Gmail - Gestão BankRio",
+    "statusBefore": "Validado",
+    "statusAfter": "Validado",
+    "actor": "claude (a pedido do Marketing)",
+    "source": "commit-direto"
+  },
+  {
+    "id": "audit-1798041801165-b4068372a2c67",
+    "date": "2026-12-23T16:03:21.165Z",
+    "issueNumber": null,
+    "action": "Atualizar",
+    "recordId": "linktree-investsmart",
+    "software": "Linktree",
+    "ativo": "Linktree - InvestSmart",
+    "statusBefore": "A validar",
+    "statusAfter": "A validar",
+    "actor": "claude (a pedido do Marketing)",
+    "source": "commit-direto"
+  },
+  {
+    "id": "audit-1798041801165-ff19ceaf5d42e",
+    "date": "2026-12-23T16:03:21.165Z",
+    "issueNumber": null,
+    "action": "Atualizar",
+    "recordId": "a1660299-a05e-4049-bdb8-9855897234d1",
+    "software": "Outro",
+    "ativo": "Claude",
+    "statusBefore": "Validado",
+    "statusAfter": "Validado",
+    "actor": "claude (a pedido do Marketing)",
+    "source": "commit-direto"
+  },
+  {
     "id": "audit-1797878888479-3b178df68f981",
     "date": "2026-12-21T18:48:08.479Z",
     "issueNumber": null,

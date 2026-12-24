@@ -1,11 +1,11 @@
 {
   "schema": "growth-ops-health-check-v2.0",
-  "generatedAt": "2026-12-24T17:17:28.586Z",
+  "generatedAt": "2026-12-24T22:50:15.194Z",
   "mode": "dry-run-funnel",
   "run": {
     "type": "completa"
   },
-  "runUrl": "https://github.com/best3-mkt/growth-ops-investsmart/actions/runs/51631462675",
+  "runUrl": "https://github.com/best3-mkt/growth-ops-investsmart/actions/runs/51680221239",
   "googleServiceAccount": "growth-ops-leitura@growth-ops-monitor.iam.gserviceaccount.com",
   "totals": {
     "total": 66,
@@ -21,11 +21,11 @@
     "conversionStopped": 2,
     "noConversion": 20,
     "conversionNotDemonstrable": 36,
-    "leads24h": 322,
-    "leads7d": 2639
+    "leads24h": 275,
+    "leads7d": 2586
   },
   "summary": {
-    "rules": "5 OK, 31 em atenção, 28 críticas e 2 não testáveis.\n• Flamengo - Samyr: Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 02/09/2026, 12:02, há 113 dia(s). Fonte: Planilha Google de leads.\n• Fluminense - Samyr: Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 02/09/2026, 12:48, há 113 dia(s). Fonte: Planilha Google de leads.\n• Maracanã Glow Experience: Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.\n• Maracanã Magic Landing: Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.\n• Remix of Profissao de Elite - 3: Formulário falso: mostra confirmação ao visitante, mas os dados não saem da página (só telemetria: profission-elite-hub.lovable.app/__l5e/trackevents, www.youtube.com/youtubei/v1/player). Leads estão sendo perdidos.",
+    "rules": "5 OK, 31 em atenção, 28 críticas e 2 não testáveis.\n• Flamengo - Samyr: Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 02/09/2026, 12:02, há 113 dia(s). Fonte: Planilha Google de leads.\n• Fluminense - Samyr: Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 02/09/2026, 12:48, há 113 dia(s). Fonte: Planilha Google de leads.\n• Maracanã Glow Experience: Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.\n• Maracanã Magic Landing: Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.\n• Remix of Profissao de Elite - 3: Formulário falso: mostra confirmação ao visitante, mas os dados não saem da página (só telemetria: profission-elite-hub.lovable.app/__l5e/trackevents, www.youtube.com/youtubei/v1/player). Leads estão sendo perdidos.",
     "ai": null
   },
   "classificationPolicy": {
@@ -113,14 +113,14 @@
       "id": "lp-maracana-flamengo-samyr",
       "ativo": "LP - Flamengo - Samyr",
       "url": "https://maracana-flamengo.lovable.app",
-      "checkedAt": "2026-12-24T17:11:07.676Z",
+      "checkedAt": "2026-12-24T22:43:52.412Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://maracana-flamengo.lovable.app/",
         "rendered": true,
         "title": "Flamengo na Libertadores | Concorra a 1 par de ingressos",
-        "loadMs": 2780,
+        "loadMs": 3503,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -312,19 +312,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:11:31.019Z",
-          "windowStart": "2026-12-21T17:11:31.019Z",
+          "referenceAt": "2026-12-24T22:44:16.449Z",
+          "windowStart": "2026-12-21T22:44:16.449Z",
           "leadsInWindow": 0,
           "lastLeadAt": "2026-09-02T15:02:58.638Z",
           "daysWithoutConversion": 113,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 02/09/2026, 12:02, há 113 dia(s).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 02/09/2026, 12:02, há 113 dia(s).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão há 113 dias",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 02/09/2026, 12:02, há 113 dia(s). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 02/09/2026, 12:02, há 113 dia(s). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -365,7 +365,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 02/09/2026, 12:02, há 113 dia(s). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 02/09/2026, 12:02, há 113 dia(s). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -375,14 +375,14 @@
       "id": "lp-maracana-fluminense-samyr",
       "ativo": "LP - Fluminense - Samyr",
       "url": "https://maracana-fluminense.lovable.app",
-      "checkedAt": "2026-12-24T17:11:19.036Z",
+      "checkedAt": "2026-12-24T22:44:05.040Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://maracana-fluminense.lovable.app/",
         "rendered": true,
         "title": "Fluminense no Maracanã | Concorra a 1 par de ingressos",
-        "loadMs": 3079,
+        "loadMs": 3254,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -575,19 +575,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:11:43.983Z",
-          "windowStart": "2026-12-21T17:11:43.983Z",
+          "referenceAt": "2026-12-24T22:44:30.176Z",
+          "windowStart": "2026-12-21T22:44:30.176Z",
           "leadsInWindow": 0,
           "lastLeadAt": "2026-09-02T15:48:56.000Z",
           "daysWithoutConversion": 113,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 02/09/2026, 12:48, há 113 dia(s).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 02/09/2026, 12:48, há 113 dia(s).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão há 113 dias",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 02/09/2026, 12:48, há 113 dia(s). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 02/09/2026, 12:48, há 113 dia(s). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -628,7 +628,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 02/09/2026, 12:48, há 113 dia(s). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 02/09/2026, 12:48, há 113 dia(s). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -638,14 +638,14 @@
       "id": "lp-maracana-glow-experience",
       "ativo": "LP - Maracanã Glow Experience",
       "url": "https://maracana-glow-experience.lovable.app/",
-      "checkedAt": "2026-12-24T17:12:27.133Z",
+      "checkedAt": "2026-12-24T22:45:14.627Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://maracana-glow-experience.lovable.app/",
         "rendered": true,
         "title": "Torcida InvestSmart - Ganhe Ingressos VIP para o Maracanã",
-        "loadMs": 3660,
+        "loadMs": 2967,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -839,19 +839,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:12:51.398Z",
-          "windowStart": "2026-12-21T17:12:51.398Z",
+          "referenceAt": "2026-12-24T22:45:38.568Z",
+          "windowStart": "2026-12-21T22:45:38.568Z",
           "leadsInWindow": 0,
           "lastLeadAt": null,
           "daysWithoutConversion": null,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão (nenhum lead no histórico)",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.",
+        "reason": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -892,7 +892,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados."
+          "text": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados."
         }
       ],
       "previousVerdict": "Crítico",
@@ -902,14 +902,14 @@
       "id": "lp-maracana-magic-landing",
       "ativo": "LP - Maracanã Magic Landing",
       "url": "https://maracana-purple-glow.lovable.app",
-      "checkedAt": "2026-12-24T17:12:34.109Z",
+      "checkedAt": "2026-12-24T22:45:19.920Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://maracana-purple-glow.lovable.app/",
         "rendered": true,
         "title": "Torcida InvestSmart - Ganhe Ingressos VIP para o Maracanã",
-        "loadMs": 2817,
+        "loadMs": 2648,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -1103,19 +1103,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:12:57.589Z",
-          "windowStart": "2026-12-21T17:12:57.589Z",
+          "referenceAt": "2026-12-24T22:45:43.356Z",
+          "windowStart": "2026-12-21T22:45:43.356Z",
           "leadsInWindow": 0,
           "lastLeadAt": null,
           "daysWithoutConversion": null,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão (nenhum lead no histórico)",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.",
+        "reason": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": false,
@@ -1156,7 +1156,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados."
+          "text": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados."
         }
       ],
       "previousVerdict": "Crítico",
@@ -1166,14 +1166,14 @@
       "id": "lp-remix-of-profissao-de-elite-3",
       "ativo": "LP - Remix of Profissao de Elite - 3",
       "url": "https://profission-elite-hub.lovable.app",
-      "checkedAt": "2026-12-24T17:16:55.352Z",
+      "checkedAt": "2026-12-24T22:49:42.162Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://profission-elite-hub.lovable.app/",
         "rendered": true,
         "title": "Profissão de Elite — be.smart",
-        "loadMs": 706,
+        "loadMs": 735,
         "lcpMs": null,
         "jsErrors": [
           "F"
@@ -1304,20 +1304,20 @@
       ],
       "confirmation": "Falha confirmada em 2 checagens consecutivas",
       "previousVerdict": "Crítico",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-bikeletrica-is",
       "ativo": "LP - Bikeletrica Is",
       "url": "https://bikeletrica-is.lovable.app",
-      "checkedAt": "2026-12-24T17:10:47.899Z",
+      "checkedAt": "2026-12-24T22:43:32.220Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://bikeletrica-is.lovable.app/",
         "rendered": true,
         "title": "Concurso Cultural Corrida pelo Futuro | InvestSmart",
-        "loadMs": 1392,
+        "loadMs": 1427,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -1434,19 +1434,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:11:03.657Z",
-          "windowStart": "2026-12-21T17:11:03.657Z",
+          "referenceAt": "2026-12-24T22:43:47.812Z",
+          "windowStart": "2026-12-21T22:43:47.812Z",
           "leadsInWindow": 0,
           "lastLeadAt": null,
           "daysWithoutConversion": null,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:43 e 24/12/2026, 19:43 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão (nenhum lead no histórico)",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:43 e 24/12/2026, 19:43 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": false,
@@ -1471,7 +1471,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:43 e 24/12/2026, 19:43 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -1481,14 +1481,14 @@
       "id": "lp-besmart",
       "ativo": "LP - Lp Besmart",
       "url": "https://lp-besmart.lovable.app",
-      "checkedAt": "2026-12-24T17:12:21.312Z",
+      "checkedAt": "2026-12-24T22:45:08.931Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://lp-besmart.lovable.app/",
         "rendered": true,
         "title": "be.smart | Todas as soluções financeiras em um só lugar",
-        "loadMs": 1031,
+        "loadMs": 2462,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -1636,19 +1636,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:12:44.989Z",
-          "windowStart": "2026-12-21T17:12:44.989Z",
+          "referenceAt": "2026-12-24T22:45:33.275Z",
+          "windowStart": "2026-12-21T22:45:33.275Z",
           "leadsInWindow": 0,
           "lastLeadAt": "2026-10-30T16:47:18.000Z",
           "daysWithoutConversion": 55,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 30/10/2026, 13:47, há 55 dia(s).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 30/10/2026, 13:47, há 55 dia(s).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão há 55 dias",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 30/10/2026, 13:47, há 55 dia(s). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 30/10/2026, 13:47, há 55 dia(s). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": false,
@@ -1681,7 +1681,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 30/10/2026, 13:47, há 55 dia(s). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 30/10/2026, 13:47, há 55 dia(s). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -1691,14 +1691,14 @@
       "id": "lp-abertura-de-filial",
       "ativo": "LP - Abra sua Filial",
       "url": "https://aberturadefilial02.lovable.app/",
-      "checkedAt": "2026-12-24T17:09:49.600Z",
+      "checkedAt": "2026-12-24T22:42:35.089Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://aberturadefilial02.lovable.app/",
         "rendered": true,
         "title": "Abra uma filial InvestSmart | Estrutura para assessores consolidados",
-        "loadMs": 2283,
+        "loadMs": 1817,
         "lcpMs": null,
         "jsErrors": [
           "Unexpected token '<'",
@@ -1922,19 +1922,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:10:30.721Z",
-          "windowStart": "2026-12-21T17:10:30.721Z",
+          "referenceAt": "2026-12-24T22:43:21.782Z",
+          "windowStart": "2026-12-21T22:43:21.782Z",
           "leadsInWindow": 0,
           "lastLeadAt": "2026-10-02T08:07:03.000Z",
           "daysWithoutConversion": 83,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:10 e 24/12/2026, 14:10 (data atual). Último lead: 02/10/2026, 05:07, há 83 dia(s).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:43 e 24/12/2026, 19:43 (data atual). Último lead: 02/10/2026, 05:07, há 83 dia(s).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão há 83 dias",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:10 e 24/12/2026, 14:10 (data atual). Último lead: 02/10/2026, 05:07, há 83 dia(s). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:43 e 24/12/2026, 19:43 (data atual). Último lead: 02/10/2026, 05:07, há 83 dia(s). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -1971,7 +1971,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:10 e 24/12/2026, 14:10 (data atual). Último lead: 02/10/2026, 05:07, há 83 dia(s). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:43 e 24/12/2026, 19:43 (data atual). Último lead: 02/10/2026, 05:07, há 83 dia(s). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -1981,14 +1981,14 @@
       "id": "lp-bancarios",
       "ativo": "LP - bancarios",
       "url": "https://smart-banking-leap.lovable.app",
-      "checkedAt": "2026-12-24T17:15:04.195Z",
+      "checkedAt": "2026-12-24T22:47:50.173Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://smart-banking-leap.lovable.app/",
         "rendered": true,
         "title": "InvestSmart XP — Sua Carreira Sem Teto Começa Aqui",
-        "loadMs": 795,
+        "loadMs": 700,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -2133,20 +2133,20 @@
       ],
       "confirmation": "Falha confirmada em 2 checagens consecutivas",
       "previousVerdict": "Crítico",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-be-smart-home-plan",
       "ativo": "LP - Be Smart Home Plan",
       "url": "https://lpbesmart.lovable.app",
-      "checkedAt": "2026-12-24T17:15:29.904Z",
+      "checkedAt": "2026-12-24T22:48:15.784Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://lpbesmart.lovable.app/",
         "rendered": true,
         "title": "be.smart — Conquiste seu primeiro imóvel com planejamento",
-        "loadMs": 707,
+        "loadMs": 1106,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -2286,20 +2286,20 @@
       ],
       "confirmation": "Falha confirmada em 2 checagens consecutivas",
       "previousVerdict": "Crítico",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-investsmart-flow",
       "ativo": "LP - InvestSmart Flow",
       "url": "https://abertura-filial.lovable.app",
-      "checkedAt": "2026-12-24T17:15:57.541Z",
+      "checkedAt": "2026-12-24T22:48:44.087Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://abertura-filial.lovable.app/",
         "rendered": true,
         "title": "InvestSmart — Estrutura institucional para assessores de investimento",
-        "loadMs": 1003,
+        "loadMs": 1135,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -2420,20 +2420,20 @@
       ],
       "confirmation": "Falha confirmada em 2 checagens consecutivas",
       "previousVerdict": "Crítico",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-is-day-atibaia",
       "ativo": "LP - IS Day Atibaia",
       "url": "https://is-day-atibaia.lovable.app",
-      "checkedAt": "2026-12-24T17:11:55.526Z",
+      "checkedAt": "2026-12-24T22:44:40.812Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://is-day-atibaia.lovable.app/",
         "rendered": true,
         "title": "IS Day Atibaia | Carreira no Mercado Financeiro | InvestSmart",
-        "loadMs": 1272,
+        "loadMs": 1044,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -2619,19 +2619,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:12:04.826Z",
-          "windowStart": "2026-12-21T17:12:04.826Z",
+          "referenceAt": "2026-12-24T22:44:50.204Z",
+          "windowStart": "2026-12-21T22:44:50.204Z",
           "leadsInWindow": 0,
           "lastLeadAt": "2026-11-23T03:00:00.000Z",
           "daysWithoutConversion": 31,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 23/11/2026, 00:00, há 31 dia(s).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 23/11/2026, 00:00, há 31 dia(s).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão há 31 dias",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 23/11/2026, 00:00, há 31 dia(s). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 23/11/2026, 00:00, há 31 dia(s). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": false,
@@ -2672,7 +2672,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 23/11/2026, 00:00, há 31 dia(s). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 23/11/2026, 00:00, há 31 dia(s). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -2682,14 +2682,14 @@
       "id": "lp-is-day-les-gars",
       "ativo": "LP - IS DAY Les Gars",
       "url": "https://isday-lesgars.lovable.app",
-      "checkedAt": "2026-12-24T17:12:06.126Z",
+      "checkedAt": "2026-12-24T22:44:54.426Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://isday-lesgars.lovable.app/",
         "rendered": true,
         "title": "IS Day Matriz RJ | Carreira no Mercado Financeiro | InvestSmart",
-        "loadMs": 1321,
+        "loadMs": 1254,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -2713,7 +2713,7 @@
           }
         ],
         "whatsapp": false,
-        "successMessage": false,
+        "successMessage": true,
         "clicks": [
           "Quero participar do IS DAY"
         ],
@@ -2722,7 +2722,7 @@
         "backgroundRequests": [
           "isday-lesgars.lovable.app/__l5e/trackevents"
         ],
-        "successShown": false
+        "successShown": true
       },
       "tracking": {
         "tags": [
@@ -2895,19 +2895,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:12:21.312Z",
-          "windowStart": "2026-12-21T17:12:21.312Z",
+          "referenceAt": "2026-12-24T22:45:08.930Z",
+          "windowStart": "2026-12-21T22:45:08.930Z",
           "leadsInWindow": 0,
           "lastLeadAt": null,
           "daysWithoutConversion": null,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão (nenhum lead no histórico)",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": false,
@@ -2948,7 +2948,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -2958,14 +2958,14 @@
       "id": "lp-profissao-de-elite-2",
       "ativo": "LP - Profissao de Elite - 2",
       "url": "https://profissaodeelite2.lovable.app",
-      "checkedAt": "2026-12-24T17:16:35.667Z",
+      "checkedAt": "2026-12-24T22:49:22.508Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://profissaodeelite2.lovable.app/",
         "rendered": true,
         "title": "Profissão de Elite — be.smart",
-        "loadMs": 852,
+        "loadMs": 796,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -3091,20 +3091,20 @@
       ],
       "confirmation": "Falha confirmada em 2 checagens consecutivas",
       "previousVerdict": "Crítico",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-smart-campus",
       "ativo": "LP - Smart Campus",
       "url": "https://uni-finance-bridge.lovable.app",
-      "checkedAt": "2026-12-24T17:17:08.437Z",
+      "checkedAt": "2026-12-24T22:49:55.244Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://uni-finance-bridge.lovable.app/",
         "rendered": true,
         "title": "Smart Campus — Mercado financeiro dentro da sua universidade",
-        "loadMs": 720,
+        "loadMs": 677,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -3225,20 +3225,20 @@
       ],
       "confirmation": "Falha confirmada em 2 checagens consecutivas",
       "previousVerdict": "Crítico",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-calculadora-cdb-poupanca",
       "ativo": "LP - Calculadora CDB x Poupança",
       "url": "https://calculadora-rendafixa-investsmart.lovable.app",
-      "checkedAt": "2026-12-24T17:10:48.953Z",
+      "checkedAt": "2026-12-24T22:43:36.378Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://calculadora-rendafixa-investsmart.lovable.app/",
         "rendered": true,
         "title": "Quais investimentos rendem mais que a poupança?",
-        "loadMs": 1245,
+        "loadMs": 1236,
         "lcpMs": null,
         "jsErrors": [
           "Cannot read properties of null (reading 'addEventListener')",
@@ -3288,9 +3288,9 @@
           }
         ],
         "backgroundRequests": [
-          "www.google.com/rmkt/collect/436517334/",
-          "www.google.com/rmkt/collect/930118473/",
           "www.google.com/measurement/conversion",
+          "www.google.com/rmkt/collect/930118473/",
+          "www.google.com/rmkt/collect/436517334/",
           "www.google.com/ccm/collect",
           "ad.doubleclick.net/ccm/s/collect"
         ],
@@ -3399,45 +3399,45 @@
         "source": "google-sheet",
         "auto": true,
         "leads24h": 0,
-        "leads7d": 117,
-        "leadsPrev7d": 176,
-        "leads28d": 841,
+        "leads7d": 109,
+        "leadsPrev7d": 175,
+        "leads28d": 830,
         "lastLeadAt": "2026-12-23T13:23:59.000Z",
         "daily": [
-          42,
-          33,
+          40,
           32,
-          23,
-          13,
-          21,
-          12,
-          17,
-          12,
-          27,
+          34,
           22,
-          21,
-          18,
+          16,
+          16,
+          15,
+          14,
+          13,
+          25,
+          19,
+          25,
+          13,
           0
         ],
-        "trendPct": -34,
+        "trendPct": -38,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:11:04.414Z",
-          "windowStart": "2026-12-21T17:11:04.414Z",
-          "leadsInWindow": 39,
+          "referenceAt": "2026-12-24T22:43:51.198Z",
+          "windowStart": "2026-12-21T22:43:51.198Z",
+          "leadsInWindow": 38,
           "lastLeadAt": "2026-12-23T13:23:59.000Z",
           "daysWithoutConversion": 1,
           "lookbackDays": 3650,
           "result": "Com conversão",
           "source": "Planilha Google de leads"
         },
-        "expectedPerDay": 31.3,
-        "expectedInSilence": 37.4,
-        "silenceHours": 28,
+        "expectedPerDay": 31.2,
+        "expectedInSilence": 45.1,
+        "silenceHours": 33,
         "silenceProbability": 0,
         "status": "Conversão parada",
         "severity": "critical",
-        "reason": "Sem leads há 28 h; no ritmo normal seriam ~37 nesse período (chance de ser acaso < 1%).",
+        "reason": "Sem leads há 33 h; no ritmo normal seriam ~45 nesse período (chance de ser acaso < 1%).",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -3470,7 +3470,7 @@
         },
         {
           "severity": "critical",
-          "text": "Sem leads há 28 h; no ritmo normal seriam ~37 nesse período (chance de ser acaso < 1%)."
+          "text": "Sem leads há 33 h; no ritmo normal seriam ~45 nesse período (chance de ser acaso < 1%)."
         }
       ],
       "previousVerdict": "Crítico",
@@ -3480,14 +3480,14 @@
       "id": "lp-investsmart-xp",
       "ativo": "LP - Investsmart Xp",
       "url": "https://investsmart-xp.lovable.app",
-      "checkedAt": "2026-12-24T17:11:43.984Z",
+      "checkedAt": "2026-12-24T22:44:30.177Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://investsmart-xp.lovable.app/",
         "rendered": true,
         "title": "Assessor de investimentos profissional | InvestSmart XP",
-        "loadMs": 2099,
+        "loadMs": 1860,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -3639,19 +3639,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:11:52.964Z",
-          "windowStart": "2026-12-21T17:11:52.964Z",
+          "referenceAt": "2026-12-24T22:44:38.872Z",
+          "windowStart": "2026-12-21T22:44:38.872Z",
           "leadsInWindow": 0,
           "lastLeadAt": "2026-10-09T22:03:23.338Z",
-          "daysWithoutConversion": 75,
+          "daysWithoutConversion": 76,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 09/10/2026, 19:03, há 75 dia(s).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 09/10/2026, 19:03, há 76 dia(s).",
           "source": "Planilha Google de leads"
         },
-        "status": "Sem conversão há 75 dias",
+        "status": "Sem conversão há 76 dias",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 09/10/2026, 19:03, há 75 dia(s). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 09/10/2026, 19:03, há 76 dia(s). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": false,
@@ -3684,7 +3684,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 09/10/2026, 19:03, há 75 dia(s). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 09/10/2026, 19:03, há 76 dia(s). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -3694,14 +3694,14 @@
       "id": "lp-planeja-brasil-organico",
       "ativo": "LP - Planeja Brasil - Orgânico",
       "url": "https://planejamento-financeiro.investsmart.com.br/",
-      "checkedAt": "2026-12-24T17:13:01.169Z",
+      "checkedAt": "2026-12-24T22:45:45.945Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://planejamento-financeiro.investsmart.com.br/",
         "rendered": true,
         "title": "Planeja Brasil — Planejamento financeiro gratuito | InvestSmart XP",
-        "loadMs": 1451,
+        "loadMs": 1072,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -3922,19 +3922,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:13:17.050Z",
-          "windowStart": "2026-12-21T17:13:17.050Z",
+          "referenceAt": "2026-12-24T22:45:59.530Z",
+          "windowStart": "2026-12-21T22:45:59.530Z",
           "leadsInWindow": 0,
           "lastLeadAt": "2026-09-04T18:51:45.652Z",
-          "daysWithoutConversion": 110,
+          "daysWithoutConversion": 111,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:13 e 24/12/2026, 14:13 (data atual). Último lead: 04/09/2026, 15:51, há 110 dia(s).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 04/09/2026, 15:51, há 111 dia(s).",
           "source": "Planilha Google de leads"
         },
-        "status": "Sem conversão há 110 dias",
+        "status": "Sem conversão há 111 dias",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:13 e 24/12/2026, 14:13 (data atual). Último lead: 04/09/2026, 15:51, há 110 dia(s). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.",
+        "reason": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 04/09/2026, 15:51, há 111 dia(s). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -3967,7 +3967,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:13 e 24/12/2026, 14:13 (data atual). Último lead: 04/09/2026, 15:51, há 110 dia(s). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados."
+          "text": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 04/09/2026, 15:51, há 111 dia(s). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados."
         }
       ],
       "previousVerdict": "Crítico",
@@ -3977,14 +3977,14 @@
       "id": "lp-planeja-brasil-samyr",
       "ativo": "LP - Planeja Brasil - Samyr",
       "url": "https://seu-planejamento-financeiro.investsmart.com.br",
-      "checkedAt": "2026-12-24T17:13:06.731Z",
+      "checkedAt": "2026-12-24T22:45:51.508Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://seu-planejamento-financeiro.investsmart.com.br/",
         "rendered": true,
         "title": "Planeja Brasil — Planejamento financeiro gratuito | InvestSmart XP",
-        "loadMs": 2141,
+        "loadMs": 2403,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4023,8 +4023,8 @@
         "backgroundRequests": [
           "seu-planejamento-financeiro.investsmart.com.br/__l5e/trackevents",
           "fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws/events",
-          "snofje0za8n8.cloud.run/events",
           "seu-planejamento-financeiro.investsmart.com.br/cdn-cgi/rum",
+          "snofje0za8n8.cloud.run/events",
           "www.youtube.com/api/stats/qoe"
         ],
         "successShown": false
@@ -4201,19 +4201,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:13:21.507Z",
-          "windowStart": "2026-12-21T17:13:21.507Z",
+          "referenceAt": "2026-12-24T22:46:06.918Z",
+          "windowStart": "2026-12-21T22:46:06.918Z",
           "leadsInWindow": 0,
           "lastLeadAt": "2026-09-04T18:51:45.652Z",
-          "daysWithoutConversion": 110,
+          "daysWithoutConversion": 111,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:13 e 24/12/2026, 14:13 (data atual). Último lead: 04/09/2026, 15:51, há 110 dia(s).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:46 e 24/12/2026, 19:46 (data atual). Último lead: 04/09/2026, 15:51, há 111 dia(s).",
           "source": "Planilha Google de leads"
         },
-        "status": "Sem conversão há 110 dias",
+        "status": "Sem conversão há 111 dias",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:13 e 24/12/2026, 14:13 (data atual). Último lead: 04/09/2026, 15:51, há 110 dia(s). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.",
+        "reason": "Zero conversões entre 21/12/2026, 19:46 e 24/12/2026, 19:46 (data atual). Último lead: 04/09/2026, 15:51, há 111 dia(s). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -4246,7 +4246,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:13 e 24/12/2026, 14:13 (data atual). Último lead: 04/09/2026, 15:51, há 110 dia(s). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados."
+          "text": "Zero conversões entre 21/12/2026, 19:46 e 24/12/2026, 19:46 (data atual). Último lead: 04/09/2026, 15:51, há 111 dia(s). Fonte: Planilha Google de leads. Planilha compartilhada com outra LP: números somados."
         }
       ],
       "previousVerdict": "Crítico",
@@ -4256,14 +4256,14 @@
       "id": "lp-profissao-elite-cidades-brasil",
       "ativo": "LP - Profissão de Elite - Cidades do Brasil",
       "url": "https://profissao-elite.lovable.app",
-      "checkedAt": "2026-12-24T17:13:21.508Z",
+      "checkedAt": "2026-12-24T22:46:06.919Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://profissao-elite.lovable.app/",
         "rendered": true,
         "title": "Smart carreiras — smart carreiras",
-        "loadMs": 1913,
+        "loadMs": 1713,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4446,19 +4446,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:13:30.627Z",
-          "windowStart": "2026-12-21T17:13:30.627Z",
+          "referenceAt": "2026-12-24T22:46:15.643Z",
+          "windowStart": "2026-12-21T22:46:15.643Z",
           "leadsInWindow": 0,
           "lastLeadAt": "2026-08-25T15:38:24.000Z",
           "daysWithoutConversion": 121,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:13 e 24/12/2026, 14:13 (data atual). Último lead: 25/08/2026, 12:38, há 121 dia(s).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:46 e 24/12/2026, 19:46 (data atual). Último lead: 25/08/2026, 12:38, há 121 dia(s).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão há 121 dias",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:13 e 24/12/2026, 14:13 (data atual). Último lead: 25/08/2026, 12:38, há 121 dia(s). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:46 e 24/12/2026, 19:46 (data atual). Último lead: 25/08/2026, 12:38, há 121 dia(s). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -4495,7 +4495,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:13 e 24/12/2026, 14:13 (data atual). Último lead: 25/08/2026, 12:38, há 121 dia(s). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:46 e 24/12/2026, 19:46 (data atual). Último lead: 25/08/2026, 12:38, há 121 dia(s). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -4505,14 +4505,14 @@
       "id": "lp-raio-x-diagnostico-patrimonial",
       "ativo": "LP - Raio-X Diagnóstico Patrimonial",
       "url": "https://diagnosticopatrimonial-investsmart.lovable.app",
-      "checkedAt": "2026-12-24T17:13:26.697Z",
+      "checkedAt": "2026-12-24T22:46:13.837Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://diagnosticopatrimonial-investsmart.lovable.app/",
         "rendered": true,
         "title": "Raio-X Diagnóstico Patrimonial | InvestSmart",
-        "loadMs": 944,
+        "loadMs": 1290,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -4710,31 +4710,31 @@
         "source": "google-sheet",
         "auto": true,
         "leads24h": 0,
-        "leads7d": 42,
-        "leadsPrev7d": 64,
-        "leads28d": 277,
+        "leads7d": 40,
+        "leadsPrev7d": 65,
+        "leads28d": 273,
         "lastLeadAt": "2026-12-23T10:46:47.074Z",
         "daily": [
-          10,
-          3,
-          12,
-          13,
           9,
-          12,
-          5,
-          5,
+          3,
+          14,
+          14,
+          9,
+          9,
+          7,
+          3,
           4,
-          5,
+          7,
+          10,
           12,
-          11,
-          5,
+          4,
           0
         ],
-        "trendPct": -34,
+        "trendPct": -38,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:13:56.721Z",
-          "windowStart": "2026-12-21T17:13:56.721Z",
+          "referenceAt": "2026-12-24T22:46:43.012Z",
+          "windowStart": "2026-12-21T22:46:43.012Z",
           "leadsInWindow": 16,
           "lastLeadAt": "2026-12-23T10:46:47.074Z",
           "daysWithoutConversion": 1,
@@ -4742,13 +4742,13 @@
           "result": "Com conversão",
           "source": "Planilha Google de leads"
         },
-        "expectedPerDay": 10.4,
-        "expectedInSilence": 13.3,
-        "silenceHours": 30,
+        "expectedPerDay": 10.3,
+        "expectedInSilence": 15.4,
+        "silenceHours": 36,
         "silenceProbability": 0,
         "status": "Conversão parada",
         "severity": "critical",
-        "reason": "Sem leads há 30 h; no ritmo normal seriam ~13 nesse período (chance de ser acaso < 1%).",
+        "reason": "Sem leads há 36 h; no ritmo normal seriam ~15 nesse período (chance de ser acaso < 1%).",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -4785,7 +4785,7 @@
         },
         {
           "severity": "critical",
-          "text": "Sem leads há 30 h; no ritmo normal seriam ~13 nesse período (chance de ser acaso < 1%)."
+          "text": "Sem leads há 36 h; no ritmo normal seriam ~15 nesse período (chance de ser acaso < 1%)."
         }
       ],
       "previousVerdict": "Crítico",
@@ -4795,14 +4795,14 @@
       "id": "lp-smartsummit-miami",
       "ativo": "LP - smartsummit-miami",
       "url": "https://smartsummit-miami.lovable.app",
-      "checkedAt": "2026-12-24T17:14:25.125Z",
+      "checkedAt": "2026-12-24T22:47:11.717Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://smartsummit-miami.lovable.app/",
         "rendered": true,
         "title": "Smart Summit Miami 2026 | Sponsorship Packages",
-        "loadMs": 1257,
+        "loadMs": 1144,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -5004,19 +5004,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:14:39.304Z",
-          "windowStart": "2026-12-21T17:14:39.304Z",
+          "referenceAt": "2026-12-24T22:47:26.072Z",
+          "windowStart": "2026-12-21T22:47:26.072Z",
           "leadsInWindow": 0,
           "lastLeadAt": "2026-10-26T10:52:22.212Z",
           "daysWithoutConversion": 59,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:14 e 24/12/2026, 14:14 (data atual). Último lead: 26/10/2026, 07:52, há 59 dia(s).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:47 e 24/12/2026, 19:47 (data atual). Último lead: 26/10/2026, 07:52, há 59 dia(s).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão há 59 dias",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:14 e 24/12/2026, 14:14 (data atual). Último lead: 26/10/2026, 07:52, há 59 dia(s). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:47 e 24/12/2026, 19:47 (data atual). Último lead: 26/10/2026, 07:52, há 59 dia(s). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": false,
@@ -5045,7 +5045,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:14 e 24/12/2026, 14:14 (data atual). Último lead: 26/10/2026, 07:52, há 59 dia(s). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:47 e 24/12/2026, 19:47 (data atual). Último lead: 26/10/2026, 07:52, há 59 dia(s). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -5055,14 +5055,14 @@
       "id": "lp-best-franquias",
       "ativo": "LP - Best Franquias",
       "url": "https://bestfranquia.lovable.app",
-      "checkedAt": "2026-12-24T17:10:36.672Z",
+      "checkedAt": "2026-12-24T22:43:23.948Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://bestfranquia.lovable.app/",
         "rendered": true,
         "title": "Best Franquias — Empreenda com um dos maiores ecossistemas financeiros",
-        "loadMs": 1355,
+        "loadMs": 1668,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -5183,19 +5183,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:10:48.952Z",
-          "windowStart": "2026-12-21T17:10:48.952Z",
+          "referenceAt": "2026-12-24T22:43:36.378Z",
+          "windowStart": "2026-12-21T22:43:36.378Z",
           "leadsInWindow": 0,
           "lastLeadAt": null,
           "daysWithoutConversion": null,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:10 e 24/12/2026, 14:10 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:43 e 24/12/2026, 19:43 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão (nenhum lead no histórico)",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:10 e 24/12/2026, 14:10 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:43 e 24/12/2026, 19:43 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -5205,7 +5205,7 @@
       "formProvider": "Formulário HTML/React",
       "conversionTest": "Envia lead",
       "technicalStatus": "Crítico",
-      "note": "Zero conversões entre 21/12/2026, 14:10 e 24/12/2026, 14:10 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
+      "note": "Zero conversões entre 21/12/2026, 19:43 e 24/12/2026, 19:43 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
       "verdict": "Crítico",
       "severity": "critical",
       "score": 65,
@@ -5216,7 +5216,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:10 e 24/12/2026, 14:10 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:43 e 24/12/2026, 19:43 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -5226,14 +5226,14 @@
       "id": "lp-indique-ganhe-5mil",
       "ativo": "LP - Indique e Ganhe até R$ 5 mil",
       "url": "https://indiqueeganhe5mil.lovable.app/",
-      "checkedAt": "2026-12-24T17:11:22.417Z",
+      "checkedAt": "2026-12-24T22:44:10.682Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://indiqueeganhe5mil.lovable.app/",
         "rendered": true,
         "title": "InvestSmart — Ganhe até R$ 5 mil indicando um profissional bancário",
-        "loadMs": 1466,
+        "loadMs": 1046,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -5349,19 +5349,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:11:33.453Z",
-          "windowStart": "2026-12-21T17:11:33.453Z",
+          "referenceAt": "2026-12-24T22:44:21.151Z",
+          "windowStart": "2026-12-21T22:44:21.151Z",
           "leadsInWindow": 0,
           "lastLeadAt": "2026-09-22T22:02:51.000Z",
-          "daysWithoutConversion": 92,
+          "daysWithoutConversion": 93,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 22/09/2026, 19:02, há 92 dia(s).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 22/09/2026, 19:02, há 93 dia(s).",
           "source": "Planilha Google de leads"
         },
-        "status": "Sem conversão há 92 dias",
+        "status": "Sem conversão há 93 dias",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 22/09/2026, 19:02, há 92 dia(s). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 22/09/2026, 19:02, há 93 dia(s). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -5371,7 +5371,7 @@
       "formProvider": "Formulário HTML/React",
       "conversionTest": "Envia lead",
       "technicalStatus": "Crítico",
-      "note": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 22/09/2026, 19:02, há 92 dia(s). Fonte: Planilha Google de leads.",
+      "note": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 22/09/2026, 19:02, há 93 dia(s). Fonte: Planilha Google de leads.",
       "verdict": "Crítico",
       "severity": "critical",
       "score": 65,
@@ -5382,7 +5382,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:11 e 24/12/2026, 14:11 (data atual). Último lead: 22/09/2026, 19:02, há 92 dia(s). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:44 e 24/12/2026, 19:44 (data atual). Último lead: 22/09/2026, 19:02, há 93 dia(s). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -5392,14 +5392,14 @@
       "id": "lp-isday-matrizrj",
       "ativo": "LP - Isday Matrizrj",
       "url": "https://isday-matrizrj.lovable.app",
-      "checkedAt": "2026-12-24T17:12:19.256Z",
+      "checkedAt": "2026-12-24T22:45:04.861Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://isday-matrizrj.lovable.app/",
         "rendered": true,
         "title": "IS Day 2026 | Matriz RJ — InvestSmart | Sua próxima carreira começa aqui",
-        "loadMs": 1250,
+        "loadMs": 1440,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -5515,19 +5515,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:12:27.132Z",
-          "windowStart": "2026-12-21T17:12:27.132Z",
+          "referenceAt": "2026-12-24T22:45:13.889Z",
+          "windowStart": "2026-12-21T22:45:13.889Z",
           "leadsInWindow": 0,
           "lastLeadAt": "2026-11-13T18:21:03.000Z",
-          "daysWithoutConversion": 40,
+          "daysWithoutConversion": 41,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 13/11/2026, 15:21, há 40 dia(s).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 13/11/2026, 15:21, há 41 dia(s).",
           "source": "Planilha Google de leads"
         },
-        "status": "Sem conversão há 40 dias",
+        "status": "Sem conversão há 41 dias",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 13/11/2026, 15:21, há 40 dia(s). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 13/11/2026, 15:21, há 41 dia(s). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": false,
@@ -5537,7 +5537,7 @@
       "formProvider": "Formulário HTML/React",
       "conversionTest": "Envia lead",
       "technicalStatus": "Crítico",
-      "note": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 13/11/2026, 15:21, há 40 dia(s). Fonte: Planilha Google de leads.",
+      "note": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 13/11/2026, 15:21, há 41 dia(s). Fonte: Planilha Google de leads.",
       "verdict": "Crítico",
       "severity": "critical",
       "score": 65,
@@ -5548,7 +5548,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 13/11/2026, 15:21, há 40 dia(s). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 13/11/2026, 15:21, há 41 dia(s). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -5558,18 +5558,18 @@
       "id": "lp-live-ao-vivo-melhor-profissao",
       "ativo": "LP - Live ao Vivo / Melhor Profissão",
       "url": "https://melhorprofissao.lovable.app",
-      "checkedAt": "2026-12-24T17:12:19.531Z",
+      "checkedAt": "2026-12-24T22:45:06.101Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://melhorprofissao.lovable.app/",
         "rendered": true,
         "title": "A Melhor Profissão · Live com Samyr Castro · Seg a qui, 18h",
-        "loadMs": 1641,
+        "loadMs": 1467,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
-        "textLength": 5068,
+        "textLength": 5071,
         "looksLike404": false
       },
       "form": {
@@ -5688,19 +5688,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:12:34.109Z",
-          "windowStart": "2026-12-21T17:12:34.109Z",
+          "referenceAt": "2026-12-24T22:45:19.920Z",
+          "windowStart": "2026-12-21T22:45:19.920Z",
           "leadsInWindow": 0,
           "lastLeadAt": "2026-08-26T22:28:55.000Z",
-          "daysWithoutConversion": 119,
+          "daysWithoutConversion": 120,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 26/08/2026, 19:28, há 119 dia(s).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 26/08/2026, 19:28, há 120 dia(s).",
           "source": "Planilha Google de leads"
         },
-        "status": "Sem conversão há 119 dias",
+        "status": "Sem conversão há 120 dias",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 26/08/2026, 19:28, há 119 dia(s). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 26/08/2026, 19:28, há 120 dia(s). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -5710,7 +5710,7 @@
       "formProvider": "Formulário HTML/React",
       "conversionTest": "Envia lead",
       "technicalStatus": "Crítico",
-      "note": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 26/08/2026, 19:28, há 119 dia(s). Fonte: Planilha Google de leads.",
+      "note": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 26/08/2026, 19:28, há 120 dia(s). Fonte: Planilha Google de leads.",
       "verdict": "Crítico",
       "severity": "critical",
       "score": 65,
@@ -5721,7 +5721,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:12 e 24/12/2026, 14:12 (data atual). Último lead: 26/08/2026, 19:28, há 119 dia(s). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Último lead: 26/08/2026, 19:28, há 120 dia(s). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -5731,14 +5731,14 @@
       "id": "lp-patrocinio-smart-summit-samyr",
       "ativo": "LP - Patrocínio Smart Summit - Samyr",
       "url": "https://patrocinio-smart-summit-samyr.gestaobankrio.workers.dev",
-      "checkedAt": "2026-12-24T17:12:51.399Z",
+      "checkedAt": "2026-12-24T22:45:38.568Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://patrocinio-smart-summit-samyr.gestaobankrio.workers.dev/",
         "rendered": true,
         "title": "Smart Summit — Patrocínio para marcas do mercado financeiro",
-        "loadMs": 519,
+        "loadMs": 649,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -5852,19 +5852,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:13:01.168Z",
-          "windowStart": "2026-12-21T17:13:01.168Z",
+          "referenceAt": "2026-12-24T22:45:45.944Z",
+          "windowStart": "2026-12-21T22:45:45.944Z",
           "leadsInWindow": 0,
           "lastLeadAt": null,
           "daysWithoutConversion": null,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:13 e 24/12/2026, 14:13 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão (nenhum lead no histórico)",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:13 e 24/12/2026, 14:13 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -5874,7 +5874,7 @@
       "formProvider": "Formulário HTML/React",
       "conversionTest": "Envia lead",
       "technicalStatus": "Crítico",
-      "note": "Zero conversões entre 21/12/2026, 14:13 e 24/12/2026, 14:13 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
+      "note": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
       "verdict": "Crítico",
       "severity": "critical",
       "score": 65,
@@ -5885,7 +5885,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:13 e 24/12/2026, 14:13 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:45 e 24/12/2026, 19:45 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -5895,14 +5895,14 @@
       "id": "lp-seguro-de-vida-patrimonial",
       "ativo": "LP - Seguro de vida Patrimonial",
       "url": "https://segurodevidapatrimonial.lovable.app",
-      "checkedAt": "2026-12-24T17:13:56.722Z",
+      "checkedAt": "2026-12-24T22:46:42.313Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://segurodevidapatrimonial.lovable.app/",
         "rendered": true,
         "title": "Seguro de Vida Patrimonial be.smart",
-        "loadMs": 1151,
+        "loadMs": 1710,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -6018,19 +6018,19 @@
         "trendPct": null,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:14:04.514Z",
-          "windowStart": "2026-12-21T17:14:04.514Z",
+          "referenceAt": "2026-12-24T22:46:50.397Z",
+          "windowStart": "2026-12-21T22:46:50.397Z",
           "leadsInWindow": 0,
           "lastLeadAt": null,
           "daysWithoutConversion": null,
           "lookbackDays": 3650,
           "result": "Sem conversão",
-          "evidence": "Zero conversões entre 21/12/2026, 14:14 e 24/12/2026, 14:14 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
+          "evidence": "Zero conversões entre 21/12/2026, 19:46 e 24/12/2026, 19:46 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros).",
           "source": "Planilha Google de leads"
         },
         "status": "Sem conversão (nenhum lead no histórico)",
         "severity": "critical",
-        "reason": "Zero conversões entre 21/12/2026, 14:14 e 24/12/2026, 14:14 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
+        "reason": "Zero conversões entre 21/12/2026, 19:46 e 24/12/2026, 19:46 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": false,
@@ -6040,7 +6040,7 @@
       "formProvider": "Formulário HTML/React",
       "conversionTest": "Envia lead",
       "technicalStatus": "Crítico",
-      "note": "Zero conversões entre 21/12/2026, 14:14 e 24/12/2026, 14:14 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
+      "note": "Zero conversões entre 21/12/2026, 19:46 e 24/12/2026, 19:46 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads.",
       "verdict": "Crítico",
       "severity": "critical",
       "score": 65,
@@ -6051,7 +6051,7 @@
         },
         {
           "severity": "critical",
-          "text": "Zero conversões entre 21/12/2026, 14:14 e 24/12/2026, 14:14 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads."
+          "text": "Zero conversões entre 21/12/2026, 19:46 e 24/12/2026, 19:46 (data atual). Nenhum lead com sucesso em todo o histórico disponível na fonte (3650 dia(s) de registros). Fonte: Planilha Google de leads."
         }
       ],
       "previousVerdict": "Crítico",
@@ -6061,14 +6061,14 @@
       "id": "lp-besmart-recruit-day",
       "ativo": "LP - Be.Smart Recruit Day",
       "url": "https://recruit-shine-leap.lovable.app",
-      "checkedAt": "2026-12-24T17:10:20.502Z",
+      "checkedAt": "2026-12-24T22:43:10.323Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://recruit-shine-leap.lovable.app/",
         "rendered": true,
         "title": "Be.smart Recruta Day - Seu Talento em alta no mercado financeiro",
-        "loadMs": 2278,
+        "loadMs": 1267,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -6311,14 +6311,14 @@
       "id": "lp-remix-of-meu-novo-lar-quiz",
       "ativo": "LP - Remix of Meu Novo Lar - Quiz",
       "url": "https://meu-novo-lar-quiz.lovable.app",
-      "checkedAt": "2026-12-24T17:13:37.780Z",
+      "checkedAt": "2026-12-24T22:46:20.138Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://meu-novo-lar-quiz.lovable.app/",
         "rendered": true,
         "title": "Diagnóstico Meu Novo Lar",
-        "loadMs": 1082,
+        "loadMs": 910,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -6513,20 +6513,20 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-copia-campanha-bike-eletrica",
       "ativo": "LP - [Cópia] - Campanha Bike Eletrica",
       "url": "https://campanhabikeletrica.lovable.app",
-      "checkedAt": "2026-12-24T17:09:49.600Z",
+      "checkedAt": "2026-12-24T22:42:35.089Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://campanhabikeletrica.lovable.app/",
         "rendered": true,
         "title": "Concurso InvestSmart | Concorra a uma Bicicleta Elétrica",
-        "loadMs": 2044,
+        "loadMs": 1808,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -6711,20 +6711,20 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-fla-nacao-maracana-22-10",
       "ativo": "LP - Fla Nação - Maracanã 22-10",
       "url": "https://fla-nacao-maracana.lovable.app",
-      "checkedAt": "2026-12-24T17:11:04.417Z",
+      "checkedAt": "2026-12-24T22:43:51.199Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://fla-nacao-maracana.lovable.app/",
         "rendered": true,
         "title": "Flamengo na Libertadores | Concorra a 2 pares de ingressos",
-        "loadMs": 2866,
+        "loadMs": 1015,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -6932,25 +6932,247 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
+    },
+    {
+      "id": "lp-vasco-gigante-maracana-20-10",
+      "ativo": "LP - Vasco Gigante - Maracanã 20-10",
+      "url": "https://maracana-vasco.lovable.app",
+      "checkedAt": "2026-12-24T22:47:13.125Z",
+      "page": {
+        "online": true,
+        "httpStatus": 200,
+        "finalUrl": "https://maracana-vasco.lovable.app/",
+        "rendered": true,
+        "title": "Vasco na Sul-Americana | Concorra a 1 par de ingressos",
+        "loadMs": 2712,
+        "lcpMs": null,
+        "jsErrors": [],
+        "failedResources": 0,
+        "textLength": 2446,
+        "looksLike404": false
+      },
+      "form": {
+        "detected": true,
+        "provider": "Bitrix24"
+      },
+      "funnel": {
+        "status": "Inconclusivo (validação bloqueou)",
+        "destinations": [],
+        "requests": [],
+        "whatsapp": false,
+        "successMessage": false,
+        "clicks": [
+          "Concorra",
+          "Quero concorrer",
+          "Concorra",
+          "Quero concorrer"
+        ],
+        "fieldsFilled": 3,
+        "endpointProbes": [],
+        "backgroundRequests": [
+          "crm.hub-bnk.com/bitrix/services/main/ajax.php",
+          "maracana-vasco.lovable.app/__l5e/trackevents"
+        ],
+        "successShown": false
+      },
+      "tracking": {
+        "tags": [
+          "Meta Pixel"
+        ],
+        "pixels": [
+          "Meta Pixel"
+        ],
+        "pageEvents": [
+          "Meta Pixel: PageView"
+        ],
+        "submitEvents": [
+          "Meta Pixel: Lead",
+          "Meta Pixel: PageView"
+        ],
+        "meta": {
+          "hits": [
+            {
+              "phase": "load",
+              "event": "PageView",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://maracana-vasco.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "Lead",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://maracana-vasco.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "PageView",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://maracana-vasco.lovable.app"
+            },
+            {
+              "phase": "submit",
+              "event": "Lead",
+              "pixelId": "328736425190714",
+              "hasEventId": false,
+              "dlPath": "https://maracana-vasco.lovable.app"
+            }
+          ],
+          "pixelIds": [
+            "328736425190714"
+          ],
+          "coreSetup": [
+            "328736425190714"
+          ]
+        },
+        "urlTrail": [
+          {
+            "phase": "load",
+            "url": "https://maracana-vasco.lovable.app"
+          },
+          {
+            "phase": "load",
+            "url": "https://maracana-vasco.lovable.app"
+          },
+          {
+            "phase": "submit",
+            "url": "https://maracana-vasco.lovable.app"
+          },
+          {
+            "phase": "submit",
+            "url": "https://maracana-vasco.lovable.app"
+          }
+        ],
+        "consent": {
+          "bannerDetected": false,
+          "accepted": false,
+          "pixelBeforeConsent": false,
+          "label": null
+        },
+        "thankYouProbe": null,
+        "conformity": {
+          "status": "Não conforme (4)",
+          "policyVersion": "1.0",
+          "checks": [
+            {
+              "id": "pixel_presente",
+              "label": "Meta Pixel instalado",
+              "result": "ok",
+              "detail": "Pixel 328736425190714."
+            },
+            {
+              "id": "pixel_cadastro",
+              "label": "Pixel igual ao cadastro",
+              "result": "alerta",
+              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714. Registrar o Pixel esperado no Growth Ops."
+            },
+            {
+              "id": "pixel_compartilhado",
+              "label": "Pixel exclusivo",
+              "result": "falha",
+              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+30 LP: lp-abertura-de-filial, lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+            },
+            {
+              "id": "lead_padrao",
+              "label": "Lead padrão no envio",
+              "result": "n/a",
+              "detail": "Envio simulado não concluído; validar manualmente."
+            },
+            {
+              "id": "lead_unico",
+              "label": "Um Lead por envio",
+              "result": "falha",
+              "detail": "2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado."
+            },
+            {
+              "id": "lead_event_id",
+              "label": "Lead com eventID",
+              "result": "falha",
+              "detail": "Lead sem eventID (2/2): impede deduplicação com a Conversions API."
+            },
+            {
+              "id": "url_obrigado",
+              "label": "Evento na URL do obrigado",
+              "result": "alerta",
+              "detail": "Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
+            },
+            {
+              "id": "consentimento",
+              "label": "Pixel só após consentimento",
+              "result": "falha",
+              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+            }
+          ]
+        },
+        "fbq": true,
+        "gtag": false
+      },
+      "conversion": {
+        "status": "Não monitorada",
+        "severity": "neutral",
+        "reason": "Destino do lead não usa n8n nem planilha documentada e o repositório da LP não foi lido; configurar em data/conversion-sources.json."
+      },
+      "destinationDocumented": false,
+      "online": true,
+      "httpStatus": 200,
+      "formDetected": true,
+      "formProvider": "Bitrix24",
+      "conversionTest": "Inconclusivo (validação bloqueou)",
+      "technicalStatus": "Atenção",
+      "note": "O robô não conseguiu concluir o envio (validação bloqueou); nenhum dado saiu da página nem houve confirmação. Validar manualmente.",
+      "verdict": "Atenção",
+      "severity": "attention",
+      "score": 75,
+      "reasons": [
+        {
+          "severity": "attention",
+          "text": "O robô não conseguiu concluir o envio (validação bloqueou); nenhum dado saiu da página nem houve confirmação. Validar manualmente."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: 2 eventos Lead para um único envio: conversões infladas e custo por lead subestimado."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+30 LP: lp-abertura-de-filial, lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
+        },
+        {
+          "severity": "attention",
+          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
+        },
+        {
+          "severity": "neutral",
+          "text": "Rastreamento: Lead sem eventID (2/2): impede deduplicação com a Conversions API."
+        },
+        {
+          "severity": "neutral",
+          "text": "Rastreamento: Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
+        }
+      ],
+      "previousVerdict": "Atenção",
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-dolarizacao-patrimonial",
       "ativo": "LP - InvestSmart - Dolarização Patrimonial",
       "url": "https://campanha-dolarizacao.lovable.app",
-      "checkedAt": "2026-12-24T17:11:26.762Z",
+      "checkedAt": "2026-12-24T22:44:15.746Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://campanha-dolarizacao.lovable.app/",
         "rendered": true,
         "title": "Proteja seu patrimônio em dólar | InvestSmart",
-        "loadMs": 1809,
+        "loadMs": 2618,
         "lcpMs": null,
         "jsErrors": [
+          "Cannot read properties of null (reading 'contentWindow')",
           "Cannot read properties of undefined (reading 'split')",
           "Uncaught [object Object]",
-          "Cannot read properties of null (reading 'contentWindow')",
+          "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
           "Cannot read properties of null (reading 'addEventListener')"
         ],
         "failedResources": 0,
@@ -6981,8 +7203,8 @@
         "fieldsFilled": 5,
         "endpointProbes": [],
         "backgroundRequests": [
-          "www.google.com/rmkt/collect/930118473/",
           "www.google.com/rmkt/collect/436517334/",
+          "www.google.com/rmkt/collect/930118473/",
           "campanha-dolarizacao.lovable.app/__l5e/trackevents"
         ],
         "successShown": false
@@ -7146,8 +7368,8 @@
         "trendPct": 0,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:11:37.935Z",
-          "windowStart": "2026-12-21T17:11:37.935Z",
+          "referenceAt": "2026-12-24T22:44:27.450Z",
+          "windowStart": "2026-12-21T22:44:27.450Z",
           "leadsInWindow": 3,
           "lastLeadAt": "2026-12-24T15:00:00.000Z",
           "daysWithoutConversion": 0,
@@ -7155,9 +7377,9 @@
           "result": "Com conversão",
           "source": "Planilha Google de leads"
         },
-        "expectedPerDay": 0.6,
+        "expectedPerDay": 0.7,
         "expectedInSilence": 0,
-        "silenceHours": 2,
+        "silenceHours": 8,
         "silenceProbability": 1,
         "status": "Convertendo",
         "severity": "ok",
@@ -7171,14 +7393,14 @@
       "formProvider": "Formulário HTML/React",
       "conversionTest": "Envia lead",
       "technicalStatus": "Atenção",
-      "note": "4 erro(s) de JavaScript: Cannot read properties of undefined (reading 'split')",
+      "note": "5 erro(s) de JavaScript: Cannot read properties of null (reading 'contentWindow')",
       "verdict": "Atenção",
       "severity": "attention",
       "score": 77,
       "reasons": [
         {
           "severity": "attention",
-          "text": "4 erro(s) de JavaScript: Cannot read properties of undefined (reading 'split')"
+          "text": "5 erro(s) de JavaScript: Cannot read properties of null (reading 'contentWindow')"
         },
         {
           "severity": "ok",
@@ -7212,14 +7434,14 @@
       "id": "lp-onde-investir-2027",
       "ativo": "LP - InvestSmart - Onde Investir em 2027",
       "url": "https://onde-investir-2027.lovable.app",
-      "checkedAt": "2026-12-24T17:11:31.020Z",
+      "checkedAt": "2026-12-24T22:44:16.449Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://onde-investir-2027.lovable.app/",
         "rendered": true,
         "title": "Onde Investir em 2027 | E-book gratuito | InvestSmart XP",
-        "loadMs": 876,
+        "loadMs": 816,
         "lcpMs": null,
         "jsErrors": [
           "Cannot read properties of undefined (reading 'split')",
@@ -7429,14 +7651,14 @@
       "id": "lp-recruta-day-betratus",
       "ativo": "LP - Recruta Day betratus",
       "url": "https://recrutadaybestratus.lovable.app",
-      "checkedAt": "2026-12-24T17:13:28.467Z",
+      "checkedAt": "2026-12-24T22:46:15.644Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://recrutadaybestratus.lovable.app/",
         "rendered": true,
         "title": "Recruta Day BeTratus 2026 · Encontro presencial em São Paulo",
-        "loadMs": 2338,
+        "loadMs": 2026,
         "lcpMs": null,
         "jsErrors": [
           "Unexpected token ':'"
@@ -7566,20 +7788,20 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-compartilhado-meu-novo-lar-quiz",
       "ativo": "LP - [Compartilhado] Meu Novo Lar - Quiz",
       "url": "https://meu-novo-lar-compartilhado.lovable.app",
-      "checkedAt": "2026-12-24T17:09:49.600Z",
+      "checkedAt": "2026-12-24T22:42:35.088Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://meu-novo-lar-compartilhado.lovable.app/",
         "rendered": true,
         "title": "Diagnóstico Meu Novo Lar — be.smart",
-        "loadMs": 2212,
+        "loadMs": 1379,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -7736,46 +7958,46 @@
         "source": "google-sheet",
         "auto": true,
         "sharedSource": true,
-        "leads24h": 3,
-        "leads7d": 54,
-        "leadsPrev7d": 68,
+        "leads24h": 6,
+        "leads7d": 55,
+        "leadsPrev7d": 66,
         "leads28d": 223,
-        "lastLeadAt": "2026-12-24T15:50:24.562Z",
+        "lastLeadAt": "2026-12-24T21:34:30.091Z",
         "daily": [
-          12,
-          6,
-          9,
-          7,
-          11,
-          13,
-          10,
-          5,
-          9,
           8,
-          10,
-          10,
+          7,
+          8,
+          8,
+          14,
+          12,
           9,
-          3
+          4,
+          11,
+          6,
+          13,
+          7,
+          8,
+          6
         ],
-        "trendPct": -21,
+        "trendPct": -17,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:10:14.926Z",
-          "windowStart": "2026-12-21T17:10:14.926Z",
-          "leadsInWindow": 22,
-          "lastLeadAt": "2026-12-24T15:50:24.562Z",
+          "referenceAt": "2026-12-24T22:42:59.328Z",
+          "windowStart": "2026-12-21T22:42:59.328Z",
+          "leadsInWindow": 21,
+          "lastLeadAt": "2026-12-24T21:34:30.091Z",
           "daysWithoutConversion": 0,
           "lookbackDays": 3650,
           "result": "Com conversão",
           "source": "Planilha Google de leads"
         },
         "expectedPerDay": 8,
-        "expectedInSilence": 0.5,
+        "expectedInSilence": 0.6,
         "silenceHours": 1,
-        "silenceProbability": 0.5954,
+        "silenceProbability": 0.5328,
         "status": "Convertendo",
         "severity": "ok",
-        "reason": "54 leads em 7 dias (-21% vs semana anterior). Planilha compartilhada com outra LP: números somados.",
+        "reason": "55 leads em 7 dias (-17% vs semana anterior). Planilha compartilhada com outra LP: números somados.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": false,
@@ -7808,24 +8030,24 @@
         },
         {
           "severity": "ok",
-          "text": "54 leads em 7 dias (-21% vs semana anterior). Planilha compartilhada com outra LP: números somados."
+          "text": "55 leads em 7 dias (-17% vs semana anterior). Planilha compartilhada com outra LP: números somados."
         }
       ],
-      "previousVerdict": "Crítico",
+      "previousVerdict": "Atenção",
       "verdictSince": "2026-12-24T17:17:28.586Z"
     },
     {
       "id": "lp-consorcio-inteligente-simulador-85",
       "ativo": "LP - consorcio-inteligente-simulador-85",
       "url": "https://consorcio-inteligente-simulador-85.lovable.app",
-      "checkedAt": "2026-12-24T17:10:57.887Z",
+      "checkedAt": "2026-12-24T22:43:42.735Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://consorcio-inteligente-simulador-85.lovable.app/",
         "rendered": true,
         "title": "Simulador de Consórcio - Economia Sem Juros | Parcelas Reduzidas",
-        "loadMs": 1155,
+        "loadMs": 1009,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -7933,20 +8155,20 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-flu-guerreiro-maracana-14-10",
       "ativo": "LP - Flu Guerreiro - Maracanã 14-10",
       "url": "https://flu-guerreiro-maracana.lovable.app",
-      "checkedAt": "2026-12-24T17:11:09.561Z",
+      "checkedAt": "2026-12-24T22:43:58.263Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://flu-guerreiro-maracana.lovable.app/",
         "rendered": true,
         "title": "Fluminense no Maracanã | Concorra a ingressos de camarote",
-        "loadMs": 3197,
+        "loadMs": 2743,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -8125,20 +8347,20 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-meu-novo-lar-quiz",
       "ativo": "LP - Meu Novo Lar - Quiz",
       "url": "https://meu-novo-lar-quiz-2.lovable.app",
-      "checkedAt": "2026-12-24T17:12:43.606Z",
+      "checkedAt": "2026-12-24T22:45:28.757Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://meu-novo-lar-quiz-2.lovable.app/",
         "rendered": true,
         "title": "Diagnóstico Meu Novo Lar — be.smart",
-        "loadMs": 1586,
+        "loadMs": 1252,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -8295,46 +8517,46 @@
         "source": "google-sheet",
         "auto": true,
         "sharedSource": true,
-        "leads24h": 3,
-        "leads7d": 54,
-        "leadsPrev7d": 68,
+        "leads24h": 6,
+        "leads7d": 55,
+        "leadsPrev7d": 66,
         "leads28d": 223,
-        "lastLeadAt": "2026-12-24T15:50:24.562Z",
+        "lastLeadAt": "2026-12-24T21:34:30.091Z",
         "daily": [
-          12,
-          6,
-          9,
-          7,
-          11,
-          13,
-          10,
-          5,
-          9,
           8,
-          10,
-          10,
+          7,
+          8,
+          8,
+          14,
+          12,
           9,
-          3
+          4,
+          11,
+          6,
+          13,
+          7,
+          8,
+          6
         ],
-        "trendPct": -21,
+        "trendPct": -17,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:13:06.729Z",
-          "windowStart": "2026-12-21T17:13:06.729Z",
-          "leadsInWindow": 22,
-          "lastLeadAt": "2026-12-24T15:50:24.562Z",
+          "referenceAt": "2026-12-24T22:45:51.507Z",
+          "windowStart": "2026-12-21T22:45:51.507Z",
+          "leadsInWindow": 21,
+          "lastLeadAt": "2026-12-24T21:34:30.091Z",
           "daysWithoutConversion": 0,
           "lookbackDays": 3650,
           "result": "Com conversão",
           "source": "Planilha Google de leads"
         },
         "expectedPerDay": 8,
-        "expectedInSilence": 0.5,
+        "expectedInSilence": 0.6,
         "silenceHours": 1,
-        "silenceProbability": 0.5954,
+        "silenceProbability": 0.5328,
         "status": "Convertendo",
         "severity": "ok",
-        "reason": "54 leads em 7 dias (-21% vs semana anterior). Planilha compartilhada com outra LP: números somados.",
+        "reason": "55 leads em 7 dias (-17% vs semana anterior). Planilha compartilhada com outra LP: números somados.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": false,
@@ -8367,237 +8589,28 @@
         },
         {
           "severity": "ok",
-          "text": "54 leads em 7 dias (-21% vs semana anterior). Planilha compartilhada com outra LP: números somados."
-        }
-      ],
-      "previousVerdict": "Crítico",
-      "verdictSince": "2026-12-24T17:17:28.586Z"
-    },
-    {
-      "id": "lp-vasco-gigante-maracana-20-10",
-      "ativo": "LP - Vasco Gigante - Maracanã 20-10",
-      "url": "https://maracana-vasco.lovable.app",
-      "checkedAt": "2026-12-24T17:14:29.148Z",
-      "page": {
-        "online": true,
-        "httpStatus": 200,
-        "finalUrl": "https://maracana-vasco.lovable.app/",
-        "rendered": true,
-        "title": "Vasco na Sul-Americana | Concorra a 1 par de ingressos",
-        "loadMs": 3078,
-        "lcpMs": null,
-        "jsErrors": [],
-        "failedResources": 0,
-        "textLength": 2446,
-        "looksLike404": false
-      },
-      "form": {
-        "detected": true,
-        "provider": "Bitrix24"
-      },
-      "funnel": {
-        "status": "Inconclusivo (validação bloqueou)",
-        "destinations": [],
-        "requests": [],
-        "whatsapp": false,
-        "successMessage": false,
-        "clicks": [
-          "Quero concorrer",
-          "Concorra",
-          "Quero concorrer"
-        ],
-        "fieldsFilled": 3,
-        "endpointProbes": [],
-        "backgroundRequests": [
-          "crm.hub-bnk.com/bitrix/services/main/ajax.php",
-          "maracana-vasco.lovable.app/__l5e/trackevents"
-        ],
-        "successShown": false
-      },
-      "tracking": {
-        "tags": [
-          "Meta Pixel"
-        ],
-        "pixels": [
-          "Meta Pixel"
-        ],
-        "pageEvents": [
-          "Meta Pixel: PageView"
-        ],
-        "submitEvents": [
-          "Meta Pixel: PageView",
-          "Meta Pixel: Lead"
-        ],
-        "meta": {
-          "hits": [
-            {
-              "phase": "load",
-              "event": "PageView",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://maracana-vasco.lovable.app"
-            },
-            {
-              "phase": "submit",
-              "event": "PageView",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://maracana-vasco.lovable.app"
-            },
-            {
-              "phase": "submit",
-              "event": "Lead",
-              "pixelId": "328736425190714",
-              "hasEventId": false,
-              "dlPath": "https://maracana-vasco.lovable.app"
-            }
-          ],
-          "pixelIds": [
-            "328736425190714"
-          ],
-          "coreSetup": [
-            "328736425190714"
-          ]
-        },
-        "urlTrail": [
-          {
-            "phase": "load",
-            "url": "https://maracana-vasco.lovable.app"
-          },
-          {
-            "phase": "load",
-            "url": "https://maracana-vasco.lovable.app"
-          },
-          {
-            "phase": "submit",
-            "url": "https://maracana-vasco.lovable.app"
-          },
-          {
-            "phase": "submit",
-            "url": "https://maracana-vasco.lovable.app"
-          }
-        ],
-        "consent": {
-          "bannerDetected": false,
-          "accepted": false,
-          "pixelBeforeConsent": false,
-          "label": null
-        },
-        "thankYouProbe": null,
-        "conformity": {
-          "status": "Não conforme (3)",
-          "policyVersion": "1.0",
-          "checks": [
-            {
-              "id": "pixel_presente",
-              "label": "Meta Pixel instalado",
-              "result": "ok",
-              "detail": "Pixel 328736425190714."
-            },
-            {
-              "id": "pixel_cadastro",
-              "label": "Pixel igual ao cadastro",
-              "result": "alerta",
-              "detail": "Cadastro sem Pixel definido; no ar: 328736425190714. Registrar o Pixel esperado no Growth Ops."
-            },
-            {
-              "id": "pixel_compartilhado",
-              "label": "Pixel exclusivo",
-              "result": "falha",
-              "detail": "Pixel compartilhado com outras LPs: 328736425190714 (+30 LP: lp-abertura-de-filial, lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-            },
-            {
-              "id": "lead_padrao",
-              "label": "Lead padrão no envio",
-              "result": "n/a",
-              "detail": "Envio simulado não concluído; validar manualmente."
-            },
-            {
-              "id": "lead_unico",
-              "label": "Um Lead por envio",
-              "result": "ok",
-              "detail": "Um Lead por envio."
-            },
-            {
-              "id": "lead_event_id",
-              "label": "Lead com eventID",
-              "result": "falha",
-              "detail": "Lead sem eventID (1/1): impede deduplicação com a Conversions API."
-            },
-            {
-              "id": "url_obrigado",
-              "label": "Evento na URL do obrigado",
-              "result": "alerta",
-              "detail": "Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
-            },
-            {
-              "id": "consentimento",
-              "label": "Pixel só após consentimento",
-              "result": "falha",
-              "detail": "Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-            }
-          ]
-        },
-        "fbq": true,
-        "gtag": false
-      },
-      "conversion": {
-        "status": "Não monitorada",
-        "severity": "neutral",
-        "reason": "Destino do lead não usa n8n nem planilha documentada e o repositório da LP não foi lido; configurar em data/conversion-sources.json."
-      },
-      "destinationDocumented": false,
-      "online": true,
-      "httpStatus": 200,
-      "formDetected": true,
-      "formProvider": "Bitrix24",
-      "conversionTest": "Inconclusivo (validação bloqueou)",
-      "technicalStatus": "Atenção",
-      "note": "O robô não conseguiu concluir o envio (validação bloqueou); nenhum dado saiu da página nem houve confirmação. Validar manualmente.",
-      "verdict": "Atenção",
-      "severity": "attention",
-      "score": 80,
-      "reasons": [
-        {
-          "severity": "attention",
-          "text": "O robô não conseguiu concluir o envio (validação bloqueou); nenhum dado saiu da página nem houve confirmação. Validar manualmente."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Pixel compartilhado com outras LPs: 328736425190714 (+30 LP: lp-abertura-de-filial, lp-calculadora-cdb-poupanca, lp-compartilhado-meu-novo-lar-quiz, lp-consorciobesmartgeral…). Conversões de produtos diferentes se misturam na otimização e na atribuição."
-        },
-        {
-          "severity": "attention",
-          "text": "Rastreamento: Meta Pixel dispara na carga sem nenhum banner/opção de consentimento (risco LGPD)."
-        },
-        {
-          "severity": "neutral",
-          "text": "Rastreamento: Lead sem eventID (1/1): impede deduplicação com a Conversions API."
-        },
-        {
-          "severity": "neutral",
-          "text": "Rastreamento: Dataset 328736425190714 em Core Setup (dados protegidos da Meta): o caminho da URL é removido de todos os eventos. Conversão personalizada por URL (ex.: \"URL contém obrigado\") nunca conta; a campanha deve otimizar pelo evento padrão Lead."
+          "text": "55 leads em 7 dias (-17% vs semana anterior). Planilha compartilhada com outra LP: números somados."
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-12-24T17:17:28.586Z"
     },
     {
       "id": "lp-besmart-parceiros",
       "ativo": "LP - Be.Smart Parceiros",
       "url": "https://be-smart-partner-connect.lovable.app",
-      "checkedAt": "2026-12-24T17:10:18.363Z",
+      "checkedAt": "2026-12-24T22:43:02.346Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://be-smart-partner-connect.lovable.app/",
         "rendered": true,
         "title": "Parceiros Comerciais | be.smart",
-        "loadMs": 1177,
+        "loadMs": 1142,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
-        "textLength": 4743,
+        "textLength": 4742,
         "looksLike404": false
       },
       "form": {
@@ -8708,20 +8721,20 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-besmart-mag-connect",
       "ativo": "LP - BeSmart MAG Connect",
       "url": "https://carreiraelemdamedicina.lovable.app",
-      "checkedAt": "2026-12-24T17:10:30.732Z",
+      "checkedAt": "2026-12-24T22:43:21.793Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://carreiraelemdamedicina.lovable.app/",
         "rendered": true,
         "title": "Medicina além do que você imagina",
-        "loadMs": 1837,
+        "loadMs": 1097,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -8851,20 +8864,20 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-betratus-corretores-seguro-vida",
       "ativo": "LP - BeTratus - Corretores de Seguro de Vida",
       "url": "https://betratus.lovable.app",
-      "checkedAt": "2026-12-24T17:10:43.732Z",
+      "checkedAt": "2026-12-24T22:43:28.025Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://betratus.lovable.app/",
         "rendered": true,
         "title": "BeTratus | Venda mais Seguro de Vida",
-        "loadMs": 1099,
+        "loadMs": 1608,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -9050,8 +9063,8 @@
         "source": "google-sheet",
         "auto": true,
         "leads24h": 0,
-        "leads7d": 15,
-        "leadsPrev7d": 4,
+        "leads7d": 12,
+        "leadsPrev7d": 7,
         "leads28d": 27,
         "lastLeadAt": "2026-12-22T21:10:00.000Z",
         "daily": [
@@ -9061,34 +9074,34 @@
           1,
           0,
           1,
-          0,
-          6,
-          2,
+          3,
+          4,
           2,
           4,
-          0,
           1,
+          1,
+          0,
           0
         ],
-        "trendPct": 275,
+        "trendPct": 71,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:10:57.887Z",
-          "windowStart": "2026-12-21T17:10:57.887Z",
+          "referenceAt": "2026-12-24T22:43:42.734Z",
+          "windowStart": "2026-12-21T22:43:42.734Z",
           "leadsInWindow": 1,
           "lastLeadAt": "2026-12-22T21:10:00.000Z",
-          "daysWithoutConversion": 1,
+          "daysWithoutConversion": 2,
           "lookbackDays": 3650,
           "result": "Com conversão",
           "source": "Planilha Google de leads"
         },
         "expectedPerDay": 1,
-        "expectedInSilence": 1.6,
-        "silenceHours": 44,
-        "silenceProbability": 0.2066,
+        "expectedInSilence": 2.2,
+        "silenceHours": 50,
+        "silenceProbability": 0.1153,
         "status": "Convertendo",
         "severity": "ok",
-        "reason": "15 leads em 7 dias (+275% vs semana anterior).",
+        "reason": "12 leads em 7 dias (+71% vs semana anterior).",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -9129,7 +9142,7 @@
         },
         {
           "severity": "ok",
-          "text": "15 leads em 7 dias (+275% vs semana anterior)."
+          "text": "12 leads em 7 dias (+71% vs semana anterior)."
         }
       ],
       "previousVerdict": "Atenção",
@@ -9139,14 +9152,14 @@
       "id": "lp-felipe-marcatti",
       "ativo": "LP - Felipe Marcatti",
       "url": "https://felipe-marcatti.lovable.app",
-      "checkedAt": "2026-12-24T17:11:03.657Z",
+      "checkedAt": "2026-12-24T22:43:50.156Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://felipe-marcatti.lovable.app/",
         "rendered": true,
         "title": "Fale com Felipe Marcatti | Assessoria de Investimentos InvestSmart",
-        "loadMs": 1667,
+        "loadMs": 1433,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -9261,14 +9274,14 @@
       "id": "lp-investsmart-ride",
       "ativo": "LP - InvestSmart Ride",
       "url": "https://ride-your-ideas.lovable.app",
-      "checkedAt": "2026-12-24T17:11:37.936Z",
+      "checkedAt": "2026-12-24T22:44:27.450Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://ride-your-ideas.lovable.app/",
         "rendered": true,
         "title": "Concurso Cultural InvestSmart | Concorra a uma Bicicleta Elétrica",
-        "loadMs": 1451,
+        "loadMs": 1088,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -9382,20 +9395,20 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-is-day-10-de-fevereiro",
       "ativo": "LP - IS DAY - 10 de fevereiro",
       "url": "https://smart-recruit-shine.lovable.app",
-      "checkedAt": "2026-12-24T17:11:52.965Z",
+      "checkedAt": "2026-12-24T22:44:38.872Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://smart-recruit-shine.lovable.app/",
         "rendered": true,
         "title": "IS DAY - Seu Talento em alta no mercado financeiro",
-        "loadMs": 1317,
+        "loadMs": 1248,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -9629,14 +9642,14 @@
       "id": "lp-is-day-atibaia-organico",
       "ativo": "LP - IS Day Atibaia - Orgânico",
       "url": "https://isdayatibaia.lovable.app",
-      "checkedAt": "2026-12-24T17:12:04.828Z",
+      "checkedAt": "2026-12-24T22:44:50.208Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://isdayatibaia.lovable.app/",
         "rendered": true,
         "title": "IS Day Atibaia | Carreira no Mercado Financeiro | InvestSmart",
-        "loadMs": 1364,
+        "loadMs": 1235,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -9870,14 +9883,14 @@
       "id": "lp-is-day-atibaia-vinhedo",
       "ativo": "LP - IS Day Atibaia + Vinhedo",
       "url": "https://is-day-atibaia-vinhedo.lovable.app",
-      "checkedAt": "2026-12-24T17:12:05.018Z",
+      "checkedAt": "2026-12-24T22:44:51.688Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://is-day-atibaia-vinhedo.lovable.app/",
         "rendered": true,
         "title": "IS Day Atibaia + Vinhedo | Carreira no Mercado Financeiro",
-        "loadMs": 1526,
+        "loadMs": 1143,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -10111,14 +10124,14 @@
       "id": "lp-is-day-matriz-rj-1411",
       "ativo": "LP - IS Day Matriz RJ - 14/11",
       "url": "https://isday-matriz.lovable.app",
-      "checkedAt": "2026-12-24T17:12:12.788Z",
+      "checkedAt": "2026-12-24T22:45:00.867Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://isday-matriz.lovable.app/",
         "rendered": true,
         "title": "IS Day Matriz RJ | Carreira no Mercado Financeiro | InvestSmart",
-        "loadMs": 1264,
+        "loadMs": 979,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -10352,14 +10365,14 @@
       "id": "lp-tatiana-guedes",
       "ativo": "LP - LP TATIANA GUEDES",
       "url": "https://patrociniosmartsummit.lovable.app",
-      "checkedAt": "2026-12-24T17:12:26.547Z",
+      "checkedAt": "2026-12-24T22:45:13.889Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://patrociniosmartsummit.lovable.app/",
         "rendered": true,
         "title": "Smart Summit — Patrocínio para marcas do mercado financeiro",
-        "loadMs": 1737,
+        "loadMs": 1915,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -10478,20 +10491,20 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-planeja-brasil",
       "ativo": "LP - Planeja Brasil",
       "url": "https://investsmart-form-hero.lovable.app",
-      "checkedAt": "2026-12-24T17:12:53.587Z",
+      "checkedAt": "2026-12-24T22:45:41.930Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://investsmart-form-hero.lovable.app/",
         "rendered": true,
         "title": "Planeja Brasil — Planejamento financeiro gratuito | InvestSmart XP",
-        "loadMs": 1879,
+        "loadMs": 1132,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -10606,20 +10619,20 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-planeja-brasil-12-dobras",
       "ativo": "LP - Planeja Brasil - 12 Dobras",
       "url": "https://planejamento-financeiro-personalizado.lovable.app",
-      "checkedAt": "2026-12-24T17:12:57.590Z",
+      "checkedAt": "2026-12-24T22:45:43.357Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://planejamento-financeiro-personalizado.lovable.app/",
         "rendered": true,
         "title": "Planeja Brasil — Planejamento financeiro gratuito | InvestSmart XP",
-        "loadMs": 2473,
+        "loadMs": 2526,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -10845,20 +10858,20 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-render-facil-simulador",
       "ativo": "LP - render-facil-simulador",
       "url": "https://render-facil-simulador.lovable.app",
-      "checkedAt": "2026-12-24T17:13:52.983Z",
+      "checkedAt": "2026-12-24T22:46:38.921Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://render-facil-simulador.lovable.app/",
         "rendered": true,
         "title": "Simulador de Renda Fixa Gratuito - Compare CDB, LCI, LCA e Letra de Câmbio",
-        "loadMs": 988,
+        "loadMs": 961,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -10967,20 +10980,20 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-smart-conecta-renda-extra-facil",
       "ativo": "LP - Smart Conecta: Renda Extra Fácil",
       "url": "https://smart-network-rewards.lovable.app",
-      "checkedAt": "2026-12-24T17:14:14.799Z",
+      "checkedAt": "2026-12-24T22:46:58.955Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://smart-network-rewards.lovable.app/",
         "rendered": true,
         "title": "Rede Smart — Transforme sua rede de contatos em renda extra",
-        "loadMs": 1189,
+        "loadMs": 1788,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -11090,20 +11103,20 @@
         }
       ],
       "previousVerdict": "Atenção",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-planeja-brasil-trafego-pago",
       "ativo": "LP - Planeja Brasil - Tráfego Pago",
       "url": "https://planejamento-financeiro01.lovable.app",
-      "checkedAt": "2026-12-24T17:13:12.206Z",
+      "checkedAt": "2026-12-24T22:45:58.897Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://planejamento-financeiro01.lovable.app/",
         "rendered": true,
         "title": "Planeja Brasil — Planejamento financeiro gratuito | InvestSmart XP",
-        "loadMs": 2585,
+        "loadMs": 2324,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -11140,11 +11153,10 @@
           }
         ],
         "backgroundRequests": [
+          "planejamento-financeiro01.lovable.app/__l5e/trackevents",
           "fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws/events",
           "snofje0za8n8.cloud.run/events",
-          "planejamento-financeiro01.lovable.app/__l5e/trackevents",
-          "www.youtube.com/api/stats/qoe",
-          "www.youtube.com/youtubei/v1/log_event"
+          "www.youtube.com/api/stats/qoe"
         ],
         "successShown": false
       },
@@ -11351,14 +11363,14 @@
       "id": "lp-remix-of-is-day-10-de-fevereiro",
       "ativo": "LP - Remix of IS DAY - 10 de fevereiro",
       "url": "https://finance-talent-spot.lovable.app",
-      "checkedAt": "2026-12-24T17:13:30.628Z",
+      "checkedAt": "2026-12-24T22:46:16.239Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://finance-talent-spot.lovable.app/",
         "rendered": true,
         "title": "IS DAY - Seu Talento em alta no mercado financeiro",
-        "loadMs": 1348,
+        "loadMs": 1335,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -11555,14 +11567,14 @@
       "id": "lp-simulador-consorcio-20262-trafego-pago",
       "ativo": "LP - Simulador Consórcio 2026.2 - Tráfego pago",
       "url": "https://simuladorconsorcio2026.lovable.app",
-      "checkedAt": "2026-12-24T17:14:03.707Z",
+      "checkedAt": "2026-12-24T22:46:50.397Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://simuladorconsorcio2026.lovable.app/",
         "rendered": true,
         "title": "Simulador de Consórcio be.smart — parcelas reduzidas",
-        "loadMs": 1488,
+        "loadMs": 1571,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -11792,14 +11804,14 @@
       "id": "lp-smart-carreiras",
       "ativo": "LP - Smart Carreiras",
       "url": "https://smartcarreiras.com.br/",
-      "checkedAt": "2026-12-24T17:14:13.085Z",
+      "checkedAt": "2026-12-24T22:46:57.423Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://smartcarreiras.com.br/",
         "rendered": true,
         "title": "Smart carreiras — smart carreiras",
-        "loadMs": 1684,
+        "loadMs": 1172,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -12001,14 +12013,14 @@
       "id": "lp-consorciobesmartgeral",
       "ativo": "LP - Consorciobesmartgeral",
       "url": "https://consorciobesmartgeral.lovable.app",
-      "checkedAt": "2026-12-24T17:10:59.541Z",
+      "checkedAt": "2026-12-24T22:43:47.812Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://consorciobesmartgeral.lovable.app/",
         "rendered": true,
         "title": "Consórcio be.smart | Imóvel, carro ou moto sem juros",
-        "loadMs": 652,
+        "loadMs": 835,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -12136,46 +12148,46 @@
       "conversion": {
         "source": "google-sheet",
         "auto": false,
-        "leads24h": 219,
-        "leads7d": 1668,
-        "leadsPrev7d": 1041,
-        "leads28d": 3662,
-        "lastLeadAt": "2026-12-24T17:02:01.000Z",
+        "leads24h": 175,
+        "leads7d": 1627,
+        "leadsPrev7d": 1082,
+        "leads28d": 3678,
+        "lastLeadAt": "2026-12-24T22:29:56.000Z",
         "daily": [
-          105,
-          77,
-          101,
-          157,
-          203,
-          228,
-          170,
-          242,
-          214,
-          247,
-          265,
+          92,
+          78,
+          118,
+          191,
+          205,
+          207,
+          191,
+          237,
+          222,
+          243,
           251,
-          230,
-          219
+          262,
+          237,
+          175
         ],
-        "trendPct": 60,
+        "trendPct": 50,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:11:09.556Z",
-          "windowStart": "2026-12-21T17:11:09.556Z",
-          "leadsInWindow": 700,
-          "lastLeadAt": "2026-12-24T17:02:01.000Z",
+          "referenceAt": "2026-12-24T22:43:58.258Z",
+          "windowStart": "2026-12-21T22:43:58.258Z",
+          "leadsInWindow": 674,
+          "lastLeadAt": "2026-12-24T22:29:56.000Z",
           "daysWithoutConversion": 0,
           "lookbackDays": 3650,
           "result": "Com conversão",
           "source": "Planilha Google de leads"
         },
-        "expectedPerDay": 130.8,
-        "expectedInSilence": 1.6,
+        "expectedPerDay": 131.4,
+        "expectedInSilence": 2.1,
         "silenceHours": 0,
-        "silenceProbability": 0.196,
+        "silenceProbability": 0.1257,
         "status": "Convertendo",
         "severity": "ok",
-        "reason": "1668 leads em 7 dias (+60% vs semana anterior).",
+        "reason": "1627 leads em 7 dias (+50% vs semana anterior).",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": false,
@@ -12204,7 +12216,7 @@
         },
         {
           "severity": "ok",
-          "text": "1668 leads em 7 dias (+60% vs semana anterior)."
+          "text": "1627 leads em 7 dias (+50% vs semana anterior)."
         }
       ],
       "previousVerdict": "Atenção",
@@ -12214,7 +12226,7 @@
       "id": "lp-besmart-partner-hub",
       "ativo": "LP - Be.Smart Partner Hub",
       "url": "",
-      "checkedAt": "2026-12-24T17:10:20.502Z",
+      "checkedAt": "2026-12-24T22:43:10.323Z",
       "page": {
         "online": null,
         "httpStatus": null,
@@ -12282,13 +12294,13 @@
         }
       ],
       "previousVerdict": "Não testável",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-elite-path-finder",
       "ativo": "LP - Elite Path Finder",
       "url": "",
-      "checkedAt": "2026-12-24T17:11:03.657Z",
+      "checkedAt": "2026-12-24T22:43:50.156Z",
       "page": {
         "online": null,
         "httpStatus": null,
@@ -12356,20 +12368,20 @@
         }
       ],
       "previousVerdict": "Não testável",
-      "verdictSince": "2026-11-27T19:51:50.058Z"
+      "verdictSince": "2026-11-28T03:56:52.594Z"
     },
     {
       "id": "lp-meu-novo-lar-samyr",
       "ativo": "LP - Meu Novo Lar - Samyr",
       "url": "https://meu-novo-lar-samyr.lovable.app",
-      "checkedAt": "2026-12-24T17:12:44.989Z",
+      "checkedAt": "2026-12-24T22:45:33.276Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://meu-novo-lar-samyr.lovable.app/",
         "rendered": true,
         "title": "be.smart — Conquiste seu primeiro imóvel com planejamento",
-        "loadMs": 1112,
+        "loadMs": 1258,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -12462,46 +12474,46 @@
         "source": "google-sheet",
         "auto": true,
         "sharedSource": true,
-        "leads24h": 96,
-        "leads7d": 680,
-        "leadsPrev7d": 463,
-        "leads28d": 1827,
-        "lastLeadAt": "2026-12-24T16:52:29.979Z",
+        "leads24h": 87,
+        "leads7d": 679,
+        "leadsPrev7d": 471,
+        "leads28d": 1832,
+        "lastLeadAt": "2026-12-24T22:08:50.340Z",
         "daily": [
-          49,
-          60,
+          53,
+          59,
+          59,
           52,
-          52,
-          83,
-          82,
           85,
-          80,
-          83,
+          77,
+          86,
+          73,
+          103,
           117,
-          117,
-          88,
-          99,
-          96
+          111,
+          94,
+          94,
+          87
         ],
-        "trendPct": 47,
+        "trendPct": 44,
         "noConversionCheck": {
           "rule": "Nenhuma conversão nos últimos 3 dias",
-          "referenceAt": "2026-12-24T17:12:53.579Z",
-          "windowStart": "2026-12-21T17:12:53.579Z",
-          "leadsInWindow": 283,
-          "lastLeadAt": "2026-12-24T16:52:29.979Z",
+          "referenceAt": "2026-12-24T22:45:41.903Z",
+          "windowStart": "2026-12-21T22:45:41.903Z",
+          "leadsInWindow": 275,
+          "lastLeadAt": "2026-12-24T22:08:50.340Z",
           "daysWithoutConversion": 0,
           "lookbackDays": 3650,
           "result": "Com conversão",
           "source": "Planilha Google de leads"
         },
-        "expectedPerDay": 65.3,
-        "expectedInSilence": 1.1,
-        "silenceHours": 0,
-        "silenceProbability": 0.3292,
+        "expectedPerDay": 65.5,
+        "expectedInSilence": 2.7,
+        "silenceHours": 1,
+        "silenceProbability": 0.0695,
         "status": "Convertendo",
         "severity": "ok",
-        "reason": "680 leads em 7 dias (+47% vs semana anterior). Planilha compartilhada com outra LP: números somados.",
+        "reason": "679 leads em 7 dias (+44% vs semana anterior). Planilha compartilhada com outra LP: números somados.",
         "sourceLabel": "Planilha Google de leads"
       },
       "destinationDocumented": true,
@@ -12522,24 +12534,24 @@
         },
         {
           "severity": "ok",
-          "text": "680 leads em 7 dias (+47% vs semana anterior). Planilha compartilhada com outra LP: números somados."
+          "text": "679 leads em 7 dias (+44% vs semana anterior). Planilha compartilhada com outra LP: números somados."
         }
       ],
-      "previousVerdict": "Atenção",
+      "previousVerdict": "OK",
       "verdictSince": "2026-12-24T17:17:28.586Z"
     },
     {
       "id": "lp-simulador-consorcio-20262-organico",
       "ativo": "LP - Simulador Consórcio 2026.2 - Orgânico",
       "url": "https://simuladorconsorcio2026-organico.lovable.app",
-      "checkedAt": "2026-12-24T17:14:00.065Z",
+      "checkedAt": "2026-12-24T22:46:43.013Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://simuladorconsorcio2026-organico.lovable.app/",
         "rendered": true,
         "title": "Simulador de Consórcio be.smart — parcelas reduzidas",
-        "loadMs": 1163,
+        "loadMs": 1156,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -12671,14 +12683,14 @@
       "id": "lp-smart-campus-investsmart-xp",
       "ativo": "LP - Smart Campus - InvestSmart XP",
       "url": "https://smartcampus-is.lovable.app",
-      "checkedAt": "2026-12-24T17:14:05.873Z",
+      "checkedAt": "2026-12-24T22:46:51.796Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://smartcampus-is.lovable.app/",
         "rendered": true,
         "title": "Smart Campus — InvestSmart XP",
-        "loadMs": 1463,
+        "loadMs": 1400,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -12796,14 +12808,14 @@
       "id": "lp-smart-summit-miami-2026",
       "ativo": "LP - Smart Summit - MIAMI",
       "url": "https://ss-miami.lovable.app",
-      "checkedAt": "2026-12-24T17:14:18.435Z",
+      "checkedAt": "2026-12-24T22:47:05.428Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://ss-miami.lovable.app/",
         "rendered": true,
         "title": "Smart Summit Miami 2026 — Guia do Participante",
-        "loadMs": 1537,
+        "loadMs": 1875,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,
@@ -12927,14 +12939,14 @@
       "id": "lp-smartcarreiras-samyr",
       "ativo": "LP - smartcarreiras-samyr",
       "url": "https://convite.smartcarreiras.com.br/",
-      "checkedAt": "2026-12-24T17:14:21.359Z",
+      "checkedAt": "2026-12-24T22:47:05.826Z",
       "page": {
         "online": true,
         "httpStatus": 200,
         "finalUrl": "https://convite.smartcarreiras.com.br/",
         "rendered": true,
         "title": "Smart carreiras — smart carreiras",
-        "loadMs": 1828,
+        "loadMs": 1774,
         "lcpMs": null,
         "jsErrors": [],
         "failedResources": 0,

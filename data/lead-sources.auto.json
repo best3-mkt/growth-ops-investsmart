@@ -1,6 +1,6 @@
 {
   "$comment": "Gerado por scripts/discover-lead-sources.mjs a partir do código das LPs no GitHub. Não editar à mão: para corrigir uma LP, use data/conversion-sources.json (tem prioridade). Sem tokens nem dados de leads.",
-  "generatedAt": "2026-12-28T08:22:00.467Z",
+  "generatedAt": "2026-12-28T20:07:44.630Z",
   "sources": {
     "app-investsmart-intelligence": {
       "recordId": "app-investsmart-intelligence",
@@ -241,8 +241,8 @@
     "lp-consorciobesmartgeral": {
       "recordId": "lp-consorciobesmartgeral",
       "repo": "best3-mkt/consorciobesmartgeral",
-      "pushedAt": "2026-12-15T22:00:10Z",
-      "scannedAt": "2026-12-16T01:24:14.810Z",
+      "pushedAt": "2026-12-28T15:30:30Z",
+      "scannedAt": "2026-12-28T20:07:35.641Z",
       "spreadsheets": [
         {
           "spreadsheetId": "17cJI_hmUDEKN3k29cdiT3RJhpMpWe9_gS2Cs1AL6GNU",
@@ -289,8 +289,8 @@
     "lp-dolarizacao-patrimonial": {
       "recordId": "lp-dolarizacao-patrimonial",
       "repo": "best3-mkt/growth-ops-investsmart",
-      "pushedAt": "2026-12-28T02:08:24Z",
-      "scannedAt": "2026-12-28T08:22:00.457Z",
+      "pushedAt": "2026-12-28T09:46:32Z",
+      "scannedAt": "2026-12-28T20:07:44.620Z",
       "spreadsheets": [],
       "n8nWebhooks": [],
       "config": null

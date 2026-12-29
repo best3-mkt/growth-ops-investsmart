@@ -71,6 +71,8 @@
 - A URL de entrada (`landing_url`) segue como `page_url` e vira a `origem` na Findor.
 
 ## 7. Tracking e eventos
+> **Substituído em 29/12/2026:** o pacote `lp-capi-event/v1` com HMAC (`CAPI_GATEWAY_URL`, `CAPI_GATEWAY_SECRET`) e o Pixel só após aceite, descritos nesta ficha (seções 2, 4, 5, 7, 10 e 12), são da arquitetura antiga. Vale o [padrão v1.3](../tracking/padrao-rastreamento-lps.md). A ficha descreve o código como estava; esta LP ainda não foi migrada.
+
 - **GTM ID:** `NÃO CONFIGURADO` (`VITE_GTM_ID` vazio; sem ele o GTM não carrega). GTM entra com Consent Mode negado e é atualizado pela escolha no aviso.
 - **GA4 ID:** via GTM (não configurado).
 - **Meta Pixel:** `328736425190714`.

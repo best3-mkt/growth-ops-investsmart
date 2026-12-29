@@ -7,7 +7,9 @@
 - Health Check, novo: PageView na chegada, Pixel inicializado uma vez, `autoConfig` desligado, aviso informativo de cookies, aviso no formulário, Lead após confirmação do servidor, advanced matching, envio ao hub no contrato v2, IP do visitante e nenhum dado financeiro no Pixel.
 - Novo resultado "não verificável", que não conta como "Não conforme" e aparece no painel.
 - `scripts/discover-lead-sources.mjs` também lê do código da LP o contrato v2 e o filtro de IP. A primeira rodada relê todos os repositórios uma vez.
-- `data/tracking-policy.json` não mudou.
+- `data/tracking-policy.json`: Pixel `328736425190714` como compartilhado aprovado para InvestSmart e be.smart (novo formato por Pixel; BeTratus fora). Severidades e demais regras não mudaram.
+- GTM padrão (`GTM-KXR298D`): sem consentimento negado por padrão nas LPs com aviso informativo. Eduardo Amaral vai comunicar ao Compliance.
+- Onde Investir em 2027: `capiStatus` passa a "pendente: migrar para o hub, contrato v2".
 
 ## 2026-12-21 — GTM padrão para todas as landing pages
 

@@ -19,6 +19,14 @@
   "lpsMidiaPaga": [],
   "$pixelsEsperados": "Pixel/dataset esperado por LP quando o cadastro não tiver extra.pixelId. Ex.: {\"lp-betratus-corretores-seguro-vida\": \"350426613958835\"}",
   "pixelsEsperados": {},
-  "$compartilhamentoAprovado": "Pixels que podem ser usados por várias LPs (ex.: com conversões personalizadas por domínio). Ex.: {\"328736425190714\": [\"lp-is-day-atibaia\", \"lp-is-day-matriz-rj-1411\"]}. LPs fora da lista geram alerta.",
-  "compartilhamentoAprovado": {}
+  "$compartilhamentoAprovado": "Pixels que podem ser usados por várias LPs (ex.: com conversões personalizadas por domínio). Ex.: {\"328736425190714\": [\"lp-is-day-atibaia\", \"lp-is-day-matriz-rj-1411\"]}. LPs fora da lista geram alerta. Para aprovar o Pixel inteiro, sem listar LPs, use um objeto {\"regra\": \"pixel\", \"marcas\": [...], \"exceto\": [...]}: vale para LPs atuais e futuras, menos as que tiverem um termo de \"exceto\" no ID, nome ou URL.",
+  "compartilhamentoAprovado": {
+    "328736425190714": {
+      "regra": "pixel",
+      "marcas": ["InvestSmart", "be.smart"],
+      "exceto": ["betratus"],
+      "aprovadoPor": "Eduardo Amaral (Performance & Growth)",
+      "aprovadoEm": "2026-12-29"
+    }
+  }
 }

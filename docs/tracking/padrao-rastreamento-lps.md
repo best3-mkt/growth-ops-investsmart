@@ -52,7 +52,7 @@ Ficam em [`data/tracking-policy.json`](../../data/tracking-policy.json):
 
 - `lpsMidiaPaga`: LPs com tráfego pago. Nelas, sem Pixel ou sem Lead vira **Crítico**.
 - `pixelsEsperados`: Pixel esperado quando o cadastro ainda não tem `extra.pixelId`.
-- `compartilhamentoAprovado`: grupos de LPs autorizados a usar o mesmo Pixel.
+- `compartilhamentoAprovado`: grupos de LPs autorizados a usar o mesmo Pixel, ou um Pixel aprovado por inteiro (`regra: "pixel"`). Desde 29/12/2026, o Pixel `328736425190714` (I2W) é compartilhado aprovado para LPs InvestSmart e be.smart, atuais e futuras. LPs da BeTratus continuam fora. Para os demais Pixels, vale a regra de Pixel exclusivo.
 - `severities`: `critical`, `attention` ou `neutral` para cada regra. As chaves `pixelAntesDoConsentimento` e `pixelSemBannerDeConsentimento` são da v1.0 e hoje são ignoradas.
 
 Como cada regra é verificada: [`docs/health-check.md`](../health-check.md).
@@ -94,11 +94,6 @@ No `<head>` (em LP Lovable: `index.html`, ou a rota raiz, **uma única vez**):
 <!-- Google Tag Manager (padrão LPs) -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {
-    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-    analytics_storage: 'denied', wait_for_update: 500
-  });
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KXR298D');
 </script>
 <!-- End Google Tag Manager -->
@@ -112,12 +107,12 @@ Logo após `<body>`:
 
 ### Regras do GTM
 
-> **Pendente de decisão (29/12/2026):** a regra G2 e o `consent default` negado no código acima são anteriores à v1.3. Como as LPs não têm mais banner de aceite, nada libera esse consentimento, e as tags do Google podem ficar bloqueadas. A orientação de 28/12/2026 trata do Meta Pixel e da CAPI; confirmar com o Compliance o que vale para o GTM antes de mudar. As menções abaixo à "regra 9", "regra 5" e "regra 7" do Pixel são da numeração da v1.0.
+> **Alterado em 29/12/2026:** o padrão deixa de começar com o consentimento negado nas LPs com aviso informativo de cookies. As tags do Google disparam na chegada, sem banner, como nas LPs da XP, em linha com a orientação de Compliance de 28/12/2026. Decisão de Eduardo Amaral (Performance & Growth), que **vai comunicar a mudança ao Compliance**; até esta data a comunicação ainda não foi registrada aqui. As menções abaixo à "regra 5" e à "regra 7" do Pixel são da numeração da v1.0.
 
 | # | Regra | Por que importa |
 |---|---|---|
 | G1 | **Um GTM por página**, `GTM-KXR298D`, instalado uma vez (head + noscript). Nunca por rota. | Container duplicado duplica page views e conversões. |
-| G2 | **Consent Mode v2 negado por padrão.** O banner de cookies chama `gtag('consent','update',{...:'granted'})` no aceite e volta para `denied` na revogação. Tags de publicidade dentro do container respeitam o consentimento. | Mesma regra 9 do Pixel: LGPD e medição consistente. Se a LP ainda não tem banner, vale a mesma ressalva da Lovable: não condicionar a um aceite impossível; registrar a pendência. |
+| G2 | **Sem consentimento negado por padrão** nas LPs com aviso informativo: não declarar `gtag('consent','default',{...:'denied'})` no código nem condicionar as tags do container a um aceite. | Sem banner, nada mudaria o estado para `granted`, e GA4 e Google Ads ficariam limitados ou bloqueados. Mesma lógica das regras 2 e 3 da v1.3. |
 | G3 | **Meta Pixel em um lugar só**: no código (`src/lib/meta-pixel.ts`, padrão acima) **ou** no GTM, nunca nos dois. | Pixel em dobro gera `PageView` e `Lead` duplicados (regra 5). |
 | G4 | **Page view em SPA** pelo acionador *Alteração no histórico* do GTM, não reinjetando o container. | LPs Lovable trocam de rota sem recarregar. |
 | G5 | **Conversão:** `dataLayer.push({ event: 'lead_conversion', event_id })` **uma vez**, só depois de o servidor confirmar o envio, com o mesmo `event_id` do `Lead` do Pixel. | Mantém GA4/Google Ads alinhados com a Meta e permite deduplicar. |
@@ -148,5 +143,6 @@ Contrato do pacote (allowlist): `schema`, `lp_id`, `dataset_id`, `event_name` = 
 ## Changelog
 
 - **v1.3 (29/12/2026):** orientação de Compliance de 28/12/2026 (padrão das LPs da XP/Blue3). Pixel e advanced matching para todo visitante; aviso de cookies só informativo; envio ao hub no contrato v2, que manda o Lead à Meta pela CAPI. Deixam de valer o banner de aceite/recusa, o GPC como recusa, a proibição de e-mail, telefone e nome à Meta e o endpoint central de CAPI. Segue proibido enviar dado financeiro, valor ou segmento de qualificação.
+- **29/12/2026, complemento da v1.3:** GTM sem consentimento negado por padrão nas LPs com aviso informativo (regra G2); Pixel `328736425190714` como compartilhado aprovado para InvestSmart e be.smart.
 - **v1.1 e v1.2:** não foram registradas neste repositório; o arquivo passou da v1.0 direto para a v1.3.
 - **v1.0 (30/11/2026):** primeira versão. O texto completo está no histórico do Git.

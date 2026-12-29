@@ -685,6 +685,12 @@ function trackingConformity(item, record = {}, ctx = {}) {
     for (const pid of pixelIds) {
       const others = (ctx.pixelUsage[pid] || []).filter(id => id !== item.id);
       const approved = (policy.compartilhamentoAprovado || {})[pid];
+      const wide = pixelWideApproval(approved, item);
+      if (wide && wide.ok) continue;
+      if (wide && others.length) {
+        offenders.push(`${pid} (aprovado só para ${(approved.marcas || []).join(' e ')}; esta LP é de outra marca: ${wide.blocked})`);
+        continue;
+      }
       const approvedSet = Array.isArray(approved) ? new Set(approved) : null;
       const unapproved = approvedSet && approvedSet.has(item.id) ? others.filter(id => !approvedSet.has(id)) : others;
       if (unapproved.length) offenders.push(`${pid} (+${unapproved.length} LP: ${unapproved.slice(0, 4).join(', ')}${unapproved.length > 4 ? '…' : ''})`);
@@ -894,6 +900,14 @@ function trackingConformity(item, record = {}, ctx = {}) {
   else push('sem_dado_financeiro', 'Sem dado financeiro no Pixel', 'ok', 'Nenhum dado financeiro nos eventos observados.');
 
   return { checks, reasons };
+}
+
+/** Pixel aprovado por inteiro na política ({ regra: 'pixel' }): vale para toda LP, menos as marcas em `exceto`. */
+function pixelWideApproval(approved, item) {
+  if (!approved || Array.isArray(approved) || approved.regra !== 'pixel') return null;
+  const lp = normalize([item.id, item.ativo, item.url].join(' '));
+  const blocked = (approved.exceto || []).map(normalize).find(term => term && lp.includes(term));
+  return { ok: !blocked, blocked };
 }
 
 /** { pixelId: [lpIds ordenados] } a partir dos Pixels efetivamente vistos em cada LP. */

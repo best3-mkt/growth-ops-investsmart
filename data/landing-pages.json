@@ -1143,7 +1143,7 @@
       "pixelId": "328736425190714",
       "gtmId": "NÃO CONFIGURADO (VITE_GTM_ID vazio)",
       "thankYouPage": "/obrigado (noindex): apenas confirma que o e-book chegará pelo WhatsApp (commit e26dd05, pendente de publicação); Lead e lead_success protegidos por marcador em sessionStorage",
-      "capiStatus": "Pronta (lp-capi-event/v1, HMAC) e desligada: faltam CAPI_GATEWAY_URL e CAPI_GATEWAY_SECRET",
+      "capiStatus": "pendente: migrar para o hub, contrato v2",
       "trafficType": "Mídia paga (Meta Ads e Google Ads)",
       "auditStatus": "Auditoria de código e teste real de envio em 14/12/2026",
       "webhookUrl": "https://n8n.investsmart.com.br/webhook/lp-leads (configurado no segredo GROWTHOPS_WEBHOOK_URL; valor do token não registrado)",

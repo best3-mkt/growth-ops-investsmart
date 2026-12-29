@@ -300,6 +300,21 @@ test('Pixel compartilhado gera alerta, exceto quando o compartilhamento é aprov
   }
 });
 
+test('Pixel aprovado por inteiro: vale para InvestSmart e be.smart sem listar LPs; BeTratus e os demais Pixels seguem na regra', () => {
+  const real = loadTrackingPolicy(require('node:path').join(__dirname, '../../data/tracking-policy.json'));
+  const APPROVED = '328736425190714';
+  const lp = (id, ...pixelIds) => baseItem({ id, ativo: id, tracking: { meta: { hits: [], pixelIds } } });
+  const items = [lp('lp-consorciobesmartgeral', APPROVED), lp('lp-planeja-brasil', APPROVED, '335022500542433'),
+    lp('lp-outra', '335022500542433'), lp('lp-betratus-x', APPROVED)];
+  const pixelUsage = buildPixelUsage(items);
+  const [consorcio, planeja, , betratus] = items.map(i => byId(trackingConformity(i, {}, { policy: real, pixelUsage }), 'pixel_compartilhado'));
+  assert.equal(consorcio.result, 'ok');
+  assert.equal(planeja.result, 'falha', 'o segundo Pixel não está aprovado');
+  assert.ok(!planeja.detail.includes(APPROVED));
+  assert.equal(betratus.result, 'falha');
+  assert.match(betratus.detail, /outra marca: betratus/);
+});
+
 test('Sem Lead e sem chegar à confirmação = inconclusivo (não acusa defeito)', () => {
   const noConfirmation = baseItem({ tracking: { meta: { pixelIds: ['328736425190714'], hits: [hit('consent', 'PageView')] } } });
   const r = trackingConformity(noConfirmation, {}, { policy });

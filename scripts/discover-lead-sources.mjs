@@ -70,6 +70,30 @@ export function extractSources(files) {
   return { spreadsheets: [...sheets.values()], n8nWebhooks: [...webhooks] };
 }
 
+/** Arquivos que não falam de envio, mas mostram o padrão de rastreamento (ex.: src/lib/client-ip.ts). */
+export function pickTrackingFiles(tree, already = []) {
+  return (tree || []).filter(e => e.type === 'blob' && (e.size || 0) <= MAX_FILE_BYTES && !already.includes(e.path)
+    && /^(src|supabase\/functions|server|api)\/.*(client-?ip|visitor-?ip|tracking|attribution|hub)[^/]*\.(ts|tsx|js|mjs)$/i.test(e.path)
+    && !/(\.test\.|\.spec\.|__tests__|\/tests?\/|\.d\.ts$)/.test(e.path)).slice(0, 8).map(e => e.path);
+}
+
+const HUB_V2_FIELDS = ['fbp', 'fbc', 'client_ip_address', 'client_user_agent', 'gclid', 'wbraid', 'gbraid'];
+/**
+ * Fatos do envio ao hub (padrão de rastreamento v1.3) lidos do código: o corpo sai do servidor da LP e não
+ * aparece no navegador do Health Check. Não executa nada nem guarda trechos do código.
+ */
+export function extractTracking(files) {
+  const code = files.filter(f => f.text)
+    .map(f => f.text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, ''));
+  const has = re => code.some(text => re.test(text));
+  return {
+    hub: has(/\/webhook\/lp-leads\b|x-lp-token/i),
+    v2: has(/\bversao["']?\s*:\s*["'`]2["'`]/),
+    missing: HUB_V2_FIELDS.filter(field => !has(new RegExp(`\\b${field}\\b`))),
+    ipFilter: has(/2a06:98c0:/i),
+  };
+}
+
 /** Converte o que foi achado numa fonte que o Health Check sabe ler (ou explica por que não). */
 export function toConversionConfig(found) {
   if (!found) return null;
@@ -220,7 +244,7 @@ export async function discoverLeadSources({ token, owner = DEFAULT_ORG, rootDir 
     if (!recordId) continue;
     try {
       const cached = Object.values(prevSources).find(s => s.repo && repoName(s.repo) === repoName(repo.full_name));
-      if (cached && cached.recordId === recordId && cached.pushedAt && cached.pushedAt === repo.pushed_at) {
+      if (cached && cached.recordId === recordId && cached.pushedAt && cached.pushedAt === repo.pushed_at && cached.tracking) {
         sources[recordId] = { ...cached, repo: repo.full_name };
         report.reused += 1;
         continue;
@@ -231,6 +255,10 @@ export async function discoverLeadSources({ token, owner = DEFAULT_ORG, rootDir 
       const files = [];
       for (const file of pickFiles(entries)) files.push({ path: file, text: await readRaw(token, repo.full_name, file) });
       const found = extractSources(files);
+      const trackingFiles = [...files];
+      for (const file of pickTrackingFiles(entries, files.map(f => f.path))) trackingFiles.push({ path: file, text: await readRaw(token, repo.full_name, file) });
+      // Arquivo que não abriu deixaria a leitura incompleta: melhor "não verificável" do que uma falha falsa.
+      const tracking = trackingFiles.every(f => f.text !== null) ? extractTracking(trackingFiles) : null;
       report.scanned += 1;
       sources[recordId] = {
         recordId,
@@ -240,6 +268,7 @@ export async function discoverLeadSources({ token, owner = DEFAULT_ORG, rootDir 
         scannedAt: new Date().toISOString(),
         spreadsheets: found.spreadsheets,
         n8nWebhooks: found.n8nWebhooks,
+        tracking,
         config: toConversionConfig(found),
       };
     } catch (error) {

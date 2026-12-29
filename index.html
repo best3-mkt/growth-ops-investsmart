@@ -3388,8 +3388,9 @@
       if (!c || !Array.isArray(c.checks)) return '';
       const failed = c.checks.filter(check => check.result === 'falha');
       const pixels = (t.meta && t.meta.pixelIds && t.meta.pixelIds.length) ? `Pixel ${t.meta.pixelIds.join(', ')}` : 'sem Pixel';
-      const title = [pixels, ...failed.map(check => `✗ ${check.label}: ${check.detail}`)].join('\n');
-      const label = failed.length ? `Padrão: ${failed.length} falha(s)` : 'Padrão: conforme';
+      const unverifiable = c.checks.filter(check => check.result === 'nao_verificavel');
+      const title = [pixels, ...failed.map(check => `✗ ${check.label}: ${check.detail}`), ...unverifiable.map(check => `? ${check.label}: ${check.detail}`)].join('\n');
+      const label = (failed.length ? `Padrão: ${failed.length} falha(s)` : 'Padrão: conforme') + (unverifiable.length ? ` · ${unverifiable.length} não verificável` : '');
       return `<div class="hc-sub" title="${escapeHtml(title)}">${healthBadge(label, failed.length ? 'attention' : 'ok')}</div>`;
     }
 

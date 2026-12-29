@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { pickFiles, extractSources, toConversionConfig, discoverLeadSources, recordsBySlug, OUTPUT } from '../discover-lead-sources.mjs';
+import { pickFiles, extractSources, toConversionConfig, discoverLeadSources, recordsBySlug, extractTracking, pickTrackingFiles, OUTPUT } from '../discover-lead-sources.mjs';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -86,12 +86,33 @@ test('liga repositório à LP (cadastro ou README), grava fonte e reaproveita qu
   assert.equal(saved.sources['lp-simulador'].config.type, 'n8n');
   assert.ok(!JSON.stringify(saved.sources).match(/token|secret|password|apikey|bearer/i), "sem segredos no arquivo gerado");
 
+  // Leitura anterior à v1.3 (sem "tracking") é refeita uma vez, mesmo sem push novo.
+  const old = JSON.parse(fs.readFileSync(path.join(dir, OUTPUT), 'utf8'));
+  delete old.sources['lp-simulador'].tracking;
+  fs.writeFileSync(path.join(dir, OUTPUT), JSON.stringify(old));
+  assert.equal((await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api })).scanned, 1);
+
   const callsBefore = rawCalls;
   const second = await discoverLeadSources({ token: 'x', owner: 'best3-mkt', rootDir: dir, api });
   assert.equal(second.reused, 2);
   assert.equal(second.scanned, 0);
   assert.ok(rawCalls - callsBefore <= 1, 'repositório sem push novo não é relido');
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('padrão v1.3: lê do código o contrato v2 do hub e o descarte de IP da Cloudflare', () => {
+  const payload = 'const p = { versao: "2", fbp, fbc, client_ip_address: ip, client_user_agent: ua, gclid: "", wbraid: "", gbraid: "" };';
+  const send = 'fetch("https://n8n.investsmart.com.br/webhook/lp-leads", { headers: { "x-lp-token": t } })';
+  const ip = 'const CLOUDFLARE = ["2a06:98c0::/29"];';
+  const files = (...texts) => texts.map((text, i) => ({ path: `src/lib/${i}.ts`, text }));
+  assert.deepEqual(extractTracking(files(payload, send, ip)), { hub: true, v2: true, missing: [], ipFilter: true });
+  assert.deepEqual(extractTracking(files('const p = { versao: "1", gclid };\n// versao: "2" fbp', send)),
+    { hub: true, v2: false, missing: ['fbp', 'fbc', 'client_ip_address', 'client_user_agent', 'wbraid', 'gbraid'], ipFilter: false });
+  assert.equal(extractTracking(files('const a = 1;')).hub, false);
+  assert.deepEqual(pickTrackingFiles([
+    { type: 'blob', path: 'src/lib/client-ip.ts', size: 10 }, { type: 'blob', path: 'src/lib/client-ip.test.ts', size: 10 },
+    { type: 'blob', path: 'src/lib/lead.ts', size: 10 }, { type: 'blob', path: 'src/lib/tracking.ts', size: 10 },
+  ], ['src/lib/tracking.ts']), ['src/lib/client-ip.ts']);
 });
 
 test('aba declarada em constante (SHEET_NAME) também é reconhecida', () => {

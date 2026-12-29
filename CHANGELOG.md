@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-29 — Padrão de rastreamento v1.3 e Health Check
+
+- `docs/tracking/padrao-rastreamento-lps.md` passa à v1.3 (orientação de Compliance de 28/12/2026). O endpoint central de CAPI (`lp-capi-event/v1`) fica marcado como substituído.
+- Health Check, removido: regra "Pixel só após consentimento" (Pixel antes do aceite e Pixel sem banner).
+- Health Check, novo: PageView na chegada, Pixel inicializado uma vez, `autoConfig` desligado, aviso informativo de cookies, aviso no formulário, Lead após confirmação do servidor, advanced matching, envio ao hub no contrato v2, IP do visitante e nenhum dado financeiro no Pixel.
+- Novo resultado "não verificável", que não conta como "Não conforme" e aparece no painel.
+- `scripts/discover-lead-sources.mjs` também lê do código da LP o contrato v2 e o filtro de IP. A primeira rodada relê todos os repositórios uma vez.
+- `data/tracking-policy.json`: Pixel `328736425190714` como compartilhado aprovado para InvestSmart e be.smart (novo formato por Pixel; BeTratus fora). Severidades e demais regras não mudaram.
+- GTM padrão (`GTM-KXR298D`): sem consentimento negado por padrão nas LPs com aviso informativo. Eduardo Amaral vai comunicar ao Compliance.
+- Onde Investir em 2027: `capiStatus` passa a "pendente: migrar para o hub, contrato v2".
+
 ## 2026-12-21 — GTM padrão para todas as landing pages
 
 - Definido `GTM-KXR298D` como Google Tag Manager padrão de todas as LPs (InvestSmart, be.smart, BeTratus). Planeja Brasil mantém `GTM-TSMQ7JH` até decisão de migração.

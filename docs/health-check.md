@@ -12,15 +12,29 @@ Pixels (Meta, GA4, Google Ads, TikTok) também são interceptados: o painel most
 
 ### Conformidade de rastreamento (desde 30/11/2026)
 
-Uma quarta pergunta: **o rastreamento segue o padrão?** As regras estão em [`docs/tracking/padrao-rastreamento-lps.md`](tracking/padrao-rastreamento-lps.md):
+Uma quarta pergunta: **o rastreamento segue o padrão?** As regras estão em [`docs/tracking/padrao-rastreamento-lps.md`](tracking/padrao-rastreamento-lps.md) (v1.3, desde 29/12/2026):
 
-- Pixel presente, igual ao cadastro e não compartilhado com LPs de outros produtos.
-- Exatamente um `Lead` padrão por envio, com `eventID`.
-- Eventos do obrigado com a URL do obrigado.
-- Obrigado que não dispara `Lead` em acesso direto.
-- Pixel só depois do consentimento.
+| Verificação | Como é feita | Quando fica "não verificável" |
+|---|---|---|
+| Meta Pixel instalado | Requisições do Pixel e `window.fbq` | Nenhum Pixel na página e o envio simulado não chegou à confirmação |
+| Pixel igual ao cadastro e exclusivo | Compara com `extra.pixelId` e com as outras LPs | - |
+| Pixel inicializado uma vez | Observa as chamadas `fbq('init')` por carregamento (o init com em/ph/fn não conta) | Chamadas não observáveis |
+| autoConfig desligado | `fbq('set','autoConfig',false)` antes do init | Chamadas não observáveis |
+| PageView na chegada | PageView antes de qualquer clique | - |
+| Aviso informativo de cookies | Texto na chegada; falha se faltar ou se tiver Aceitar, Rejeitar ou Configurações de cookies | Leitura não concluída |
+| Aviso de uso dos dados | "dados podem ser usados" acima do botão de envio | O robô não chegou ao envio |
+| Lead padrão, único e com `eventID` | Eventos do envio simulado | A LP não chegou à confirmação com a resposta simulada |
+| Lead após confirmação | A resposta simulada demora 1,5 s; Lead antes dela é falha | Nenhum Lead observado |
+| Advanced matching antes do Lead | init com em, ph e fn antes do Lead (só presença e formato) | Nenhum Lead observado |
+| Evento na URL do obrigado | URL dos eventos do envio | Alerta em Core Setup |
+| Obrigado sem Lead em acesso direto | Abre o obrigado num navegador limpo | Obrigado não alcançado nem cadastrado |
+| Envio ao hub no contrato v2 | Código da LP no GitHub (`discover-lead-sources.mjs`): `versao: "2"` e os 7 campos. Envio direto do navegador é falha | Código não lido ou envio não localizado |
+| IP do visitante | Descarte de IP da Cloudflare no código. Vazio é aceito | Código sem o filtro ou não lido |
+| Sem dado financeiro no Pixel | Nomes de parâmetros e eventos, e valores em R$ | Envio simulado não concluído |
 
-Para medir LPs com opt-in, o robô aceita o banner de cookies antes do envio simulado e registra se o Pixel disparou antes do aceite. Ele também abre a página de obrigado num navegador limpo, sem enviar nada.
+"Não verificável" não conta como "Não conforme": pede conferência manual. O contrato v2 e o IP são lidos do código, porque o envio sai do servidor da LP; a versão publicada pode ser anterior à do GitHub.
+
+O robô fecha o aviso de cookies antes do envio simulado, para que ele não cubra o formulário, e abre a página de obrigado num navegador limpo, sem enviar nada. O resultado guarda só nomes de campos, formatos e sim/não, nunca dados do lead.
 
 Severidades, LPs com mídia paga e compartilhamentos aprovados ficam em `data/tracking-policy.json`. Quando uma LP é cadastrada ou alterada (Issue do Growth Ops ou sync da Lovable), o Health Check roda imediatamente só para ela.
 

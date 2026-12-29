@@ -1,46 +1,65 @@
-# Padrão de rastreamento das Landing Pages (v1.0)
+# PADRÃO DE RASTREAMENTO — LPs InvestSmart / be.smart / BeTratus (v1.3, 29/12/2026)
 
-Padrão único para Meta Pixel e Google Tag Manager em todas as LPs da InvestSmart, be.smart e BeTratus feitas na Lovable.
-Existe por um motivo prático: em 30/11/2026, uma auditoria encontrou LPs sem Pixel, Lead duplicado,
-Lead disparado em qualquer visita ao obrigado, eventos com a URL errada e o mesmo Pixel em 9 LPs de
-produtos diferentes. Tudo isso passava como "OK" no Health Check anterior.
+**Orientação de Compliance (28/12/2026):** as LPs seguem o padrão das LPs da XP/Blue3. O Meta Pixel e o advanced matching rodam para todo visitante; o aviso de cookies é só informativo; os dados de todo lead podem ir à Meta pela CAPI. Esta versão substitui a v1.2 (banner de aceite/recusa, GPC e proibição de dados pessoais à Meta deixaram de valer).
 
-Este documento é a fonte das regras. O **Health Check** verifica cada uma a cada 4 horas e logo após
-qualquer cadastro ou sincronização da LP no Growth Ops. A **Lovable** recebe o mesmo texto como
-conhecimento do workspace (seção final), para construir as páginas já conformes.
+**LP NOVA DE CAPTAÇÃO = SEMPRE PRONTA PARA CAPI.** Ao criar qualquer landing page nova que capte leads, siga a skill do workspace `lp-pronta-para-capi` (Pixel para todo visitante, Lead único com event_id, advanced matching e envio do lead ao hub de leads do n8n no contrato v2, com fbp/fbc/IP/user agent). Isso vale mesmo que o pedido não mencione CAPI. Se faltar Pixel/dataset ou LP_ID, pergunte antes de publicar. Em LP existente, aplique a skill só quando pedido.
 
-## Regras
+**REMIX / CÓPIA / DUPLICAÇÃO = LP NOVA.** Projeto criado por remix ou cópia de outra LP (ou cujo código, títulos, LP_ID, planilha ou evento ainda são os da LP original) conta como LP nova. Na primeira edição desse projeto, mesmo que o pedido seja só de conteúdo:
+- aplique a skill `lp-pronta-para-capi` (no mínimo: Lead único com eventID só após o servidor confirmar o envio e página de obrigado protegida por marcador em sessionStorage);
+- pergunte qual Pixel/dataset usar se o herdado for de outro produto, e o LP_ID da nova página;
+- confirme que o destino dos leads (planilha, hub, LP_ID) é o da nova LP e não o da original; nunca altere o destino sem instrução, apenas pergunte;
+- aponte textos herdados que não combinam com a nova LP (nome do evento, data, local, title/description);
+- informe no resumo o que foi herdado e o que foi ajustado.
 
-| # | Regra | Por que importa | Como o Health Check verifica |
-|---|---|---|---|
-| 1 | **Toda LP com anúncio Meta tem Meta Pixel.** | Sem Pixel, a campanha pontua zero. | Carrega a página (e aceita cookies, se houver banner) e procura o Pixel. LP em `lpsMidiaPaga` sem Pixel = **Crítico**. |
-| 2 | **O Pixel no ar é o Pixel cadastrado.** Registrar `extra.pixelId` no Growth Ops. | Eventos indo para outro dataset não aparecem na campanha. | Compara o `id` das requisições do Pixel com `extra.pixelId` (ou `pixelsEsperados` na política). |
-| 3 | **Um Pixel por produto/marca**, ou compartilhamento aprovado explicitamente. | Pixel compartilhado mistura conversões de produtos diferentes na otimização e na atribuição por clique. | Cruza os Pixels de todas as LPs. Compartilhamento fora de `compartilhamentoAprovado` = alerta. |
-| 4 | **O envio do formulário dispara o evento padrão `Lead`**, só depois de o envio ser confirmado. | Eventos personalizados (`trackCustom`) não servem para campanhas otimizadas para Lead. | Envio simulado e interceptado; exige `Lead` no envio. |
-| 5 | **Exatamente um `Lead` por envio.** | Lead duplicado infla conversões e subestima o custo por lead. | Conta os eventos `Lead` de um único envio. |
-| 6 | **`Lead` com `eventID`** igual ao `event_id` enviado ao servidor/hub. | Necessário para deduplicar com a Conversions API. | Verifica o parâmetro `eid` do evento. (Recomendação; não rebaixa o veredito por padrão.) |
-| 7 | **Se existe página de obrigado, os eventos dela registram a URL do obrigado.** Disparar o Pixel depois que a rota mudou (efeito do componente), nunca em script inline do `<head>` da rota. | Conversão personalizada por "URL contém obrigado" nunca conta se o evento sai com a URL da home. | Compara a URL (`dl`) dos eventos com a URL do obrigado alcançada no envio. |
-| 8 | **O obrigado só dispara `Lead` se houve envio nesta sessão** (marcador em `sessionStorage` gravado no envio e consumido uma vez). | Recarga, botão voltar, link compartilhado e robôs viram conversão falsa. | Abre o obrigado diretamente, sem envio, e verifica se sai `Lead`. |
-| 9 | **Pixel só depois do consentimento de publicidade**, com banner e opção de recusar. O consentimento comercial do formulário não autoriza publicidade. | LGPD e consistência da medição entre LPs. | Detecta banner, Pixel antes do aceite, ou Pixel sem nenhum banner. |
+O Health Check do Growth Ops verifica estas regras automaticamente a cada 4 h e logo após o cadastro/sync da LP. LP fora do padrão aparece como "Não conforme" no painel.
+
+1. **Meta Pixel:** use o Pixel/dataset informado para o produto da LP. Nunca reutilize o Pixel de outra marca/produto sem instrução explícita. Inicialize uma única vez por carregamento (um módulo de tracking, efeito no componente raiz), nunca em várias rotas. Antes do init, chame fbq('set','autoConfig',false,PIXEL_ID).
+2. **Pixel para todo visitante:** carregue o Pixel e dispare o PageView na chegada, sem depender de aceite nem de GPC. Não use banner de "Aceitar/Rejeitar" nem "Configurações de cookies". Use só o aviso informativo de cookies (texto padrão abaixo), com um botão "Entendi" que apenas fecha o aviso e não controla nenhum script.
+3. **Formulário:** mantenha o checkbox obrigatório de contato comercial e coloque, acima do botão de envio, o aviso padrão de uso dos dados (texto abaixo). Não crie checkbox de cookies de marketing.
+4. **Conversão:** dispare fbq('track','Lead',{}, {eventID}) UMA vez, somente depois que o servidor confirmar o envio do formulário, usando o mesmo event_id (UUID) enviado ao hub e gravado junto com o lead. Nunca use apenas trackCustom para a conversão.
+5. **Advanced matching:** no obrigado, antes do Lead, chame fbq('init', PIXEL_ID, { em, ph, fn }) com e-mail em minúsculas, telefone só números com 55 e primeiro nome em minúsculas (o Pixel faz o hash). Apague e-mail e telefone do sessionStorage logo depois do Lead.
+6. **Página de obrigado:** grave um marcador em sessionStorage no envio; no obrigado, dispare o Lead só se o marcador existir e remova-o antes de disparar. Recarga, voltar ou acesso direto não disparam Lead. Se o Lead já foi disparado no envio, NÃO dispare outro no obrigado. Dispare os eventos dentro de useEffect, nunca em script inline do head da rota (head.scripts).
+7. **Envio ao hub (contrato v2):** o lead vai da função de servidor da LP para o hub de leads do n8n institucional (POST https://n8n.investsmart.com.br/webhook/lp-leads, cabeçalho x-lp-token guardado em Secrets, nunca no navegador), com versao "2" e, além dos campos do v1: fbp, fbc (cookie _fbc ou fb.1.<ms da chegada>.<fbclid>), client_ip_address (primeiro IP válido em true-client-ip, cf-connecting-ip, x-real-ip e todos os itens de x-forwarded-for, descartando faixas da Cloudflare e IPs privados; se nenhum servir, vazio, nunca o IP de um servidor ou proxy. Referência: src/lib/client-ip.ts da LP bs-consorcio-geral), client_user_agent (cabeçalho user-agent), gclid, wbraid, gbraid. Campos ausentes vão como string vazia. Quem envia à Meta pela CAPI é o hub.
+8. **Dados à Meta:** permitidos e-mail, telefone e primeiro nome (em hash, via advanced matching e pelo hub), fbp, fbc, IP e user agent. Nunca envie à Meta respostas financeiras (renda, parcela, patrimônio, aporte), valores, nem o nome do segmento de qualificação. Token da Meta nunca no código da LP; a LP nunca chama graph.facebook.com nem outro endpoint de CAPI.
+9. **Ao terminar, informe no resumo:** Pixel usado, onde o Lead dispara, onde o event_id é gravado, se há obrigado protegido, se o advanced matching está ativo e se o envio ao hub usa o contrato v2.
+
+**Textos padrão (aprovados, modelo das LPs da XP):**
+- Aviso de cookies: "Este site usa cookies e dados pessoais de acordo com a nossa Política de Privacidade." (link para a política da marca)
+- Aviso do formulário: "Ao prosseguir, seus dados podem ser usados pela {marca} e pelo Grupo InvestSmart para promover suas atividades, incluindo o envio de ofertas de produtos e serviços. Você pode se opor a esse uso a qualquer momento pelos nossos canais de privacidade e no momento do contato. Acesse a Política de Privacidade clicando aqui para mais detalhes." (link na expressão "clicando aqui")
+
+Observações: datasets em Core Setup (seguros, finanças) têm a URL cortada pela própria Meta; campanhas devem otimizar pelo evento padrão Lead, não por conversão personalizada de URL. No Events Manager, "Rastrear eventos automaticamente sem código" deve ficar desligado.
+
+Exceções (LP sem anúncios, Pixel compartilhado aprovado) são registradas pelo Marketing em data/tracking-policy.json do Growth Ops, não no código.
+
+## Atualização de 29/12/2026 (fim do dia)
+- A CAPI do Lead está em produção pelo hub desde 29/12, 17:13 (versão 69ba2350 do workflow), com deduplicação pelo event_id confirmada no Gerenciador de Eventos. A LP de consórcio (bs-consorcio-geral) é a referência do padrão.
+- Regra do IP atualizada no item 7 do padrão: no domínio publicado o IP do visitante não chega à LP (proxy da Cloudflare). A LP descarta IPs da Cloudflare e manda vazio. No Health Check, IP vazio é aceitável; IP da Cloudflare (ex.: 2a06:98c0::/29) é "Não conforme".
+- Ordem do Pixel: fbq('set','autoConfig',false,PIXEL_ID) ANTES do init.
+
+## Core Setup e eventos automáticos da Meta
 
 **Core Setup (dados protegidos da Meta).** Datasets de categorias restritas (seguros, serviços financeiros, saúde etc.) podem estar em *Core Setup*. Nesse modo, a própria Meta remove da URL de todos os eventos tudo o que vem depois do domínio. Exemplo confirmado em 30/11/2026: Pixel `350426613958835` (BeTratus). Nesses datasets:
-- a regra 7 não se aplica;
+- a checagem "evento na URL do obrigado" não se aplica;
 - **conversão personalizada por URL nunca conta**, e a campanha deve otimizar pelo evento padrão `Lead`.
 
 O Health Check lê a configuração do Pixel (`ProtectedDataMode`) e mostra isso como informação, não como defeito do código. Para conferir, use *Events Manager → dataset → Configurações → Restrições de dados*.
 
 **Eventos automáticos da Meta.** Com "Rastrear eventos automaticamente sem código" ligado no Events Manager (padrão para Pixels novos desde 03/08/2026), a Meta pode disparar `Lead` sozinha no clique do botão do formulário, sem `eventID` e mesmo quando o envio falha. Isso duplica as conversões; foi confirmado na BeTratus em 30/11/2026. Mantenha a opção **desligada** em todos os Pixels das LPs. O Health Check aponta o padrão (um `Lead` com `eventID` e outro sem).
 
-Exceções e severidades ficam em [`data/tracking-policy.json`](../../data/tracking-policy.json):
+## Exceções e severidades
+
+Ficam em [`data/tracking-policy.json`](../../data/tracking-policy.json):
 
 - `lpsMidiaPaga`: LPs com tráfego pago. Nelas, sem Pixel ou sem Lead vira **Crítico**.
 - `pixelsEsperados`: Pixel esperado quando o cadastro ainda não tem `extra.pixelId`.
-- `compartilhamentoAprovado`: grupos de LPs autorizados a usar o mesmo Pixel (por exemplo, com conversões personalizadas por domínio).
-- `severities`: `critical`, `attention` ou `neutral` para cada regra.
+- `compartilhamentoAprovado`: grupos de LPs autorizados a usar o mesmo Pixel, ou um Pixel aprovado por inteiro (`regra: "pixel"`). Desde 29/12/2026, o Pixel `328736425190714` (I2W) é compartilhado aprovado para LPs InvestSmart e be.smart, atuais e futuras. LPs da BeTratus continuam fora. Para os demais Pixels, vale a regra de Pixel exclusivo.
+- `severities`: `critical`, `attention` ou `neutral` para cada regra. As chaves `pixelAntesDoConsentimento` e `pixelSemBannerDeConsentimento` são da v1.0 e hoje são ignoradas.
+
+Como cada regra é verificada: [`docs/health-check.md`](../health-check.md).
 
 ## Onde ver o resultado
 
-- **Painel Growth Ops → Health Check**: a coluna de tracking mostra "Padrão: conforme" ou "Padrão: N falha(s)". Passando o mouse, aparecem o Pixel e as regras que falharam. Os motivos também entram no diagnóstico da LP.
+- **Painel Growth Ops → Health Check**: a coluna de tracking mostra "Padrão: conforme" ou "Padrão: N falha(s)", mais a quantidade de regras não verificáveis. Passando o mouse, aparecem o Pixel, as regras que falharam (✗) e as não verificáveis (?). Os motivos também entram no diagnóstico da LP.
 - **`data/health-check.json`**: `items[].tracking.conformity.checks` (uma linha por regra) e `trackingSummary.pixels` (Pixel → LPs que o usam).
 - **Teste sem publicar:** *Actions → Growth Ops - Health Check LPs → Run workflow*, com `publicar = não`. O resultado sai só como artefato.
 
@@ -75,11 +94,6 @@ No `<head>` (em LP Lovable: `index.html`, ou a rota raiz, **uma única vez**):
 <!-- Google Tag Manager (padrão LPs) -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {
-    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-    analytics_storage: 'denied', wait_for_update: 500
-  });
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KXR298D');
 </script>
 <!-- End Google Tag Manager -->
@@ -93,10 +107,12 @@ Logo após `<body>`:
 
 ### Regras do GTM
 
+> **Alterado em 29/12/2026:** o padrão deixa de começar com o consentimento negado nas LPs com aviso informativo de cookies. As tags do Google disparam na chegada, sem banner, como nas LPs da XP, em linha com a orientação de Compliance de 28/12/2026. Decisão de Eduardo Amaral (Performance & Growth), que **vai comunicar a mudança ao Compliance**; até esta data a comunicação ainda não foi registrada aqui. As menções abaixo à "regra 5" e à "regra 7" do Pixel são da numeração da v1.0.
+
 | # | Regra | Por que importa |
 |---|---|---|
 | G1 | **Um GTM por página**, `GTM-KXR298D`, instalado uma vez (head + noscript). Nunca por rota. | Container duplicado duplica page views e conversões. |
-| G2 | **Consent Mode v2 negado por padrão.** O banner de cookies chama `gtag('consent','update',{...:'granted'})` no aceite e volta para `denied` na revogação. Tags de publicidade dentro do container respeitam o consentimento. | Mesma regra 9 do Pixel: LGPD e medição consistente. Se a LP ainda não tem banner, vale a mesma ressalva da Lovable: não condicionar a um aceite impossível; registrar a pendência. |
+| G2 | **Sem consentimento negado por padrão** nas LPs com aviso informativo: não declarar `gtag('consent','default',{...:'denied'})` no código nem condicionar as tags do container a um aceite. | Sem banner, nada mudaria o estado para `granted`, e GA4 e Google Ads ficariam limitados ou bloqueados. Mesma lógica das regras 2 e 3 da v1.3. |
 | G3 | **Meta Pixel em um lugar só**: no código (`src/lib/meta-pixel.ts`, padrão acima) **ou** no GTM, nunca nos dois. | Pixel em dobro gera `PageView` e `Lead` duplicados (regra 5). |
 | G4 | **Page view em SPA** pelo acionador *Alteração no histórico* do GTM, não reinjetando o container. | LPs Lovable trocam de rota sem recarregar. |
 | G5 | **Conversão:** `dataLayer.push({ event: 'lead_conversion', event_id })` **uma vez**, só depois de o servidor confirmar o envio, com o mesmo `event_id` do `Lead` do Pixel. | Mantém GA4/Google Ads alinhados com a Meta e permite deduplicar. |
@@ -105,7 +121,10 @@ Logo após `<body>`:
 
 O Health Check ainda **não** verifica as regras G1–G7 automaticamente; ele só intercepta as requisições de GA4/Google Ads. Incluir essa checagem é uma pendência.
 
-## Skill da Lovable: `lp-pronta-para-capi`
+## Histórico: skill e endpoint central de CAPI de 30/11/2026 (SUBSTITUÍDO em 29/12/2026)
+
+> **Substituído em 29/12/2026. Não usar em LP nova nem existente.** O desenho abaixo (banner de aceite, pacote assinado `lp-capi-event/v1`, `CAPI_GATEWAY_URL`, `CAPI_GATEWAY_SECRET`) foi descartado. Vale o padrão v1.3 no início deste documento: a skill `lp-pronta-para-capi` v2.0 e o envio pela função de servidor ao hub de leads do n8n (contrato v2), que manda o Lead à Meta. Mantido só como registro.
+
 
 Desde 30/11/2026, o workspace da Lovable tem a skill **`lp-pronta-para-capi`**. O conhecimento do workspace manda usá-la em **toda LP nova de captação**. Ela gera o código-padrão:
 - banner de consentimento com os textos aprovados (nunca inventados);
@@ -121,20 +140,9 @@ Contrato do pacote (allowlist): `schema`, `lp_id`, `dataset_id`, `event_name` = 
 
 **Pendente para ligar a CAPI:** o endpoint central (workflow novo, separado do hub de leads) recebe o pacote, valida a assinatura e o consentimento, guarda os tokens por dataset, envia à Meta, refaz o envio quando falha e registra o retorno. Ele depende de autorização do responsável pelo n8n e dos tokens de cada dataset.
 
-## Texto para a Lovable (conhecimento do workspace)
+## Changelog
 
-Cole no *Workspace knowledge* da Lovable, para que toda LP nova ou editada já nasça conforme:
-
-```text
-PADRÃO DE RASTREAMENTO — LPs InvestSmart / be.smart / BeTratus (v1.0)
-Fonte: growth-ops-investsmart/docs/tracking/padrao-rastreamento-lps.md. O Health Check do Growth Ops verifica estas regras automaticamente.
-
-1. Meta Pixel: use o Pixel/dataset informado para o produto da LP. Nunca reutilize o Pixel de outra marca/produto sem instrução explícita. Inicialize uma única vez por carregamento (um módulo src/lib/meta-pixel.ts), nunca em várias rotas.
-2. Consentimento: carregue o Pixel só depois do aceite de publicidade (banner com "Aceitar" e "Rejeitar" e acesso permanente a "Configurações de cookies"). Respeite o GPC. O checkbox de contato comercial do formulário NÃO autoriza publicidade. Na revogação, chame fbq('consent','revoke').
-3. Conversão: dispare fbq('track','Lead',{}, {eventID}) UMA vez, somente depois de o servidor confirmar o envio do formulário. Use o mesmo event_id (UUID) enviado ao servidor/hub. Nunca use apenas trackCustom para a conversão.
-4. Página de obrigado: grave um marcador em sessionStorage no envio. No obrigado, dispare o Lead só se o marcador existir, e então remova-o. Recarga, voltar ou acesso direto não disparam Lead. Se o Lead já foi disparado no envio, NÃO dispare outro no obrigado.
-5. Dispare eventos do obrigado dentro de useEffect do componente, depois de a rota mudar. Nunca em script inline do head da rota (head.scripts), porque o evento sai com a URL da página anterior.
-6. Não coloque noscript/img do Pixel quando houver consentimento, porque ele não respeita a escolha do visitante.
-7. Não envie à Meta dados pessoais, respostas financeiras (renda, parcela, patrimônio) ou URLs com query string.
-8. Ao terminar, informe no resumo: Pixel usado, onde o Lead dispara, se há obrigado protegido e como o consentimento funciona.
-```
+- **v1.3 (29/12/2026):** orientação de Compliance de 28/12/2026 (padrão das LPs da XP/Blue3). Pixel e advanced matching para todo visitante; aviso de cookies só informativo; envio ao hub no contrato v2, que manda o Lead à Meta pela CAPI. Deixam de valer o banner de aceite/recusa, o GPC como recusa, a proibição de e-mail, telefone e nome à Meta e o endpoint central de CAPI. Segue proibido enviar dado financeiro, valor ou segmento de qualificação.
+- **29/12/2026, complemento da v1.3:** GTM sem consentimento negado por padrão nas LPs com aviso informativo (regra G2); Pixel `328736425190714` como compartilhado aprovado para InvestSmart e be.smart.
+- **v1.1 e v1.2:** não foram registradas neste repositório; o arquivo passou da v1.0 direto para a v1.3.
+- **v1.0 (30/11/2026):** primeira versão. O texto completo está no histórico do Git.
